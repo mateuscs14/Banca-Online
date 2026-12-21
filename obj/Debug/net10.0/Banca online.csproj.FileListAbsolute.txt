@@ -279,7 +279,6 @@ C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\scopedcss\scopedcss.c
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\scopedcss\bundle\Banca online.styles.css
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\compressed\6arqlsmvwz-{0}-rjdcloqhyr-rjdcloqhyr.gz
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\compressed\3l731ijpjc-{0}-b55lz61doj-b55lz61doj.gz
-C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\compressed\ht96zmkk34-{0}-foitvddsu4-foitvddsu4.gz
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\compressed\wteywokmzo-{0}-aw7pw0wo8c-aw7pw0wo8c.gz
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\compressed\r4migno10v-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\compressed\zxrn8l6mk6-{0}-s4lgjzma9z-s4lgjzma9z.gz
@@ -295,3 +294,4 @@ C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\refint\Banca online.d
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\Banca online.pdb
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\Banca online.genruntimeconfig.cache
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\ref\Banca online.dll
+C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\compressed\ht96zmkk34-{0}-50xphe52fk-50xphe52fk.gz

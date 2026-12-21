@@ -12,27 +12,27 @@
     <link rel="stylesheet" href="/StyleSheet.css">
 
     <script>
-                        tailwind.config = {
-                            theme: {
-                                extend: {
-                                    colors: {
-                                        safira: '#1D4ED8',
-                                        brasao: '#0F244A',
-                                        ouro: '#EAB308',
-                                        fundo: '#F8FAFC',
-                                        superficie: '#FFFFFF',
-                                        texto: '#0F172A'
-                                    },
-                                    fontFamily: {
-                                        sans: ['Inter', 'sans-serif']
-                                    },
-                                    boxShadow: {
-                                        soft: '0 4px 20px -2px rgba(15, 36, 74, 0.08)',
-                                        card: '0 10px 30px -5px rgba(15, 36, 74, 0.06)'
-                                    }
-                                }
+                tailwind.config = {
+                    theme: {
+                        extend: {
+                            colors: {
+                                safira: '#1D4ED8',
+                                brasao: '#0F244A',
+                                ouro: '#EAB308',
+                                fundo: '#F8FAFC',
+                                superficie: '#FFFFFF',
+                                texto: '#0F172A'
+                            },
+                            fontFamily: {
+                                sans: ['Inter', 'sans-serif']
+                            },
+                            boxShadow: {
+                                soft: '0 4px 20px -2px rgba(15, 36, 74, 0.08)',
+                                card: '0 10px 30px -5px rgba(15, 36, 74, 0.06)'
                             }
-                        };
+                        }
+                    }
+                };
     </script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -168,6 +168,31 @@
                                     description: 'Melhoria em frações iniciais e leitura.'
                                 }
                             ]
+                        },
+                        {
+                            id: 'p2',
+                            name: 'Marcelo Almeida',
+                            email: 'marcelo.almeida@email.com',
+                            photo: 'https://placehold.co/150x150/0F244A/FFFFFF?text=MA',
+                            phone: '(71) 99104-8821',
+                            address: {
+                                cep: '41810-001',
+                                street: 'Av. Paulo VI',
+                                number: '1080',
+                                complement: '',
+                                neighborhood: 'Caminho das Árvores',
+                                city: 'Salvador',
+                                state: 'BA'
+                            },
+                            students: [
+                                {
+                                    id: 's2',
+                                    name: 'Gabriel Almeida',
+                                    year: '6º ano',
+                                    improvements: ['Matemática', 'História', 'Geografia'],
+                                    description: 'Adaptação ao 6º ano e organização para provas.'
+                                }
+                            ]
                         }
                     ],
                     bookings: [
@@ -216,30 +241,6 @@
                     if (!response.ok) throw new Error(data?.message || data?.erro || `Erro HTTP ${response.status}`);
                     return data;
                 }
-                const API_ROUTES = {
-                    auth: {
-                        login: '/Auth/login',
-                        cadastro: '/Auth/cadastro'
-                    },
-                    perfil: {
-                        professores: '/Perfil/professores',
-                        meuPerfil: '/Perfil/me',
-                        atualizar: '/Perfil'
-                    },
-                    agendamentos: {
-                        meus: '/Agendamentos/meus',
-                        criar: '/Agendamentos',
-                        responder: (id) => `/Agendamentos/${id}/responder`,
-                        pagar: (id) => `/Agendamentos/${id}/pagar`
-                    },
-                    admin: {
-                        resumo: '/Admin/resumo',
-                        usuarios: '/Admin/usuarios',
-                        bloquearUsuario: (id) => `/Admin/usuarios/${id}/bloquear`
-                    }
-                };
-
-
 
                 function logoutSession() {
                     localStorage.removeItem('banca_token');
@@ -271,6 +272,14 @@
                     if (!isAddressValid(addr)) return 'Endereço incompleto';
                     const comp = addr.complement ? `, ${addr.complement}` : '';
                     return `${addr.street}, ${addr.number}${comp} - ${addr.neighborhood}, ${addr.city}/${addr.state.toUpperCase()} (CEP ${formatCep(addr.cep)})`;
+                }
+
+                function hasPaidBookingWithParent(teacherId, parentId) {
+                    return state.bookings.some(b =>
+                        String(b.teacherId) === String(teacherId) &&
+                        String(b.parentId) === String(parentId) &&
+                        b.status === 'Confirmado e Pago'
+                    );
                 }
 
                 async function lookupCep(cepInputId, streetId, neighborhoodId, cityId, stateId) {
@@ -333,13 +342,6 @@
                     }
                 });
 
-                function toggleDarkMode() {
-                    state.darkMode = !state.darkMode;
-                    document.body.classList.toggle('dark-mode', state.darkMode);
-                    state.menuOpen = false;
-                    render();
-                }
-
                 function toggleDarkModeFromSwitch(checked) {
                     state.darkMode = Boolean(checked);
                     document.body.classList.toggle('dark-mode', state.darkMode);
@@ -401,6 +403,158 @@
                     `);
                 }
 
+                function openParentProfileModal(parentId, studentId = null) {
+                    const parent = state.parents.find(p => String(p.id) === String(parentId));
+                    if (!parent) return;
+                    const teacher = state.teachers.find(t => String(t.id) === String(state.currentUser?.id)) || state.teachers[0];
+                    const addressUnlocked = state.currentUser?.role === 'teacher' && hasPaidBookingWithParent(teacher?.id, parent.id);
+                    const student = studentId ? parent.students.find(s => String(s.id) === String(studentId)) : null;
+
+                    openModal(`
+                        <div class="bg-brasao text-white p-6 rounded-t-2xl flex items-start justify-between">
+                            <div class="flex items-center gap-4">
+                                <img src="${parent.photo}" class="w-16 h-16 rounded-2xl object-cover border-2 border-ouro">
+                                <div>
+                                    <h3 class="text-xl font-bold">${parent.name}</h3>
+                                    <p class="text-xs text-blue-200">Responsável • ${parent.address?.city || 'Salvador'}/${parent.address?.state || 'BA'}</p>
+                                </div>
+                            </div>
+                            <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
+                        <div class="p-6 space-y-5 text-sm">
+                            <div class="bg-fundo p-4 rounded-xl border space-y-1.5">
+                                <h4 class="font-bold text-brasao text-xs uppercase tracking-wider">Contato e Privacidade</h4>
+                                <p class="text-slate-600"><strong>E-mail:</strong> ${addressUnlocked ? parent.email : 'Liberado após confirmação do pagamento'}</p>
+                                <p class="text-slate-600"><strong>Telefone:</strong> ${addressUnlocked ? (parent.phone || 'Não informado') : 'Liberado após confirmação do pagamento'}</p>
+                                <p class="text-slate-600"><strong>Endereço:</strong> ${addressUnlocked ? formatFullAddress(parent.address) : 'Endereço liberado após confirmação do pagamento'}</p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-brasao text-xs uppercase tracking-wider mb-2">Filhos & Melhorias Cadastradas</h4>
+                                <div class="space-y-3">
+                                    ${(parent.students || []).map(s => `
+                                        <div class="p-4 rounded-xl border ${student && String(student.id) === String(s.id) ? 'border-safira bg-blue-50/40' : 'border-slate-200'}">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-bold text-brasao">${s.name}</span>
+                                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-ouro/20 text-brasao font-bold">${s.year}</span>
+                                            </div>
+                                            <p class="text-xs text-slate-600 mt-1.5">${s.description || 'Sem observações adicionais.'}</p>
+                                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                                ${(s.improvements || []).map(imp => `<span class="px-2 py-0.5 rounded-md bg-blue-50 text-safira text-xs font-semibold">${imp}</span>`).join('')}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end gap-2 pt-3 border-t">
+                                <button onclick="closeModal()" class="px-4 py-2 rounded-xl border text-xs font-semibold">Fechar</button>
+                                ${state.currentUser?.role === 'teacher' && student ? `
+                                    <button onclick="closeModal(); openTeacherProposalModal('${parent.id}', '${student.id}');" class="px-5 py-2 rounded-xl bg-safira text-white text-xs font-semibold">Propor Agendamento</button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `);
+                }
+
+                function openTeacherProposalModal(parentId, studentId) {
+                    const parent = state.parents.find(p => String(p.id) === String(parentId));
+                    const student = parent?.students.find(s => String(s.id) === String(studentId));
+                    const teacher = state.teachers.find(t => String(t.id) === String(state.currentUser?.id)) || state.teachers[0];
+                    if (!parent || !student || !teacher) return;
+
+                    openModal(`
+                        <div class="bg-brasao text-white p-5 rounded-t-2xl flex justify-between items-center">
+                            <div>
+                                <h3 class="font-bold text-lg">Propor Agendamento</h3>
+                                <p class="text-xs text-blue-200">${student.name} (${student.year}) • Resp.: ${parent.name}</p>
+                            </div>
+                            <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
+                        <form onsubmit="submitTeacherProposal(event, '${parent.id}', '${student.id}')" class="p-6 space-y-4 text-sm">
+                            <div>
+                                <label class="block text-xs font-bold text-brasao uppercase mb-1.5">Disciplinas</label>
+                                <div class="flex flex-wrap gap-2">
+                                    ${teacher.subjects.map((sub, i) => `
+                                        <label class="text-xs px-3 py-1.5 rounded-lg border cursor-pointer">
+                                            <input type="checkbox" name="prop-subject" value="${sub}" ${student.improvements.includes(sub) || i === 0 ? 'checked' : ''}> ${sub}
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <select id="prop-modality" class="px-3 py-2 rounded-xl border text-sm">
+                                    ${teacher.modality === 'Ambos'
+                                        ? '<option value="Online">Online</option><option value="Presencial">Presencial</option>'
+                                        : `<option value="${teacher.modality}">${teacher.modality}</option>`}
+                                </select>
+                                <input id="prop-date" type="date" value="2026-12-26" required class="px-3 py-2 rounded-xl border text-sm">
+                                <input id="prop-time" type="time" value="16:00" required class="px-3 py-2 rounded-xl border text-sm">
+                            </div>
+                            <div class="flex justify-end gap-2 pt-2">
+                                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border text-xs font-semibold">Cancelar</button>
+                                <button type="submit" class="px-5 py-2 rounded-xl bg-safira text-white text-xs font-semibold">Enviar Proposta</button>
+                            </div>
+                        </form>
+                    `);
+                }
+
+                function submitTeacherProposal(e, parentId, studentId) {
+                    e.preventDefault();
+                    const parent = state.parents.find(p => String(p.id) === String(parentId));
+                    const student = parent?.students.find(s => String(s.id) === String(studentId));
+                    const teacher = state.teachers.find(t => String(t.id) === String(state.currentUser?.id)) || state.teachers[0];
+                    const subjects = Array.from(document.querySelectorAll('input[name="prop-subject"]:checked')).map(c => c.value);
+                    if (!subjects.length) return showToast('Selecione ao menos uma disciplina.', 'warning');
+
+                    const modality = document.getElementById('prop-modality').value;
+                    const date = document.getElementById('prop-date').value;
+                    const time = document.getElementById('prop-time').value;
+                    const extra = Math.max(0, subjects.length - 1) * teacher.extraSubjectPrice;
+                    const totalPrice = teacher.basePrice + extra;
+
+                    const booking = {
+                        id: 'b' + Date.now().toString().slice(-4),
+                        teacherId: teacher.id,
+                        teacherName: teacher.name,
+                        parentId: parent.id,
+                        parentName: parent.name,
+                        studentName: `${student.name} (${student.year})`,
+                        subjects,
+                        modality,
+                        date,
+                        time,
+                        totalPrice,
+                        commissionFee: +(totalPrice * state.platformConfig.commissionRate).toFixed(2),
+                        teacherNet: +(totalPrice * (1 - state.platformConfig.commissionRate)).toFixed(2),
+                        paymentMethod: null,
+                        status: 'Aguardando Pagamento'
+                    };
+                    state.bookings.unshift(booking);
+                    addHistory(booking.id, teacher.name, 'Propôs agendamento', `${student.name} • ${modality} • ${date} ${time}`);
+                    closeModal();
+                    showToast('Proposta enviada! Aguardando pagamento do responsável.', 'success');
+                    state.activeTab = 'bookings';
+                    render();
+                }
+
+                function saveTeacherProfile(e) {
+                    e.preventDefault();
+                    const teacher = state.teachers.find(t => String(t.id) === String(state.currentUser.id)) || state.teachers[0];
+                    teacher.name = document.getElementById('t-name').value.trim() || teacher.name;
+                    teacher.formationDetail = document.getElementById('t-formation-detail').value.trim() || teacher.formationDetail;
+                    teacher.bio = document.getElementById('t-bio').value.trim();
+                    teacher.career = document.getElementById('t-career').value.trim();
+                    teacher.basePrice = Number(document.getElementById('t-base-price').value) || teacher.basePrice;
+                    teacher.extraSubjectPrice = Number(document.getElementById('t-extra-price').value) || teacher.extraSubjectPrice;
+                    teacher.modality = document.getElementById('t-modality').value;
+                    const checked = Array.from(document.querySelectorAll('input[name="t-subject"]:checked')).map(c => c.value);
+                    if (checked.length) teacher.subjects = checked;
+                    state.currentUser.name = teacher.name;
+                    showToast('Perfil do professor atualizado!', 'success');
+                    render();
+                }
+
                 async function handleAuthSubmit(e) {
                     e.preventDefault();
                     const email = document.getElementById('auth-email').value.trim();
@@ -425,6 +579,15 @@
                                     id: String(data.id), name: data.nome, email: data.email,
                                     photo: `https://placehold.co/150x150/1D4ED8/FFFFFF?text=${data.nome.slice(0,2).toUpperCase()}`,
                                     phone: '', address: {}, students: []
+                                });
+                            }
+                            if (role === 'teacher' && !state.teachers.some(t => t.email.toLowerCase() === data.email.toLowerCase())) {
+                                state.teachers.unshift({
+                                    id: String(data.id), name: data.nome, email: data.email,
+                                    photo: `https://placehold.co/150x150/0F244A/EAB308?text=${data.nome.slice(0,2).toUpperCase()}`,
+                                    formation: 'Pedagogia', formationDetail: 'Licenciatura em Pedagogia',
+                                    bio: 'Complete seu resumo de carreira no perfil.', career: 'A preencher',
+                                    subjects: FORMATION_SUBJECTS['Pedagogia'], extraSubjectPrice: 20, basePrice: 60, rating: 5.0, modality: 'Ambos', city: 'Salvador - BA'
                                 });
                             }
                             state.activeTab = role === 'admin' ? 'admin' : 'home';
@@ -461,7 +624,7 @@
                                 photo: `https://placehold.co/150x150/0F244A/EAB308?text=${name.slice(0,2).toUpperCase()}`,
                                 formation, formationDetail: `Formação em ${formation}`,
                                 bio: 'Complete seu resumo de carreira no perfil.', career: 'A preencher',
-                                subjects, extraSubjectPrice: 20, basePrice: 60, rating: 5.0, modality: 'Online', city: 'Salvador - BA'
+                                subjects, extraSubjectPrice: 20, basePrice: 60, rating: 5.0, modality: 'Ambos', city: 'Salvador - BA'
                             });
                         } else {
                             state.parents.unshift({
@@ -618,18 +781,6 @@
                                     <p class="text-blue-100 text-base max-w-lg leading-relaxed mb-8">
                                         Agende aulas de reforço escolar <strong>online ou presenciais</strong> com educadores qualificados. Cada professor leciona apenas as disciplinas compatíveis com sua formação acadêmica.
                                     </p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg">
-                                        <div class="bg-white/10 border border-white/10 rounded-xl p-4">
-                                            <i data-lucide="shield-check" class="w-5 h-5 text-ouro mb-2"></i>
-                                            <h4 class="font-semibold text-sm">Formação Verificada</h4>
-                                            <p class="text-xs text-blue-100 mt-1">Disciplinas liberadas conforme a formação de cada docente.</p>
-                                        </div>
-                                        <div class="bg-white/10 border border-white/10 rounded-xl p-4">
-                                            <i data-lucide="lock" class="w-5 h-5 text-ouro mb-2"></i>
-                                            <h4 class="font-semibold text-sm">Privacidade Garantida</h4>
-                                            <p class="text-xs text-blue-100 mt-1">Endereço revelado somente após confirmação e pagamento.</p>
-                                        </div>
-                                    </div>
                                 </div>
                                 <div class="mt-10 pt-6 border-t border-white/10 text-xs text-blue-200 flex justify-between">
                                     <span>${state.brandName} • Educação com Excelência</span>
@@ -683,12 +834,19 @@
                     const u = state.currentUser;
                     const tabs = u.role === 'admin'
                         ? [{ id: 'admin', label: 'Painel Admin', icon: 'bar-chart-3' }]
-                        : [
-                            { id: 'home', label: 'Encontrar Professores', icon: 'search' },
-                            { id: 'bookings', label: 'Agendamentos', icon: 'calendar' },
-                            { id: 'history', label: 'Histórico', icon: 'history' },
-                            { id: 'plans', label: 'Planos', icon: 'crown' }
-                        ];
+                        : u.role === 'teacher'
+                            ? [
+                                { id: 'home', label: 'Oportunidades', icon: 'sparkles' },
+                                { id: 'bookings', label: 'Agendamentos', icon: 'calendar' },
+                                { id: 'history', label: 'Histórico', icon: 'history' },
+                                { id: 'plans', label: 'Planos', icon: 'crown' }
+                            ]
+                            : [
+                                { id: 'home', label: 'Encontrar Professores', icon: 'search' },
+                                { id: 'bookings', label: 'Agendamentos', icon: 'calendar' },
+                                { id: 'history', label: 'Histórico', icon: 'history' },
+                                { id: 'plans', label: 'Planos', icon: 'crown' }
+                            ];
 
                     return `
                         <header class="bg-superficie border-b border-slate-200 sticky top-0 z-30">
@@ -721,7 +879,6 @@
                                                 <div class="text-sm font-bold text-brasao truncate">${u.name}</div>
                                                 <div class="text-xs text-slate-500 truncate">${u.email || ''}</div>
                                             </div>
-
                                             <div class="py-1">
                                                 ${u.role !== 'admin' ? `
                                                     <button onclick="state.activeTab='profile'; state.menuOpen=false; render();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-brasao hover:bg-slate-50 transition">
@@ -738,29 +895,21 @@
                                                     <span>Planos</span>
                                                 </button>
                                             </div>
-
                                             <div class="border-t border-slate-100 pt-2 pb-1">
-                                                <div class="px-4 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Configurações</div>
                                                 <label class="w-full flex items-center justify-between px-4 py-2.5 text-sm text-brasao hover:bg-slate-50 cursor-pointer transition">
                                                     <span class="flex items-center gap-3">
                                                         <i data-lucide="${state.darkMode ? 'moon' : 'sun'}" class="w-4 h-4 text-ouro"></i>
                                                         <span>Modo Noturno</span>
                                                     </span>
-                                                    <span class="relative inline-flex items-center">
-                                                        <input type="checkbox" class="sr-only peer" ${state.darkMode ? 'checked' : ''} onchange="toggleDarkModeFromSwitch(this.checked)">
-                                                        <span class="w-11 h-6 bg-slate-300 peer-checked:bg-safira rounded-full transition-colors"></span>
-                                                        <span class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform peer-checked:translate-x-5"></span>
-                                                    </span>
+                                                    <input type="checkbox" ${state.darkMode ? 'checked' : ''} onchange="toggleDarkModeFromSwitch(this.checked)">
                                                 </label>
                                             </div>
-
                                             <div class="border-t border-slate-100 py-1">
                                                 <button onclick="state.activeTab='support'; state.menuOpen=false; render();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-brasao hover:bg-slate-50 transition">
                                                     <i data-lucide="headphones" class="w-4 h-4 text-safira"></i>
                                                     <span>Suporte</span>
                                                 </button>
                                             </div>
-
                                             <div class="border-t border-slate-100 pt-1">
                                                 <button onclick="logoutSession();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 font-semibold hover:bg-red-50 transition">
                                                     <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -931,24 +1080,6 @@
                                     </button>
                                 </div>
 
-                                <div class="bg-superficie rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-4 items-center justify-between">
-                                    <div class="flex flex-wrap items-center gap-3">
-                                        <div class="flex items-center gap-2 text-sm font-semibold text-brasao">
-                                            <i data-lucide="filter" class="w-4 h-4 text-safira"></i> Filtros:
-                                        </div>
-                                        <select onchange="state.parentFilters.subject = this.value; render();" class="rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
-                                            <option value="Todas" ${state.parentFilters.subject === 'Todas' ? 'selected' : ''}>Todas as matérias</option>
-                                            ${ALL_SUBJECTS.map(s => `<option value="${s}" ${state.parentFilters.subject === s ? 'selected' : ''}>${s}</option>`).join('')}
-                                        </select>
-                                        <select onchange="state.parentFilters.modality = this.value; render();" class="rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
-                                            <option value="Todas" ${state.parentFilters.modality === 'Todas' ? 'selected' : ''}>Online e Presencial</option>
-                                            <option value="Online" ${state.parentFilters.modality === 'Online' ? 'selected' : ''}>Online</option>
-                                            <option value="Presencial" ${state.parentFilters.modality === 'Presencial' ? 'selected' : ''}>Presencial</option>
-                                        </select>
-                                    </div>
-                                    <span class="text-xs font-medium text-slate-500">${filteredTeachers.length} professor(es) disponível(is)</span>
-                                </div>
-
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     ${filteredTeachers.map(t => `
                                         <div class="bg-superficie rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between space-y-4">
@@ -965,24 +1096,18 @@
                                                     <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">★ ${t.rating.toFixed(1)}</span>
                                                 </div>
                                                 <p class="text-sm text-slate-600">${t.bio}</p>
-                                                <div>
-                                                    <span class="text-[11px] font-bold uppercase text-slate-400">Habilitado(a) em:</span>
-                                                    <div class="flex flex-wrap gap-1.5 mt-1.5">
-                                                        ${t.subjects.map(s => `<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-safira text-xs font-semibold">${s}</span>`).join('')}
-                                                    </div>
+                                                <div class="flex flex-wrap gap-1.5">
+                                                    ${t.subjects.map(s => `<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-safira text-xs font-semibold">${s}</span>`).join('')}
                                                 </div>
                                             </div>
                                             <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                                                 <div>
                                                     <span class="text-xs text-slate-500 block">A partir de</span>
                                                     <span class="text-xl font-extrabold text-brasao">${formatCurrency(t.basePrice)}</span>
-                                                    <span class="text-xs text-slate-400">/aula</span>
                                                 </div>
                                                 <div class="flex gap-2">
                                                     <button onclick="openTeacherProfileModal('${t.id}')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-brasao text-xs font-semibold hover:bg-slate-50">Ver Perfil Completo</button>
-                                                    <button onclick="requestBooking('${t.id}')" class="px-4 py-2.5 rounded-xl bg-safira text-white text-xs font-semibold hover:bg-brasao transition flex items-center gap-1.5">
-                                                        <i data-lucide="calendar-plus" class="w-4 h-4"></i> Solicitar Agendamento
-                                                    </button>
+                                                    <button onclick="requestBooking('${t.id}')" class="px-4 py-2.5 rounded-xl bg-safira text-white text-xs font-semibold hover:bg-brasao transition">Solicitar Agendamento</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -992,17 +1117,108 @@
                         `;
                     }
 
+                    // TEACHER VIEWS
                     const teacher = state.teachers.find(t => String(t.id) === String(u.id)) || state.teachers[0];
                     if (state.activeTab === 'profile') {
                         return `
-                            <div class="max-w-4xl mx-auto p-6 bg-superficie rounded-2xl border space-y-4">
+                            <form onsubmit="saveTeacherProfile(event)" class="max-w-4xl mx-auto p-6 bg-superficie rounded-2xl border space-y-5">
                                 <h2 class="text-xl font-bold text-brasao">Perfil & Carreira</h2>
                                 ${renderDropzone('teacher', teacher.photo)}
-                                <p class="text-sm"><strong>Formação:</strong> ${teacher.formationDetail}</p>
-                                <p class="text-sm"><strong>Matérias habilitadas:</strong> ${teacher.subjects.join(', ')}</p>
+                                <div class="grid md:grid-cols-2 gap-3">
+                                    <input id="t-name" value="${teacher.name}" placeholder="Nome profissional" class="px-3 py-2 rounded-xl border text-sm">
+                                    <select id="t-modality" class="px-3 py-2 rounded-xl border text-sm">
+                                        <option value="Ambos" ${teacher.modality === 'Ambos' ? 'selected' : ''}>Online e Presencial</option>
+                                        <option value="Online" ${teacher.modality === 'Online' ? 'selected' : ''}>Online</option>
+                                        <option value="Presencial" ${teacher.modality === 'Presencial' ? 'selected' : ''}>Presencial</option>
+                                    </select>
+                                    <input id="t-formation-detail" value="${teacher.formationDetail}" placeholder="Formação" class="md:col-span-2 px-3 py-2 rounded-xl border text-sm">
+                                    <input id="t-base-price" type="number" value="${teacher.basePrice}" placeholder="Valor base" class="px-3 py-2 rounded-xl border text-sm">
+                                    <input id="t-extra-price" type="number" value="${teacher.extraSubjectPrice}" placeholder="Acréscimo por matéria" class="px-3 py-2 rounded-xl border text-sm">
+                                </div>
+                                <textarea id="t-bio" rows="3" placeholder="Apresentação" class="w-full px-3 py-2 rounded-xl border text-sm">${teacher.bio}</textarea>
+                                <input id="t-career" value="${teacher.career}" placeholder="Resumo da carreira" class="w-full px-3 py-2 rounded-xl border text-sm">
+                                <div class="flex flex-wrap gap-2">
+                                    ${(FORMATION_SUBJECTS[teacher.formation] || ALL_SUBJECTS).map(s => `
+                                        <label class="text-xs px-3 py-1.5 border rounded-lg cursor-pointer">
+                                            <input type="checkbox" name="t-subject" value="${s}" ${teacher.subjects.includes(s) ? 'checked' : ''}> ${s}
+                                        </label>
+                                    `).join('')}
+                                </div>
+                                <button class="px-5 py-2.5 rounded-xl bg-safira text-white text-sm font-semibold">Salvar Perfil</button>
+                            </form>
+                        `;
+                    }
+
+                    if (state.activeTab === 'home') {
+                        const opportunities = [];
+                        state.parents.forEach(p => {
+                            (p.students || []).forEach(s => {
+                                const match = (s.improvements || []).some(imp => teacher.subjects.includes(imp));
+                                if (!state.teacherFilters.onlyMySubjects || match) {
+                                    opportunities.push({ parent: p, student: s, match });
+                                }
+                            });
+                        });
+
+                        return `
+                            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in space-y-6">
+                                <div class="bg-gradient-to-r from-brasao to-safira text-white rounded-2xl p-6 sm:p-8 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                    <div>
+                                        <span class="inline-block px-3 py-1 rounded-full bg-ouro/20 text-ouro text-xs font-bold mb-2">Área do Professor</span>
+                                        <h2 class="text-2xl sm:text-3xl font-bold">Oportunidades • Pais & Alunos</h2>
+                                        <p class="text-blue-100 text-sm mt-1">Suas matérias habilitadas: <strong>${teacher.subjects.join(', ')}</strong>.</p>
+                                    </div>
+                                    <button onclick="state.activeTab='profile'; render();" class="shrink-0 px-5 py-2.5 rounded-xl bg-ouro text-brasao font-bold text-sm hover:brightness-95 transition">
+                                        Editar Perfil & Carreira
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center justify-between bg-superficie p-4 rounded-2xl border border-slate-200">
+                                    <label class="inline-flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-brasao">
+                                        <input type="checkbox" ${state.teacherFilters.onlyMySubjects ? 'checked' : ''} onchange="state.teacherFilters.onlyMySubjects = this.checked; render();">
+                                        Mostrar apenas alunos vinculados às matérias da minha formação
+                                    </label>
+                                    <span class="text-xs text-slate-500">${opportunities.length} oportunidade(s)</span>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    ${opportunities.map(({ parent, student, match }) => `
+                                        <div class="bg-superficie rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between space-y-4">
+                                            <div class="space-y-3">
+                                                <div class="flex items-start justify-between gap-3">
+                                                    <div class="flex items-center gap-3">
+                                                        <img src="${parent.photo}" class="w-12 h-12 rounded-xl object-cover border border-ouro">
+                                                        <div>
+                                                            <h3 class="font-bold text-brasao">${student.name} • <span class="text-safira">${student.year}</span></h3>
+                                                            <p class="text-xs text-slate-500">Responsável: ${parent.name} • ${parent.address?.city || 'Salvador'}/${parent.address?.state || 'BA'}</p>
+                                                        </div>
+                                                    </div>
+                                                    ${match ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Compatível</span>' : ''}
+                                                </div>
+                                                <p class="text-sm text-slate-600 bg-fundo p-3.5 rounded-xl border">${student.description || 'Melhoria escolar.'}</p>
+                                                <div class="flex flex-wrap gap-1.5">
+                                                    ${(student.improvements || []).map(imp => `
+                                                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${teacher.subjects.includes(imp) ? 'bg-blue-50 text-safira' : 'bg-slate-100 text-slate-500'}">
+                                                            ${imp} ${teacher.subjects.includes(imp) ? '✓' : ''}
+                                                        </span>
+                                                    `).join('')}
+                                                </div>
+                                            </div>
+                                            <div class="pt-4 border-t border-slate-100 flex justify-end gap-2">
+                                                <button onclick="openParentProfileModal('${parent.id}', '${student.id}')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-brasao text-xs font-semibold hover:bg-slate-50">
+                                                    Ver Perfil do Responsável
+                                                </button>
+                                                <button onclick="openTeacherProposalModal('${parent.id}', '${student.id}')" class="px-4 py-2.5 rounded-xl bg-safira text-white text-xs font-semibold hover:bg-brasao transition">
+                                                    Propor Agendamento
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
                             </div>
                         `;
                     }
+
                     return `
                         <div class="max-w-5xl mx-auto p-6 space-y-4">
                             <h2 class="text-xl font-bold text-brasao">Agendamentos & Alunos</h2>
@@ -1012,18 +1228,19 @@
                                     ? formatFullAddress(parent?.address)
                                     : 'Endereço liberado após confirmação do pagamento';
                                 return `
-                                    <div class="bg-superficie p-5 rounded-2xl border flex justify-between items-center">
+                                    <div class="bg-superficie p-5 rounded-2xl border flex flex-col sm:flex-row justify-between sm:items-center gap-4">
                                         <div>
                                             <h3 class="font-bold text-brasao">${b.studentName} (${b.parentName})</h3>
-                                            <p class="text-xs text-slate-500">Status: <strong>${b.status}</strong> • ${b.modality}</p>
+                                            <p class="text-xs text-slate-500">Status: <strong>${b.status}</strong> • ${b.modality} • Líquido: ${formatCurrency(b.teacherNet)}</p>
                                             <p class="text-xs text-safira mt-1">${addressText}</p>
                                         </div>
-                                        ${b.status === 'Pendente Aceite' ? `
-                                            <div class="flex gap-2">
+                                        <div class="flex flex-wrap gap-2">
+                                            <button onclick="openParentProfileModal('${b.parentId}')" class="px-3 py-1.5 rounded-lg border text-xs font-semibold">Ver Responsável</button>
+                                            ${b.status === 'Pendente Aceite' ? `
                                                 <button onclick="respondBooking('${b.id}', true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Aceitar</button>
                                                 <button onclick="respondBooking('${b.id}', false)" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">Recusar</button>
-                                            </div>
-                                        ` : ''}
+                                            ` : ''}
+                                        </div>
                                     </div>
                                 `;
                             }).join('')}
