@@ -215,6 +215,30 @@
                     if (!response.ok) throw new Error(data?.message || data?.erro || `Erro HTTP ${response.status}`);
                     return data;
                 }
+                const API_ROUTES = {
+                    auth: {
+                        login: '/Auth/login',
+                        cadastro: '/Auth/cadastro'
+                    },
+                    perfil: {
+                        professores: '/Perfil/professores',
+                        meuPerfil: '/Perfil/me',
+                        atualizar: '/Perfil'
+                    },
+                    agendamentos: {
+                        meus: '/Agendamentos/meus',
+                        criar: '/Agendamentos',
+                        responder: (id) => `/Agendamentos/${id}/responder`,
+                        pagar: (id) => `/Agendamentos/${id}/pagar`
+                    },
+                    admin: {
+                        resumo: '/Admin/resumo',
+                        usuarios: '/Admin/usuarios',
+                        bloquearUsuario: (id) => `/Admin/usuarios/${id}/bloquear`
+                    }
+                };
+
+
 
                 function logoutSession() {
                     localStorage.removeItem('banca_token');

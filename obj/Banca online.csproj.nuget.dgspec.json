@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\023.984072\\source\\repos\\Banca online\\Banca online\\Banca online.csproj": {}
+    "C:\\Users\\mateu\\source\\repos\\Banca-Online\\Banca online.csproj": {}
   },
   "projects": {
-    "C:\\Users\\023.984072\\source\\repos\\Banca online\\Banca online\\Banca online.csproj": {
+    "C:\\Users\\mateu\\source\\repos\\Banca-Online\\Banca online.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\023.984072\\source\\repos\\Banca online\\Banca online\\Banca online.csproj",
+        "projectUniqueName": "C:\\Users\\mateu\\source\\repos\\Banca-Online\\Banca online.csproj",
         "projectName": "Banca online",
-        "projectPath": "C:\\Users\\023.984072\\source\\repos\\Banca online\\Banca online\\Banca online.csproj",
-        "packagesPath": "C:\\Users\\023.984072\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\023.984072\\source\\repos\\Banca online\\Banca online\\obj\\",
+        "projectPath": "C:\\Users\\mateu\\source\\repos\\Banca-Online\\Banca online.csproj",
+        "packagesPath": "C:\\Users\\mateu\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\mateu\\source\\repos\\Banca-Online\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\023.984072\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\mateu\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -105,7 +105,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

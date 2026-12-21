@@ -15,7 +15,7 @@ builder.Services.AddSwaggerGen();
 
 var apiKey = builder.Configuration["ApiSettings:ApiKey"];
 
-// A BANANA DO CLUSTER PARA O TIDB
+// A BANANA DO SUPABASE
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("ConexaoPadrao")));
@@ -34,12 +34,6 @@ builder.Services.AddCors(options =>
     });
 });
 
-// Entity Framework + MySQL
-//var connectionString = builder.Configuration.GetConnectionString("ConexãoPadrao")
-//    ?? throw new InvalidOperationException("Connection string 'ConexãoPadrao' não configurada.");
-
-//builder.Services.AddDbContext<AppDbContext>(options =>
-//    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
 // Repositórios
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
@@ -72,8 +66,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddAuthorization();
-
-
 
 
 
