@@ -548,22 +548,51 @@
                     render();
                 }
 
-                function saveTeacherProfile(e) {
+                async function saveTeacherProfile(e) {
                     e.preventDefault();
                     const teacher = state.teachers.find(t => String(t.id) === String(state.currentUser.id)) || state.teachers[0];
-                    teacher.name = document.getElementById('t-name').value.trim() || teacher.name;
-                    teacher.formationDetail = document.getElementById('t-formation-detail').value.trim() || teacher.formationDetail;
-                    teacher.bio = document.getElementById('t-bio').value.trim();
-                    teacher.career = document.getElementById('t-career').value.trim();
-                    teacher.basePrice = Number(document.getElementById('t-base-price').value) || teacher.basePrice;
-                    teacher.extraSubjectPrice = Number(document.getElementById('t-extra-price').value) || teacher.extraSubjectPrice;
-                    teacher.modality = document.getElementById('t-modality').value;
+
+                    const name = document.getElementById('t-name').value.trim() || teacher.name;
+                    const formationDetail = document.getElementById('t-formation-detail').value.trim() || teacher.formationDetail;
+                    const bio = document.getElementById('t-bio').value.trim();
+                    const career = document.getElementById('t-career').value.trim();
+                    const basePrice = Number(document.getElementById('t-base-price').value) || teacher.basePrice;
+                    const extraSubjectPrice = Number(document.getElementById('t-extra-price').value) || teacher.extraSubjectPrice;
+                    const modality = document.getElementById('t-modality').value;
                     const checked = Array.from(document.querySelectorAll('input[name="t-subject"]:checked')).map(c => c.value);
-                    if (checked.length) teacher.subjects = checked;
-                    state.currentUser.name = teacher.name;
-                    showToast('Perfil do professor atualizado!', 'success');
-                    render();
+                    const subjects = checked.length ? checked : teacher.subjects;
+
+                    try {
+                        await apiFetch('/Perfil/professor', {
+                            method: 'PUT',
+                            body: JSON.stringify({
+                                Nome: name,
+                                Formacao: formationDetail,
+                                BioCarreira: bio || career,
+                                DisciplinasHabilitadas: subjects,
+                                ValorBaseAula: basePrice,
+                                AcrescimoPorMateria: extraSubjectPrice
+                            })
+                        });
+
+                        teacher.name = name;
+                        teacher.formationDetail = formationDetail;
+                        teacher.bio = bio;
+                        teacher.career = career;
+                        teacher.basePrice = basePrice;
+                        teacher.extraSubjectPrice = extraSubjectPrice;
+                        teacher.modality = modality;
+                        teacher.subjects = subjects;
+                        state.currentUser.name = name;
+
+                        await loadMyProfileFromApi();
+                        showToast('Perfil do professor salvo no banco!', 'success');
+                        render();
+                    } catch (err) {
+                        showToast(err.message || 'Erro ao salvar perfil do professor.', 'warning');
+                    }
                 }
+
 
                 async function handleAuthSubmit(e) {
                     e.preventDefault();
@@ -584,6 +613,12 @@
                             const roleMap = { 'Professor': 'teacher', 'Responsavel': 'parent', 'Admin': 'admin', 'Administrador': 'admin' };
                             const role = roleMap[data.perfil] || (email.toLowerCase() === 'admin@bancaonline.com.br' ? 'admin' : 'parent');
                             state.currentUser = { role, id: String(data.id), name: data.nome, email: data.email, token: data.token };
+                            await Promise.all([
+                                loadMyProfileFromApi(),
+                                loadTeachersFromApi(),
+                                loadBookingsFromApi()
+                            ]);
+
                             if (role === 'parent' && !state.parents.some(p => p.email.toLowerCase() === data.email.toLowerCase())) {
                                 state.parents.unshift({
                                     id: String(data.id), name: data.nome, email: data.email,
@@ -713,9 +748,10 @@
                     render();
                 }
 
-                function saveParentAddress(e) {
+                async function saveParentAddress(e) {
                     e.preventDefault();
                     const parent = state.parents.find(p => String(p.id) === String(state.currentUser.id)) || state.parents[0];
+
                     const addr = {
                         cep: formatCep(document.getElementById('addr-cep').value),
                         street: document.getElementById('addr-street').value.trim(),
@@ -726,15 +762,38 @@
                         state: document.getElementById('addr-state').value.trim().toUpperCase()
                     };
                     if (!isAddressValid(addr)) return showToast('Preencha CEP válido, logradouro, número, bairro, cidade e UF.', 'warning');
-                    parent.name = document.getElementById('p-name').value.trim() || parent.name;
-                    parent.phone = document.getElementById('p-phone').value.trim();
-                    parent.address = addr;
-                    state.currentUser.name = parent.name;
-                    showToast('Perfil e endereço salvos!', 'success');
-                    render();
+
+                    const name = document.getElementById('p-name').value.trim() || parent.name;
+                    const phone = document.getElementById('p-phone').value.trim();
+                    const firstStudent = parent.students?.[0];
+                    const anoNum = parseInt((firstStudent?.year || '1').replace(/\D/g, ''), 10) || 1;
+
+                    try {
+                        await apiFetch('/Perfil/responsavel', {
+                            method: 'PUT',
+                            body: JSON.stringify({
+                                Nome: name,
+                                Telefone: phone,
+                                NomeAluno: firstStudent?.name || '',
+                                AnoEscolar: anoNum,
+                                Melhorias: firstStudent?.improvements || []
+                            })
+                        });
+
+                        parent.name = name;
+                        parent.phone = phone;
+                        parent.address = addr;
+                        state.currentUser.name = name;
+
+                        showToast('Perfil e endereço salvos no banco!', 'success');
+                        render();
+                    } catch (err) {
+                        showToast(err.message || 'Erro ao salvar perfil do responsável.', 'warning');
+                    }
                 }
 
-                function addStudent(e) {
+
+                async function addStudent(e) {
                     e.preventDefault();
                     const parent = state.parents.find(p => String(p.id) === String(state.currentUser.id)) || state.parents[0];
                     const name = document.getElementById('st-name').value.trim();
@@ -742,10 +801,29 @@
                     const desc = document.getElementById('st-desc').value.trim();
                     const improvements = Array.from(document.querySelectorAll('input[name="st-imp"]:checked')).map(c => c.value);
                     if (!name || !improvements.length) return showToast('Informe o nome e ao menos uma melhoria.', 'warning');
-                    parent.students.push({ id: 's' + Date.now(), name, year, improvements, description: desc });
-                    showToast('Aluno adicionado!', 'success');
-                    render();
+
+                    const anoNum = parseInt(year.replace(/\D/g, ''), 10) || 1;
+
+                    try {
+                        await apiFetch('/Perfil/responsavel', {
+                            method: 'PUT',
+                            body: JSON.stringify({
+                                Nome: parent.name,
+                                Telefone: parent.phone || '',
+                                NomeAluno: name,
+                                AnoEscolar: anoNum,
+                                Melhorias: improvements
+                            })
+                        });
+
+                        parent.students = [{ id: 'db-student-1', name, year, improvements, description: desc }];
+                        showToast('Aluno salvo no banco!', 'success');
+                        render();
+                    } catch (err) {
+                        showToast(err.message || 'Erro ao salvar aluno.', 'warning');
+                    }
                 }
+
 
                 function sendSupportMessage(e) {
                     e.preventDefault();

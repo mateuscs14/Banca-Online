@@ -89,6 +89,8 @@ public class PerfilController : ControllerBase
         if (resp == null) return NotFound();
 
         resp.Nome = dto.Nome.Trim();
+        if (!string.IsNullOrWhiteSpace(dto.Telefone))
+            resp.Telefone = dto.Telefone.Trim();
         resp.NomeAluno = dto.NomeAluno.Trim();
         resp.AnoEscolar = dto.AnoEscolar;
         resp.NecessidadesCsv = string.Join(", ", dto.Melhorias);
@@ -109,6 +111,7 @@ public record AtualizarProfessorDTO(
 
 public record AtualizarResponsavelDTO(
     string Nome,
+    string? Telefone,
     string NomeAluno,
     int AnoEscolar,
     List<string> Melhorias

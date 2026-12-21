@@ -294,4 +294,4 @@ C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\refint\Banca online.d
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\Banca online.pdb
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\Banca online.genruntimeconfig.cache
 C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\ref\Banca online.dll
-C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\compressed\ht96zmkk34-{0}-50xphe52fk-50xphe52fk.gz
+C:\Users\mateu\source\repos\Banca-Online\obj\Debug\net10.0\compressed\ht96zmkk34-{0}-mf1m47jj9c-mf1m47jj9c.gz
