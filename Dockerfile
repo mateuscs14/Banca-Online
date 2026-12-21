@@ -22,4 +22,4 @@ ENV ASPNETCORE_URLS=http://+:8080
 
 EXPOSE 8080
 
-ENTRYPOINT ["dotnet", "BancaOnline.dll"]​
+ENTRYPOINT ["dotnet", "Banca Online.dll"]​
