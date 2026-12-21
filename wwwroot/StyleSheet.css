@@ -1,0 +1,105 @@
+﻿:root {
+    --bg-page: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --text-main: #0F172A;
+    --border-subtle: #E2E8F0;
+}
+
+body.dark-mode {
+    --bg-page: #0B1220;
+    --bg-surface: #111C33;
+    --text-main: #E2E8F0;
+    --border-subtle: #243554;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    body.dark-mode .bg-superficie,
+    body.dark-mode .bg-white {
+        background-color: var(--bg-surface) !important;
+        color: var(--text-main) !important;
+    }
+
+    body.dark-mode .bg-fundo,
+    body.dark-mode .bg-slate-50,
+    body.dark-mode .bg-slate-100 {
+        background-color: #0F172A !important;
+        color: var(--text-main) !important;
+    }
+
+    body.dark-mode .border-slate-200,
+    body.dark-mode .border-slate-100 {
+        border-color: var(--border-subtle) !important;
+    }
+
+    body.dark-mode .text-brasao {
+        color: #F8FAFC !important;
+    }
+
+    body.dark-mode .text-slate-600,
+    body.dark-mode .text-slate-500 {
+        color: #94A3B8 !important;
+    }
+
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+        background-color: #0B1220;
+        color: #F8FAFC;
+        border-color: #334155;
+    }
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #94A3B8;
+    }
+
+.fade-in {
+    animation: fadeIn 0.25s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-active {
+    border-bottom: 3px solid #EAB308;
+    color: #0F244A;
+    font-weight: 700;
+}
+
+body.dark-mode .tab-active {
+    color: #FACC15;
+}
+
+.dropzone-active {
+    border-color: #1D4ED8 !important;
+    background-color: rgba(29, 78, 216, 0.08) !important;
+}
