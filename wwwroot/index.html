@@ -34,6 +34,18 @@
                     }
                 };
     </script>
+    <style>
+        .tab-active {
+            border-bottom: 3px solid #EAB308;
+            color: #0F244A;
+            font-weight: 600;
+        }
+
+        .admin-dark-header .tab-active {
+            color: #F8FAFC;
+            border-bottom: 3px solid #EAB308;
+        }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col">
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
@@ -64,16 +76,28 @@
                     registerRole: 'parent',
                     registerFormation: 'Pedagogia',
                     activeTab: 'home',
+                    supportTargetEmail: 'ana.ferreira@email.com',
                     blockedEmails: [],
                     platformConfig: {
                         commissionRate: 0.05,
                         monthlyPlanPrice: 49.90,
-                        annualPlanPrice: 479.00,
-                        totalVisits: 1482
+                        annualPlanPrice: 478.80,
+                        totalVisits: 1485
                     },
+                    adminActivities: [
+                        { user: 'Administrador Geral', role: 'Administrador', date: '21/12/2026 20:39', action: 'Login no Painel Administrativo' },
+                        { user: 'Mateus cesar santos', role: 'Responsável', date: '20/12/2026 12:53', action: 'Criou nova conta' },
+                        { user: 'Ana Paula Ferreira', role: 'Responsável', date: '20/12/2026 09:12', action: 'Realizou login na plataforma' },
+                        { user: 'Prof. Ricardo Santos', role: 'Professor', date: '20/12/2026 08:45', action: 'Enviou mensagem ao suporte' },
+                        { user: 'Marcelo Almeida', role: 'Responsável', date: '19/12/2026 21:30', action: 'Solicitou agendamento com Profa. Mariana' }
+                    ],
                     subscriptions: [
-                        { id: 'sub1', userName: 'Ana Paula Ferreira', role: 'Responsável', plan: 'Mensal', amount: 49.90, method: 'PIX', date: '10/12/2026' },
-                        { id: 'sub2', userName: 'Profa. Mariana Oliveira', role: 'Professor', plan: 'Anual', amount: 479.00, method: 'Cartão', date: '05/12/2026' }
+                        { id: 'sub1', userName: 'Ana Paula Ferreira', role: 'Responsável', plan: 'Anual', amount: 478.80, method: 'PIX', date: '10/12/2026' },
+                        { id: 'sub2', userName: 'Marcelo Almeida', role: 'Responsável', plan: 'Mensal', amount: 49.90, method: 'Cartão', date: '08/12/2026' },
+                        { id: 'sub3', userName: 'Profa. Mariana Oliveira', role: 'Professor', plan: 'Anual', amount: 478.80, method: 'PIX', date: '05/12/2026' },
+                        { id: 'sub4', userName: 'Prof. Ricardo Santos', role: 'Professor', plan: 'Mensal', amount: 49.90, method: 'PIX', date: '04/12/2026' },
+                        { id: 'sub5', userName: 'Profa. Beatriz Lima', role: 'Professor', plan: 'Mensal', amount: 49.90, method: 'Cartão', date: '02/12/2026' },
+                        { id: 'sub6', userName: 'Juliana Costa', role: 'Responsável', plan: 'Mensal', amount: 49.90, method: 'PIX', date: '01/12/2026' }
                     ],
                     parentFilters: { subject: 'Todas', modality: 'Todas' },
                     teacherFilters: { onlyMySubjects: true },
@@ -211,7 +235,7 @@
                             commissionFee: 4.25,
                             teacherNet: 80.75,
                             paymentMethod: 'PIX',
-                            status: 'Confirmado e Pago'
+                            status: 'Confirmado'
                         }
                     ],
                     history: [
@@ -220,8 +244,8 @@
                         { id: 'h3', bookingId: 'b101', actor: 'Ana Paula Ferreira', action: 'Pagamento confirmado (PIX)', detail: 'Endereço liberado para a aula', date: '18/12/2026 10:30' }
                     ],
                     supportMessages: [
-                        { id: 'm1', sender: 'Ana Paula Ferreira', role: 'parent', targetEmail: 'ana.ferreira@email.com', text: 'Olá, preciso atualizar o telefone do meu perfil.', date: '19/12/2026 14:10' },
-                        { id: 'm2', sender: 'Administração', role: 'admin', targetEmail: 'ana.ferreira@email.com', text: 'Recebido! Você pode alterar na aba Meu Perfil ou pedir ajuste direto aqui.', date: '19/12/2026 14:15' }
+                        { id: 'm1', sender: 'Ana Paula Ferreira', role: 'parent', targetEmail: 'ana.ferreira@email.com', text: 'Olá, suporte! Gostaria de solicitar a atualização do meu endereço no cadastro caso seja necessário confirmar algum comprovante.', date: '19/12/2026 14:20' },
+                        { id: 'm2', sender: 'Prof. Ricardo Santos', role: 'teacher', targetEmail: 'ricardo.santos@bancaonline.com.br', text: 'Boa tarde! Gostaria de atualizar meu perfil com uma nova especialização.', date: '20/12/2026 09:15' }
                     ],
                     bookingMessages: [
                         {
@@ -288,7 +312,7 @@
                     return state.bookings.some(b =>
                         String(b.teacherId) === String(teacherId) &&
                         String(b.parentId) === String(parentId) &&
-                        b.status === 'Confirmado e Pago'
+                        (b.status === 'Confirmado e Pago' || b.status === 'Confirmado')
                     );
                 }
 
@@ -311,6 +335,13 @@
 
                 function addHistory(bookingId, actor, action, detail) {
                     state.history.unshift({ id: 'h' + Date.now(), bookingId, actor, action, detail, date: new Date().toLocaleString('pt-BR') });
+                }
+
+                function logAdminActivity(user, role, action) {
+                    state.platformConfig.totalVisits += 1;
+                    const now = new Date();
+                    const dateStr = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                    state.adminActivities.unshift({ user, role, date: dateStr, action });
                 }
 
                 function showToast(message, type = 'success') {
@@ -385,6 +416,49 @@
                     if (file) handlePhotoFile({ files: [file] }, targetType);
                 }
 
+                function openAdminEditUserModal(userType, userId) {
+                    const list = userType === 'parent' ? state.parents : state.teachers;
+                    const u = list.find(x => String(x.id) === String(userId));
+                    if (!u) return;
+
+                    openModal(`
+                        <div class="bg-brasao text-white p-5 rounded-t-2xl flex items-center justify-between">
+                            <div>
+                                <span class="text-xs uppercase font-bold text-ouro">Suporte Administrativo</span>
+                                <h3 class="text-lg font-bold">Editar Perfil: ${u.name}</h3>
+                            </div>
+                            <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
+                        <form onsubmit="saveAdminEditUser(event, '${userType}', '${u.id}')" class="p-6 space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-brasao mb-1">Nome</label>
+                                <input id="adm-edit-name" type="text" value="${u.name}" required class="w-full px-3.5 py-2 rounded-xl border text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-brasao mb-1">E-mail</label>
+                                <input id="adm-edit-email" type="email" value="${u.email}" required class="w-full px-3.5 py-2 rounded-xl border text-sm">
+                            </div>
+                            <div class="flex justify-end gap-2 pt-2">
+                                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border text-xs font-semibold">Cancelar</button>
+                                <button type="submit" class="px-5 py-2 rounded-xl bg-safira text-white text-xs font-semibold">Salvar Alterações</button>
+                            </div>
+                        </form>
+                    `);
+                }
+
+                function saveAdminEditUser(e, userType, userId) {
+                    e.preventDefault();
+                    const list = userType === 'parent' ? state.parents : state.teachers;
+                    const u = list.find(x => String(x.id) === String(userId));
+                    if (!u) return;
+                    u.name = document.getElementById('adm-edit-name').value.trim();
+                    u.email = document.getElementById('adm-edit-email').value.trim();
+                    logAdminActivity('Administrador Geral', 'Administrador', `Editou perfil de ${u.name}`);
+                    closeModal();
+                    showToast(`Perfil de ${u.name} atualizado!`, 'success');
+                    render();
+                }
+
                 function openTeacherProfileModal(teacherId) {
                     const t = state.teachers.find(x => String(x.id) === String(teacherId));
                     if (!t) return;
@@ -438,7 +512,6 @@
                                 <p class="text-slate-600"><strong>Telefone:</strong> ${addressUnlocked ? (parent.phone || 'Não informado') : 'Liberado após confirmação do pagamento'}</p>
                                 <p class="text-slate-600"><strong>Endereço:</strong> ${addressUnlocked ? formatFullAddress(parent.address) : 'Endereço liberado após confirmação do pagamento'}</p>
                             </div>
-
                             <div>
                                 <h4 class="font-bold text-brasao text-xs uppercase tracking-wider mb-2">Filhos & Melhorias Cadastradas</h4>
                                 <div class="space-y-3">
@@ -456,7 +529,6 @@
                                     `).join('')}
                                 </div>
                             </div>
-
                             <div class="flex justify-end gap-2 pt-3 border-t">
                                 <button onclick="closeModal()" class="px-4 py-2 rounded-xl border text-xs font-semibold">Fechar</button>
                                 ${state.currentUser?.role === 'teacher' && student ? `
@@ -660,7 +732,6 @@
                     } catch (_) { }
                 }
 
-
                 async function handleAuthSubmit(e) {
                     e.preventDefault();
                     const email = document.getElementById('auth-email').value.trim();
@@ -679,7 +750,7 @@
                             localStorage.setItem('banca_token', data.token);
                             const roleMap = { 'Professor': 'teacher', 'Responsavel': 'parent', 'Admin': 'admin', 'Administrador': 'admin' };
                             const role = roleMap[data.perfil] || (email.toLowerCase() === 'admin@bancaonline.com.br' ? 'admin' : 'parent');
-                            state.currentUser = { role, id: String(data.id), name: data.nome, email: data.email, token: data.token };
+                            state.currentUser = { role, id: String(data.id), name: role === 'admin' ? 'Administrador Geral' : data.nome, email: data.email, token: data.token };
                             await Promise.all([
                                 loadMyProfileFromApi(),
                                 loadTeachersFromApi(),
@@ -702,8 +773,15 @@
                                     subjects: FORMATION_SUBJECTS['Pedagogia'], extraSubjectPrice: 20, basePrice: 60, rating: 5.0, modality: 'Ambos', city: 'Salvador - BA'
                                 });
                             }
-                            state.activeTab = role === 'admin' ? 'admin' : 'home';
-                            showToast(`Bem-vindo(a), ${data.nome}!`, 'success');
+
+                            logAdminActivity(
+                                state.currentUser.name,
+                                role === 'admin' ? 'Administrador' : role === 'teacher' ? 'Professor' : 'Responsável',
+                                role === 'admin' ? 'Login no Painel Administrativo' : 'Realizou login na plataforma'
+                            );
+
+                            state.activeTab = role === 'admin' ? 'dashboard' : 'home';
+                            showToast(role === 'admin' ? 'Bem-vindo ao Painel do Administrador!' : `Bem-vindo(a), ${data.nome}!`, role === 'admin' ? 'info' : 'success');
                             render();
                             return;
                         }
@@ -746,6 +824,7 @@
                             });
                         }
                         state.currentUser = { role: isTeacher ? 'teacher' : 'parent', id: String(data.id), name: data.nome, email: data.email, token: data.token };
+                        logAdminActivity(data.nome, isTeacher ? 'Professor' : 'Responsável', 'Criou nova conta');
                         state.activeTab = 'profile';
                         showToast('Conta criada com sucesso!', 'success');
                         render();
@@ -769,10 +848,11 @@
                         totalPrice: teacher.basePrice,
                         commissionFee: +(teacher.basePrice * state.platformConfig.commissionRate).toFixed(2),
                         teacherNet: +(teacher.basePrice * (1 - state.platformConfig.commissionRate)).toFixed(2),
-                        paymentMethod: null, status: 'Pendente Aceite'
+                        paymentMethod: null, status: 'Pendente (Professor)'
                     };
                     state.bookings.unshift(booking);
                     addHistory(booking.id, parent.name, 'Solicitou agendamento', `Com ${teacher.name}`);
+                    logAdminActivity(parent.name, 'Responsável', `Solicitou agendamento com ${teacher.name}`);
                     showToast('Solicitação enviada para o professor!', 'success');
                     state.activeTab = 'bookings';
                     render();
@@ -808,7 +888,7 @@
                     const b = state.bookings.find(x => x.id === bookingId);
                     if (!b) return;
                     b.paymentMethod = method;
-                    b.status = 'Confirmado e Pago';
+                    b.status = 'Confirmado';
                     addHistory(b.id, state.currentUser.name, `Pagamento confirmado (${method})`, 'Endereço liberado');
                     closeModal();
                     showToast('Pagamento confirmado!', 'success');
@@ -859,7 +939,6 @@
                     }
                 }
 
-
                 async function addStudent(e) {
                     e.preventDefault();
                     const parent = state.parents.find(p => String(p.id) === String(state.currentUser.id)) || state.parents[0];
@@ -890,7 +969,6 @@
                         showToast(err.message || 'Erro ao salvar aluno.', 'warning');
                     }
                 }
-
 
                 function sendSupportMessage(e) {
                     e.preventDefault();
@@ -923,83 +1001,6 @@
                     input.value = '';
                     render();
                 }
-
-
-                function openBookingChatModal(bookingId) {
-                    const b = state.bookings.find(x => x.id === bookingId);
-                    if (!b) return;
-                    if (b.status !== 'Confirmado e Pago') {
-                        return showToast('O chat só é liberado após a confirmação e pagamento do agendamento.', 'warning');
-                    }
-
-                    const u = state.currentUser;
-                    const isOwner =
-                        String(u.id) === String(b.parentId) ||
-                        String(u.id) === String(b.teacherId) ||
-                        u.role === 'admin';
-
-                    if (!isOwner) {
-                        return showToast('Você não tem permissão para acessar esta conversa.', 'warning');
-                    }
-
-                    const msgs = state.bookingMessages.filter(m => m.bookingId === bookingId);
-
-                    openModal(`
-                        <div class="bg-brasao text-white p-5 rounded-t-2xl flex justify-between items-center">
-                            <div>
-                                <h3 class="font-bold text-lg">Chat da Aula #${b.id}</h3>
-                                <p class="text-xs text-blue-200">${b.teacherName} • ${b.parentName} (${b.studentName})</p>
-                            </div>
-                            <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
-                        </div>
-
-                        <div class="p-5 space-y-4">
-                            <div id="booking-chat-list" class="bg-fundo p-4 rounded-2xl border space-y-2 max-h-72 overflow-y-auto">
-                                ${msgs.length
-                            ? msgs.map(m => {
-                                const isMe = m.senderRole === u.role && m.senderName === u.name;
-                                return `
-                                            <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
-                                                <div class="max-w-[80%] p-3 rounded-xl text-sm ${isMe ? 'bg-safira text-white' : 'bg-superficie border'}">
-                                                    <div class="text-[11px] opacity-80 font-semibold mb-0.5">${m.senderName} • ${m.date}</div>
-                                                    <p>${m.text}</p>
-                                                </div>
-                                            </div>
-                                        `;
-                            }).join('')
-                            : `<p class="text-sm text-slate-500 text-center py-6">Nenhuma mensagem ainda. Combine os detalhes da aula por aqui.</p>`
-                        }
-                            </div>
-
-                            <form onsubmit="sendBookingMessage(event, '${b.id}')" class="flex gap-2">
-                                <input id="booking-chat-input" type="text" required placeholder="Digite sua mensagem..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
-                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-safira text-white font-semibold text-sm hover:bg-brasao transition">Enviar</button>
-                            </form>
-                        </div>
-                    `);
-                }
-
-                function sendBookingMessage(e, bookingId) {
-                    e.preventDefault();
-                    const input = document.getElementById('booking-chat-input');
-                    const text = input.value.trim();
-                    if (!text) return;
-
-                    const u = state.currentUser;
-                    state.bookingMessages.push({
-                        id: 'bm' + Date.now(),
-                        bookingId,
-                        senderName: u.name,
-                        senderRole: u.role,
-                        text,
-                        date: new Date().toLocaleString('pt-BR')
-                    });
-
-                    input.value = '';
-                    openBookingChatModal(bookingId);
-                }
-
-
 
                 function buyPlan(planName, amount) {
                     state.subscriptions.unshift({
@@ -1083,8 +1084,17 @@
 
                 function renderHeader() {
                     const u = state.currentUser;
+                    const supportCount = [...new Set(state.supportMessages.map(m => (m.targetEmail || '').toLowerCase()).filter(Boolean))].length;
+                    const isAdminDark = u.role === 'admin' && ['users', 'bookings', 'support', 'config'].includes(state.activeTab);
+
                     const tabs = u.role === 'admin'
-                        ? [{ id: 'admin', label: 'Painel Admin', icon: 'bar-chart-3' }]
+                        ? [
+                            { id: 'dashboard', label: 'Painel Admin', icon: 'bar-chart-3' },
+                            { id: 'users', label: 'Usuários', icon: 'users' },
+                            { id: 'bookings', label: 'Agendamentos', icon: 'calendar' },
+                            { id: 'support', label: 'Suporte / Chat', icon: 'message-square', badge: supportCount },
+                            { id: 'config', label: 'Configurações', icon: 'sliders' }
+                        ]
                         : u.role === 'teacher'
                             ? [
                                 { id: 'home', label: 'Oportunidades', icon: 'sparkles' },
@@ -1100,27 +1110,28 @@
                             ];
 
                     return `
-                        <header class="bg-superficie border-b border-slate-200 sticky top-0 z-30">
+                        <header class="${isAdminDark ? 'bg-[#0b1324] border-slate-800 admin-dark-header' : 'bg-superficie border-slate-200'} border-b sticky top-0 z-30">
                             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
                                 <div class="flex items-center gap-2.5 cursor-pointer" onclick="state.activeTab='${tabs[0].id}'; render();">
                                     <div class="w-9 h-9 rounded-xl bg-brasao text-ouro flex items-center justify-center">
                                         <i data-lucide="graduation-cap" class="w-5 h-5"></i>
                                     </div>
-                                    <span class="font-extrabold text-brasao text-lg">${state.brandName}</span>
+                                    <span class="font-extrabold ${isAdminDark ? 'text-white' : 'text-brasao'} text-lg">${state.brandName}</span>
                                 </div>
 
                                 <nav class="hidden md:flex items-center gap-6 h-full">
                                     ${tabs.map(t => `
-                                        <button onclick="state.activeTab='${t.id}'; render();" class="h-full flex items-center gap-2 text-sm px-1 transition ${state.activeTab === t.id ? 'tab-active' : 'text-slate-500 hover:text-brasao'}">
+                                        <button onclick="state.activeTab='${t.id}'; render();" class="h-full flex items-center gap-2 text-sm px-1 transition ${state.activeTab === t.id ? 'tab-active' : (isAdminDark ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-brasao')}">
                                             <i data-lucide="${t.icon}" class="w-4 h-4"></i>
                                             <span>${t.label}</span>
+                                            ${t.badge > 0 ? `<span class="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-red-500 text-white">${t.badge}</span>` : ''}
                                         </button>
                                     `).join('')}
                                 </nav>
 
                                 <div class="relative flex items-center gap-3">
-                                    <span class="hidden sm:inline text-sm font-semibold text-brasao">${u.name}</span>
-                                    <button onclick="state.menuOpen = !state.menuOpen; render();" class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-brasao" aria-label="Abrir menu">
+                                    <span class="hidden sm:inline text-sm font-semibold ${isAdminDark ? 'text-white' : 'text-brasao'}">${u.name}</span>
+                                    <button onclick="state.menuOpen = !state.menuOpen; render();" class="p-2.5 rounded-xl border ${isAdminDark ? 'border-slate-700 text-white hover:bg-slate-800' : 'border-slate-200 text-brasao hover:bg-slate-50'}" aria-label="Abrir menu">
                                         <i data-lucide="menu" class="w-4 h-4"></i>
                                     </button>
 
@@ -1136,30 +1147,20 @@
                                                         <i data-lucide="user-circle" class="w-4 h-4 text-safira"></i>
                                                         <span>Meu Perfil</span>
                                                     </button>
-                                                ` : ''}
-                                                <button onclick="state.activeTab='history'; state.menuOpen=false; render();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-brasao hover:bg-slate-50 transition">
-                                                    <i data-lucide="history" class="w-4 h-4 text-safira"></i>
-                                                    <span>Histórico</span>
-                                                </button>
-                                                <button onclick="state.activeTab='plans'; state.menuOpen=false; render();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-brasao hover:bg-slate-50 transition">
-                                                    <i data-lucide="crown" class="w-4 h-4 text-ouro"></i>
-                                                    <span>Planos</span>
-                                                </button>
-                                            </div>
-                                            <div class="border-t border-slate-100 pt-2 pb-1">
-                                                <label class="w-full flex items-center justify-between px-4 py-2.5 text-sm text-brasao hover:bg-slate-50 cursor-pointer transition">
-                                                    <span class="flex items-center gap-3">
-                                                        <i data-lucide="${state.darkMode ? 'moon' : 'sun'}" class="w-4 h-4 text-ouro"></i>
-                                                        <span>Modo Noturno</span>
-                                                    </span>
-                                                    <input type="checkbox" ${state.darkMode ? 'checked' : ''} onchange="toggleDarkModeFromSwitch(this.checked)">
-                                                </label>
-                                            </div>
-                                            <div class="border-t border-slate-100 py-1">
-                                                <button onclick="state.activeTab='support'; state.menuOpen=false; render();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-brasao hover:bg-slate-50 transition">
-                                                    <i data-lucide="headphones" class="w-4 h-4 text-safira"></i>
-                                                    <span>Suporte</span>
-                                                </button>
+                                                    <button onclick="state.activeTab='history'; state.menuOpen=false; render();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-brasao hover:bg-slate-50 transition">
+                                                        <i data-lucide="history" class="w-4 h-4 text-safira"></i>
+                                                        <span>Histórico</span>
+                                                    </button>
+                                                    <button onclick="state.activeTab='plans'; state.menuOpen=false; render();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-brasao hover:bg-slate-50 transition">
+                                                        <i data-lucide="crown" class="w-4 h-4 text-ouro"></i>
+                                                        <span>Planos</span>
+                                                    </button>
+                                                ` : `
+                                                    <button onclick="state.activeTab='support'; state.menuOpen=false; render();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-brasao hover:bg-slate-50 transition">
+                                                        <i data-lucide="message-square" class="w-4 h-4 text-safira"></i>
+                                                        <span>Suporte / Chat</span>
+                                                    </button>
+                                                `}
                                             </div>
                                             <div class="border-t border-slate-100 pt-1">
                                                 <button onclick="logoutSession();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 font-semibold hover:bg-red-50 transition">
@@ -1188,8 +1189,239 @@
                     `;
                 }
 
+                function renderAdminView() {
+                    const tab = ['dashboard', 'users', 'bookings', 'support', 'config'].includes(state.activeTab)
+                        ? state.activeTab
+                        : 'dashboard';
+
+                    const allUsers = [
+                        ...state.parents.map(p => ({ ...p, userType: 'parent', roleLabel: 'Responsável' })),
+                        ...state.teachers.map(t => ({ ...t, userType: 'teacher', roleLabel: 'Professor(a)' }))
+                    ];
+                    const activeUsers = allUsers.filter(x => !state.blockedEmails.includes((x.email || '').toLowerCase())).length;
+                    const monthlySubs = state.subscriptions.filter(s => s.plan === 'Mensal').length;
+                    const annualSubs = state.subscriptions.filter(s => s.plan === 'Anual').length;
+                    const totalCommission = state.bookings.reduce((acc, b) => acc + Number(b.commissionFee || 0), 0);
+                    const totalRevenue = state.subscriptions.reduce((acc, s) => acc + Number(s.amount || 0), 0);
+
+                    if (tab === 'users') {
+                        return `
+                            <div class="min-h-[calc(100vh-4rem)] bg-[#070d19] text-slate-100 py-8">
+                                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                                    <h2 class="text-2xl font-bold">Gestão de Usuários</h2>
+                                    <div class="bg-[#0d1526] rounded-2xl border border-slate-800 overflow-x-auto">
+                                        <table class="w-full text-sm text-left">
+                                            <thead class="text-xs uppercase text-slate-400 border-b border-slate-800">
+                                                <tr>
+                                                    <th class="px-5 py-3.5">Usuário</th>
+                                                    <th class="px-5 py-3.5">Perfil</th>
+                                                    <th class="px-5 py-3.5">Plano</th>
+                                                    <th class="px-5 py-3.5">Status</th>
+                                                    <th class="px-5 py-3.5 text-right">Ações</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-slate-800/80">
+                                                ${allUsers.map(x => {
+                                                    const blocked = state.blockedEmails.includes((x.email || '').toLowerCase());
+                                                    const sub = state.subscriptions.find(s => s.userName === x.name);
+                                                    const plan = sub?.plan || 'Gratuito';
+                                                    return `
+                                                        <tr>
+                                                            <td class="px-5 py-3.5">
+                                                                <div class="font-bold text-white">${x.name}</div>
+                                                                <div class="text-xs text-slate-400">${x.email}</div>
+                                                            </td>
+                                                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs bg-slate-800 text-slate-200">${x.roleLabel}</span></td>
+                                                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs ${plan === 'Anual' ? 'bg-amber-950 text-amber-300' : plan === 'Mensal' ? 'bg-blue-950 text-blue-300' : 'bg-slate-800 text-slate-300'}">${plan}</span></td>
+                                                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs ${blocked ? 'bg-red-950 text-red-300' : 'bg-emerald-950 text-emerald-300'}">${blocked ? 'Bloqueado' : 'Ativo'}</span></td>
+                                                            <td class="px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
+                                                                <button onclick="openAdminEditUserModal('${x.userType}', '${x.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-900 text-xs font-semibold">Editar Perfil</button>
+                                                                <button onclick="
+                                                                    const em = '${(x.email || '').toLowerCase()}';
+                                                                    if (state.blockedEmails.includes(em)) state.blockedEmails = state.blockedEmails.filter(i => i !== em);
+                                                                    else state.blockedEmails.push(em);
+                                                                    render();
+                                                                " class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-semibold">${blocked ? 'Desbloquear' : 'Bloquear'}</button>
+                                                            </td>
+                                                        </tr>
+                                                    `;
+                                                }).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    if (tab === 'bookings') {
+                        return `
+                            <div class="min-h-[calc(100vh-4rem)] bg-[#070d19] text-slate-100 py-8">
+                                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                                    <h2 class="text-2xl font-bold">Gestão de Agendamentos</h2>
+                                    <div class="bg-[#0d1526] rounded-2xl border border-slate-800 overflow-x-auto">
+                                        <table class="w-full text-sm text-left">
+                                            <thead class="text-xs uppercase text-slate-400 border-b border-slate-800">
+                                                <tr>
+                                                    <th class="px-5 py-3.5">ID</th>
+                                                    <th class="px-5 py-3.5">Professor / Responsável</th>
+                                                    <th class="px-5 py-3.5">Data / Hora</th>
+                                                    <th class="px-5 py-3.5">Status</th>
+                                                    <th class="px-5 py-3.5">Valor</th>
+                                                    <th class="px-5 py-3.5 text-right">Ação</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-slate-800/80">
+                                                ${state.bookings.map(b => `
+                                                    <tr>
+                                                        <td class="px-5 py-3.5 font-mono text-xs text-slate-400">#${b.id}</td>
+                                                        <td class="px-5 py-3.5">
+                                                            <div class="font-bold text-white">${b.teacherName}</div>
+                                                            <div class="text-xs text-slate-400">${b.parentName} • ${b.studentName || ''}</div>
+                                                        </td>
+                                                        <td class="px-5 py-3.5 text-xs text-slate-300">${b.date || ''} ${b.time ? 'às ' + b.time : ''}</td>
+                                                        <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs bg-emerald-950 text-emerald-300">${b.status || b.estado || ''}</span></td>
+                                                        <td class="px-5 py-3.5 font-semibold">${formatCurrency(b.totalPrice ?? b.valorBruto ?? 0)}</td>
+                                                        <td class="px-5 py-3.5 text-right">
+                                                            <button onclick="state.bookings = state.bookings.filter(x => x.id !== '${b.id}'); render();" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-semibold">Remover</button>
+                                                        </td>
+                                                    </tr>
+                                                `).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    if (tab === 'support') {
+                        const threadEmails = [...new Set(state.supportMessages.map(m => (m.targetEmail || '').toLowerCase()).filter(Boolean))];
+                        const activeEmail = (state.supportTargetEmail || threadEmails[0] || '').toLowerCase();
+                        const activeMessages = state.supportMessages.filter(m => (m.targetEmail || '').toLowerCase() === activeEmail);
+                        const activeUser = allUsers.find(x => (x.email || '').toLowerCase() === activeEmail);
+
+                        return `
+                            <div class="min-h-[calc(100vh-4rem)] bg-[#070d19] text-slate-100 py-8">
+                                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                                    <h2 class="text-2xl font-bold">Central de Suporte / Chat</h2>
+                                    <div class="grid md:grid-cols-3 bg-[#0d1526] rounded-2xl border border-slate-800 overflow-hidden min-h-[420px]">
+                                        <div class="border-r border-slate-800 divide-y divide-slate-800/70">
+                                            ${threadEmails.map(email => {
+                                                const usr = allUsers.find(x => (x.email || '').toLowerCase() === email);
+                                                return `
+                                                    <button onclick="state.supportTargetEmail='${email}'; render();" class="w-full p-4 text-left hover:bg-slate-900/70 flex items-center justify-between ${email === activeEmail ? 'bg-slate-900' : ''}">
+                                                        <div>
+                                                            <div class="font-bold text-sm text-white">${usr?.name || email}</div>
+                                                            <div class="text-xs text-slate-400">${usr?.roleLabel || 'Usuário'}</div>
+                                                        </div>
+                                                        <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-red-500 text-white">1</span>
+                                                    </button>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                        <div class="md:col-span-2 flex flex-col justify-between p-5 gap-4">
+                                            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                                                <div>
+                                                    <div class="font-bold text-white">${activeUser?.name || activeEmail || 'Selecione uma conversa'}</div>
+                                                    <div class="text-xs text-slate-400">${activeEmail}</div>
+                                                </div>
+                                                ${activeUser ? `<button onclick="openAdminEditUserModal('${activeUser.userType}', '${activeUser.id}')" class="px-3.5 py-2 rounded-xl bg-safira text-white text-xs font-semibold">Editar Perfil do Usuário</button>` : ''}
+                                            </div>
+                                            <div class="space-y-3 overflow-y-auto max-h-72 flex-1">
+                                                ${activeMessages.map(m => `
+                                                    <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-sm">
+                                                        <p class="text-slate-100">${m.text}</p>
+                                                        <span class="text-[11px] text-slate-400 block mt-1 text-right">${m.date}</span>
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                            <form onsubmit="sendSupportMessage(event)" class="flex gap-2">
+                                                <input id="support-input" type="text" required placeholder="Responder ao usuário..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                                                <button class="px-5 py-2.5 rounded-xl bg-safira text-white text-sm font-semibold">Enviar</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    if (tab === 'config') {
+                        return `
+                            <div class="min-h-[calc(100vh-4rem)] bg-[#070d19] text-slate-100 py-10 flex justify-center px-4">
+                                <form onsubmit="event.preventDefault();
+                                    state.platformConfig.commissionRate = (Number(document.getElementById('cfg-comm').value) || 0) / 100;
+                                    state.platformConfig.monthlyPlanPrice = Number(document.getElementById('cfg-month').value) || state.platformConfig.monthlyPlanPrice;
+                                    state.platformConfig.annualPlanPrice = Number(document.getElementById('cfg-year').value) || state.platformConfig.annualPlanPrice;
+                                    showToast('Configurações financeiras atualizadas!', 'success');
+                                    render();
+                                " class="w-full max-w-2xl bg-[#0d1526] border border-slate-800 rounded-2xl p-7 space-y-5">
+                                    <h2 class="text-2xl font-bold">Configurações Financeiras</h2>
+                                    <div>
+                                        <label class="block text-xs text-slate-300 mb-1.5">Taxa de Comissão sobre Agendamentos (%)</label>
+                                        <input id="cfg-comm" type="number" step="0.1" value="${(state.platformConfig.commissionRate * 100).toFixed(1)}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-slate-300 mb-1.5">Valor do Plano Mensal (R$)</label>
+                                        <input id="cfg-month" type="number" step="0.01" value="${state.platformConfig.monthlyPlanPrice.toFixed(2)}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-slate-300 mb-1.5">Valor do Plano Anual (R$)</label>
+                                        <input id="cfg-year" type="number" step="0.01" value="${state.platformConfig.annualPlanPrice.toFixed(2)}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm">
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <button class="px-6 py-2.5 rounded-xl bg-safira hover:bg-brasao text-white text-sm font-semibold">Salvar Configurações</button>
+                                    </div>
+                                </form>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-safira">Painel Administrativo</span>
+                                <h2 class="text-3xl font-extrabold text-brasao">Visão Geral da ${state.brandName}</h2>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                                <div class="bg-superficie p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Contas Criadas</span><p class="text-2xl font-extrabold mt-2">${allUsers.length}</p><span class="text-[11px] text-slate-400">${state.parents.length} pais • ${state.teachers.length} profs</span></div>
+                                <div class="bg-superficie p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Usuários Ativos</span><p class="text-2xl font-extrabold text-emerald-600 mt-2">${activeUsers}</p><span class="text-[11px] text-slate-400">${state.platformConfig.totalVisits} acessos</span></div>
+                                <div class="bg-superficie p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Plano Mensal</span><p class="text-2xl font-extrabold text-safira mt-2">${monthlySubs}</p><span class="text-[11px] text-slate-400">${formatCurrency(state.platformConfig.monthlyPlanPrice)}/mês</span></div>
+                                <div class="bg-superficie p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Plano Anual</span><p class="text-2xl font-extrabold text-amber-500 mt-2">${annualSubs}</p><span class="text-[11px] text-slate-400">${formatCurrency(state.platformConfig.annualPlanPrice)}/ano</span></div>
+                                <div class="bg-brasao text-white p-5 rounded-2xl shadow-soft"><span class="text-xs text-blue-200">Agendamentos</span><p class="text-2xl font-extrabold text-ouro mt-2">${state.bookings.length}</p><span class="text-[11px] text-blue-200">Taxa: ${formatCurrency(totalCommission)}</span></div>
+                                <div class="bg-safira text-white p-5 rounded-2xl shadow-soft"><span class="text-xs text-blue-100">Receita Planos</span><p class="text-2xl font-extrabold mt-2">${formatCurrency(totalRevenue)}</p></div>
+                            </div>
+                            <div class="bg-superficie rounded-2xl border shadow-sm overflow-x-auto">
+                                <div class="px-5 py-4 border-b font-bold text-brasao flex items-center gap-2">
+                                    <i data-lucide="activity" class="w-4 h-4 text-safira"></i> Atividades Recentes
+                                </div>
+                                <table class="w-full text-sm text-left">
+                                    <thead class="text-xs uppercase text-slate-400 border-b">
+                                        <tr><th class="px-5 py-3">Usuário</th><th class="px-5 py-3">Perfil</th><th class="px-5 py-3">Data / Hora</th><th class="px-5 py-3">Ação</th></tr>
+                                    </thead>
+                                    <tbody class="divide-y">
+                                        ${state.adminActivities.map(a => `
+                                            <tr>
+                                                <td class="px-5 py-3 font-semibold text-brasao">${a.user}</td>
+                                                <td class="px-5 py-3"><span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-xs">${a.role}</span></td>
+                                                <td class="px-5 py-3 text-slate-500">${a.date}</td>
+                                                <td class="px-5 py-3 text-slate-700">${a.action}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                }
+
                 function renderBody() {
                     const u = state.currentUser;
+                    if (u.role === 'admin') {
+                        return renderAdminView();
+                    }
+
                     if (state.activeTab === 'history') {
                         return `
                             <div class="max-w-4xl mx-auto p-6 space-y-3">
@@ -1220,113 +1452,34 @@
                         `;
                     }
                     if (state.activeTab === 'support') {
-                        const isAdmin = u.role === 'admin';
-
-                        if (!isAdmin) {
-                            const myEmail = (u.email || '').toLowerCase();
-                            const myMessages = state.supportMessages.filter(
-                                m => (m.targetEmail || '').toLowerCase() === myEmail
-                            );
-
-                            return `
-            <div class="max-w-3xl mx-auto p-6 space-y-4">
-                <h2 class="text-xl font-bold text-brasao">Suporte com Administração</h2>
-                <div class="bg-superficie p-4 rounded-2xl border space-y-2 max-h-80 overflow-y-auto">
-                    ${myMessages.length
-                                    ? myMessages.map(m => `
-                            <div class="p-3 rounded-xl ${m.role === 'admin' ? 'bg-blue-50/10 border border-safira/30' : 'bg-fundo'} text-sm">
-                                <div class="flex justify-between gap-2 mb-1">
-                                    <strong>${m.sender}</strong>
-                                    <span class="text-[11px] text-slate-400">${m.date}</span>
-                                </div>
-                                <p>${m.text}</p>
-                            </div>
-                        `).join('')
-                                    : `<p class="text-sm text-slate-500 text-center py-6">Nenhuma mensagem ainda. Envie sua dúvida para a administração.</p>`
-                                }
-                </div>
-                <form onsubmit="sendSupportMessage(event)" class="flex gap-2">
-                    <input id="support-input" type="text" required placeholder="Digite sua mensagem..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
-                    <button class="px-5 py-2.5 rounded-xl bg-safira text-white font-semibold text-sm">Enviar</button>
-                </form>
-            </div>
-        `;
-                        }
-
-                        const threadEmails = [...new Set(state.supportMessages.map(m => (m.targetEmail || '').toLowerCase()).filter(Boolean))];
-                        if (!state.supportTargetEmail && threadEmails.length) {
-                            state.supportTargetEmail = threadEmails[0];
-                        }
-                        const activeEmail = (state.supportTargetEmail || '').toLowerCase();
-                        const activeMessages = state.supportMessages.filter(m => (m.targetEmail || '').toLowerCase() === activeEmail);
+                        const myEmail = (u.email || '').toLowerCase();
+                        const myMessages = state.supportMessages.filter(m => (m.targetEmail || '').toLowerCase() === myEmail);
 
                         return `
-        <div class="max-w-5xl mx-auto p-6 space-y-4">
-            <h2 class="text-xl font-bold text-brasao">Suporte • Todos os Chats (Admin)</h2>
-            <div class="grid md:grid-cols-3 gap-4">
-                <div class="bg-superficie p-3 rounded-2xl border space-y-2 max-h-96 overflow-y-auto">
-                    <p class="text-xs font-bold uppercase text-slate-400 px-2">Conversas</p>
-                    ${threadEmails.length
-                                ? threadEmails.map(email => {
-                                    const lastMsg = [...state.supportMessages].reverse().find(m => (m.targetEmail || '').toLowerCase() === email);
-                                    const selected = email === activeEmail;
-                                    return `
-                                <button onclick="state.supportTargetEmail='${email}'; render();" class="w-full text-left p-3 rounded-xl border transition ${selected ? 'border-safira bg-blue-50/10' : 'border-transparent hover:bg-slate-50/10'}">
-                                    <div class="text-xs font-bold text-brasao truncate">${email}</div>
-                                    <div class="text-[11px] text-slate-500 truncate mt-0.5">${lastMsg ? lastMsg.text : ''}</div>
-                                </button>
-                            `;
-                                }).join('')
-                                : `<p class="text-xs text-slate-500 px-2">Nenhuma conversa aberta.</p>`
-                            }
-                </div>
-
-                <div class="md:col-span-2 bg-superficie p-4 rounded-2xl border flex flex-col gap-3">
-                    <div class="text-xs font-bold text-safira border-b pb-2">
-                        ${activeEmail ? `Conversa com: ${activeEmail}` : 'Selecione uma conversa'}
-                    </div>
-                    <div class="space-y-2 max-h-72 overflow-y-auto flex-1">
-                        ${activeMessages.map(m => `
-                            <div class="p-3 rounded-xl ${m.role === 'admin' ? 'bg-blue-50/10 border border-safira/30' : 'bg-fundo'} text-sm">
-                                <div class="flex justify-between gap-2 mb-1">
-                                    <strong>${m.sender}</strong>
-                                    <span class="text-[11px] text-slate-400">${m.date}</span>
+                            <div class="max-w-3xl mx-auto p-6 space-y-4">
+                                <h2 class="text-xl font-bold text-brasao">Suporte com Administração</h2>
+                                <div class="bg-superficie p-4 rounded-2xl border space-y-2 max-h-80 overflow-y-auto">
+                                    ${myMessages.length
+                                        ? myMessages.map(m => `
+                                            <div class="p-3 rounded-xl ${m.role === 'admin' ? 'bg-blue-50/10 border border-safira/30' : 'bg-fundo'} text-sm">
+                                                <div class="flex justify-between gap-2 mb-1">
+                                                    <strong>${m.sender}</strong>
+                                                    <span class="text-[11px] text-slate-400">${m.date}</span>
+                                                </div>
+                                                <p>${m.text}</p>
+                                            </div>
+                                        `).join('')
+                                        : `<p class="text-sm text-slate-500 text-center py-6">Nenhuma mensagem ainda. Envie sua dúvida para a administração.</p>`
+                                    }
                                 </div>
-                                <p>${m.text}</p>
-                            </div>
-                        `).join('')}
-                    </div>
-                    <form onsubmit="sendSupportMessage(event)" class="flex gap-2">
-                        <input id="support-input" type="text" required placeholder="Responder usuário..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
-                        <button class="px-5 py-2.5 rounded-xl bg-safira text-white font-semibold text-sm">Enviar</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    `;
-                    }
-
-                    if (u.role === 'admin') {
-                        return `
-                            <div class="max-w-6xl mx-auto p-6 space-y-6">
-                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                    <div class="bg-superficie p-5 rounded-2xl border"><span class="text-xs text-slate-500">Contas</span><p class="text-2xl font-extrabold">${state.parents.length + state.teachers.length}</p></div>
-                                    <div class="bg-superficie p-5 rounded-2xl border"><span class="text-xs text-slate-500">Planos Ativos</span><p class="text-2xl font-extrabold">${state.subscriptions.length}</p></div>
-                                    <div class="bg-superficie p-5 rounded-2xl border"><span class="text-xs text-slate-500">Agendamentos</span><p class="text-2xl font-extrabold">${state.bookings.length}</p></div>
-                                    <div class="bg-superficie p-5 rounded-2xl border"><span class="text-xs text-slate-500">Bloqueados</span><p class="text-2xl font-extrabold">${state.blockedEmails.length}</p></div>
-                                </div>
-                                <div class="bg-superficie p-5 rounded-2xl border space-y-3">
-                                    <h3 class="font-bold text-brasao">Agendamentos</h3>
-                                    ${state.bookings.map(b => `
-                                        <div class="flex justify-between items-center border-b pb-2 text-sm">
-                                            <span>#${b.id} • ${b.teacherName} × ${b.parentName} (${b.status})</span>
-                                            <button onclick="state.bookings = state.bookings.filter(x=>x.id!=='${b.id}'); render();" class="text-red-600 text-xs font-bold">Remover</button>
-                                        </div>
-                                    `).join('')}
-                                </div>
+                                <form onsubmit="sendSupportMessage(event)" class="flex gap-2">
+                                    <input id="support-input" type="text" required placeholder="Digite sua mensagem..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
+                                    <button class="px-5 py-2.5 rounded-xl bg-safira text-white font-semibold text-sm">Enviar</button>
+                                </form>
                             </div>
                         `;
                     }
+
                     if (u.role === 'parent') {
                         const parent = state.parents.find(p => String(p.id) === String(u.id)) || state.parents[0];
                         if (state.activeTab === 'profile') {
@@ -1374,14 +1527,10 @@
                                 <div class="max-w-4xl mx-auto p-6 space-y-3">
                                     ${state.bookings.filter(b => String(b.parentId) === String(parent.id)).map(b => `
                                         <div class="bg-superficie p-4 rounded-xl border flex justify-between items-center">
-                                        <div>
-                                        <h3 class="font-bold text-brasao">${b.teacherName}</h3>
-                                        <p class="text-xs text-slate-500">Status: <strong>${b.status || b.estado}</strong> • ${formatCurrency(b.totalPrice ?? b.valorBruto ?? 0)}</p>
-                                        ${(b.contatoProfessor?.telefone || b.teacherPhone)
-                                                                                ? `<p class="text-xs text-slate-600 mt-1">Telefone do professor: <strong>${b.contatoProfessor?.telefone || b.teacherPhone}</strong></p>`
-                                                                                : ''}
-                                    </div>
-
+                                            <div>
+                                                <h3 class="font-bold text-brasao">${b.teacherName}</h3>
+                                                <p class="text-xs text-slate-500">Status: <strong>${b.status || b.estado}</strong> • ${formatCurrency(b.totalPrice ?? b.valorBruto ?? 0)}</p>
+                                            </div>
                                             ${b.status === 'Aguardando Pagamento' ? `<button onclick="openPaymentModal('${b.id}')" class="px-4 py-2 rounded-xl bg-ouro text-brasao font-bold text-xs">Pagar (PIX / Cartão)</button>` : ''}
                                         </div>
                                     `).join('')}
@@ -1501,14 +1650,6 @@
                                     </button>
                                 </div>
 
-                                <div class="flex items-center justify-between bg-superficie p-4 rounded-2xl border border-slate-200">
-                                    <label class="inline-flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-brasao">
-                                        <input type="checkbox" ${state.teacherFilters.onlyMySubjects ? 'checked' : ''} onchange="state.teacherFilters.onlyMySubjects = this.checked; render();">
-                                        Mostrar apenas alunos vinculados às matérias da minha formação
-                                    </label>
-                                    <span class="text-xs text-slate-500">${opportunities.length} oportunidade(s)</span>
-                                </div>
-
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     ${opportunities.map(({ parent, student, match }) => `
                                         <div class="bg-superficie rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between space-y-4">
@@ -1552,7 +1693,7 @@
                             <h2 class="text-xl font-bold text-brasao">Agendamentos & Alunos</h2>
                             ${state.bookings.filter(b => String(b.teacherId) === String(teacher.id)).map(b => {
                                 const parent = state.parents.find(p => String(p.id) === String(b.parentId));
-                                const addressText = b.status === 'Confirmado e Pago' && b.modality === 'Presencial'
+                                const addressText = (b.status === 'Confirmado e Pago' || b.status === 'Confirmado') && b.modality === 'Presencial'
                                     ? formatFullAddress(parent?.address)
                                     : 'Endereço liberado após confirmação do pagamento';
                                 return `
@@ -1564,7 +1705,7 @@
                                         </div>
                                         <div class="flex flex-wrap gap-2">
                                             <button onclick="openParentProfileModal('${b.parentId}')" class="px-3 py-1.5 rounded-lg border text-xs font-semibold">Ver Responsável</button>
-                                            ${b.status === 'Pendente Aceite' ? `
+                                            ${(b.status === 'Pendente Aceite' || b.status === 'Pendente (Professor)') ? `
                                                 <button onclick="respondBooking('${b.id}', true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Aceitar</button>
                                                 <button onclick="respondBooking('${b.id}', false)" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">Recusar</button>
                                             ` : ''}
