@@ -386,6 +386,7 @@
                 function toggleDarkModeFromSwitch(checked) {
                     state.darkMode = Boolean(checked);
                     document.body.classList.toggle('dark-mode', state.darkMode);
+                    localStorage.setItem('banca_dark_mode', state.darkMode ? '1' : '0');
                     render();
                 }
 
@@ -1085,7 +1086,7 @@
                 function renderHeader() {
                     const u = state.currentUser;
                     const supportCount = [...new Set(state.supportMessages.map(m => (m.targetEmail || '').toLowerCase()).filter(Boolean))].length;
-                    const isAdminDark = u.role === 'admin' && ['users', 'bookings', 'support', 'config'].includes(state.activeTab);
+                    const isDark = state.darkMode;
 
                     const tabs = u.role === 'admin'
                         ? [
@@ -1110,18 +1111,18 @@
                             ];
 
                     return `
-                        <header class="${isAdminDark ? 'bg-[#0b1324] border-slate-800 admin-dark-header' : 'bg-superficie border-slate-200'} border-b sticky top-0 z-30">
+                        <header class="${isDark ? 'bg-[#0b1324] border-slate-800 admin-dark-header' : 'bg-superficie border-slate-200'} border-b sticky top-0 z-30">
                             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
                                 <div class="flex items-center gap-2.5 cursor-pointer" onclick="state.activeTab='${tabs[0].id}'; render();">
                                     <div class="w-9 h-9 rounded-xl bg-brasao text-ouro flex items-center justify-center">
                                         <i data-lucide="graduation-cap" class="w-5 h-5"></i>
                                     </div>
-                                    <span class="font-extrabold ${isAdminDark ? 'text-white' : 'text-brasao'} text-lg">${state.brandName}</span>
+                                    <span class="font-extrabold ${isDark ? 'text-white' : 'text-brasao'} text-lg">${state.brandName}</span>
                                 </div>
 
                                 <nav class="hidden md:flex items-center gap-6 h-full">
                                     ${tabs.map(t => `
-                                        <button onclick="state.activeTab='${t.id}'; render();" class="h-full flex items-center gap-2 text-sm px-1 transition ${state.activeTab === t.id ? 'tab-active' : (isAdminDark ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-brasao')}">
+                                        <button onclick="state.activeTab='${t.id}'; render();" class="h-full flex items-center gap-2 text-sm px-1 transition ${state.activeTab === t.id ? 'tab-active' : (isDark ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-brasao')}">
                                             <i data-lucide="${t.icon}" class="w-4 h-4"></i>
                                             <span>${t.label}</span>
                                             ${t.badge > 0 ? `<span class="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-red-500 text-white">${t.badge}</span>` : ''}
@@ -1130,8 +1131,8 @@
                                 </nav>
 
                                 <div class="relative flex items-center gap-3">
-                                    <span class="hidden sm:inline text-sm font-semibold ${isAdminDark ? 'text-white' : 'text-brasao'}">${u.name}</span>
-                                    <button onclick="state.menuOpen = !state.menuOpen; render();" class="p-2.5 rounded-xl border ${isAdminDark ? 'border-slate-700 text-white hover:bg-slate-800' : 'border-slate-200 text-brasao hover:bg-slate-50'}" aria-label="Abrir menu">
+                                    <span class="hidden sm:inline text-sm font-semibold ${isDark ? 'text-white' : 'text-brasao'}">${u.name}</span>
+                                    <button onclick="state.menuOpen = !state.menuOpen; render();" class="p-2.5 rounded-xl border ${isDark ? 'border-slate-700 text-white hover:bg-slate-800' : 'border-slate-200 text-brasao hover:bg-slate-50'}" aria-label="Abrir menu">
                                         <i data-lucide="menu" class="w-4 h-4"></i>
                                     </button>
 
@@ -1161,6 +1162,16 @@
                                                         <span>Suporte / Chat</span>
                                                     </button>
                                                 `}
+                                            </div>
+                                            <div class="px-4 py-2.5 flex items-center justify-between border-t border-slate-100 mt-1">
+                                                <div class="flex items-center gap-3 text-sm text-brasao">
+                                                    <i data-lucide="moon" class="w-4 h-4 text-safira"></i>
+                                                    <span>Modo Noturno</span>
+                                                </div>
+                                                <label class="relative inline-flex items-center cursor-pointer">
+                                                    <input type="checkbox" ${state.darkMode ? 'checked' : ''} onchange="toggleDarkModeFromSwitch(this.checked)" class="sr-only peer">
+                                                    <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:bg-safira after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+                                                </label>
                                             </div>
                                             <div class="border-t border-slate-100 pt-1">
                                                 <button onclick="logoutSession();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 font-semibold hover:bg-red-50 transition">
@@ -1194,6 +1205,13 @@
                         ? state.activeTab
                         : 'dashboard';
 
+                    const isDark = state.darkMode;
+                    const wrapClass = isDark ? 'bg-[#070d19] text-slate-100' : 'bg-fundo text-texto';
+                    const cardClass = isDark ? 'bg-[#0d1526] border-slate-800' : 'bg-superficie border-slate-200';
+                    const headBorder = isDark ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-500';
+                    const rowDivider = isDark ? 'divide-slate-800/80' : 'divide-slate-100';
+                    const inputClass = isDark ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-texto';
+
                     const allUsers = [
                         ...state.parents.map(p => ({ ...p, userType: 'parent', roleLabel: 'Responsável' })),
                         ...state.teachers.map(t => ({ ...t, userType: 'teacher', roleLabel: 'Professor(a)' }))
@@ -1206,12 +1224,12 @@
 
                     if (tab === 'users') {
                         return `
-                            <div class="min-h-[calc(100vh-4rem)] bg-[#070d19] text-slate-100 py-8">
+                            <div class="min-h-[calc(100vh-4rem)] ${wrapClass} py-8">
                                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                                    <h2 class="text-2xl font-bold">Gestão de Usuários</h2>
-                                    <div class="bg-[#0d1526] rounded-2xl border border-slate-800 overflow-x-auto">
+                                    <h2 class="text-2xl font-bold ${isDark ? 'text-white' : 'text-brasao'}">Gestão de Usuários</h2>
+                                    <div class="${cardClass} rounded-2xl border overflow-x-auto">
                                         <table class="w-full text-sm text-left">
-                                            <thead class="text-xs uppercase text-slate-400 border-b border-slate-800">
+                                            <thead class="text-xs uppercase border-b ${headBorder}">
                                                 <tr>
                                                     <th class="px-5 py-3.5">Usuário</th>
                                                     <th class="px-5 py-3.5">Perfil</th>
@@ -1220,7 +1238,7 @@
                                                     <th class="px-5 py-3.5 text-right">Ações</th>
                                                 </tr>
                                             </thead>
-                                            <tbody class="divide-y divide-slate-800/80">
+                                            <tbody class="divide-y ${rowDivider}">
                                                 ${allUsers.map(x => {
                                                     const blocked = state.blockedEmails.includes((x.email || '').toLowerCase());
                                                     const sub = state.subscriptions.find(s => s.userName === x.name);
@@ -1228,14 +1246,14 @@
                                                     return `
                                                         <tr>
                                                             <td class="px-5 py-3.5">
-                                                                <div class="font-bold text-white">${x.name}</div>
-                                                                <div class="text-xs text-slate-400">${x.email}</div>
+                                                                <div class="font-bold ${isDark ? 'text-white' : 'text-brasao'}">${x.name}</div>
+                                                                <div class="text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}">${x.email}</div>
                                                             </td>
-                                                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs bg-slate-800 text-slate-200">${x.roleLabel}</span></td>
-                                                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs ${plan === 'Anual' ? 'bg-amber-950 text-amber-300' : plan === 'Mensal' ? 'bg-blue-950 text-blue-300' : 'bg-slate-800 text-slate-300'}">${plan}</span></td>
-                                                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs ${blocked ? 'bg-red-950 text-red-300' : 'bg-emerald-950 text-emerald-300'}">${blocked ? 'Bloqueado' : 'Ativo'}</span></td>
+                                                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs ${isDark ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'}">${x.roleLabel}</span></td>
+                                                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs ${plan === 'Anual' ? 'bg-amber-100 text-amber-800' : plan === 'Mensal' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700'}">${plan}</span></td>
+                                                            <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs ${blocked ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'}">${blocked ? 'Bloqueado' : 'Ativo'}</span></td>
                                                             <td class="px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
-                                                                <button onclick="openAdminEditUserModal('${x.userType}', '${x.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-900 text-xs font-semibold">Editar Perfil</button>
+                                                                <button onclick="openAdminEditUserModal('${x.userType}', '${x.id}')" class="px-3 py-1.5 rounded-lg ${isDark ? 'bg-slate-100 text-slate-900' : 'bg-brasao text-white'} text-xs font-semibold">Editar Perfil</button>
                                                                 <button onclick="
                                                                     const em = '${(x.email || '').toLowerCase()}';
                                                                     if (state.blockedEmails.includes(em)) state.blockedEmails = state.blockedEmails.filter(i => i !== em);
@@ -1256,12 +1274,12 @@
 
                     if (tab === 'bookings') {
                         return `
-                            <div class="min-h-[calc(100vh-4rem)] bg-[#070d19] text-slate-100 py-8">
+                            <div class="min-h-[calc(100vh-4rem)] ${wrapClass} py-8">
                                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                                    <h2 class="text-2xl font-bold">Gestão de Agendamentos</h2>
-                                    <div class="bg-[#0d1526] rounded-2xl border border-slate-800 overflow-x-auto">
+                                    <h2 class="text-2xl font-bold ${isDark ? 'text-white' : 'text-brasao'}">Gestão de Agendamentos</h2>
+                                    <div class="${cardClass} rounded-2xl border overflow-x-auto">
                                         <table class="w-full text-sm text-left">
-                                            <thead class="text-xs uppercase text-slate-400 border-b border-slate-800">
+                                            <thead class="text-xs uppercase border-b ${headBorder}">
                                                 <tr>
                                                     <th class="px-5 py-3.5">ID</th>
                                                     <th class="px-5 py-3.5">Professor / Responsável</th>
@@ -1271,16 +1289,16 @@
                                                     <th class="px-5 py-3.5 text-right">Ação</th>
                                                 </tr>
                                             </thead>
-                                            <tbody class="divide-y divide-slate-800/80">
+                                            <tbody class="divide-y ${rowDivider}">
                                                 ${state.bookings.map(b => `
                                                     <tr>
                                                         <td class="px-5 py-3.5 font-mono text-xs text-slate-400">#${b.id}</td>
                                                         <td class="px-5 py-3.5">
-                                                            <div class="font-bold text-white">${b.teacherName}</div>
-                                                            <div class="text-xs text-slate-400">${b.parentName} • ${b.studentName || ''}</div>
+                                                            <div class="font-bold ${isDark ? 'text-white' : 'text-brasao'}">${b.teacherName}</div>
+                                                            <div class="text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}">${b.parentName} • ${b.studentName || ''}</div>
                                                         </td>
-                                                        <td class="px-5 py-3.5 text-xs text-slate-300">${b.date || ''} ${b.time ? 'às ' + b.time : ''}</td>
-                                                        <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs bg-emerald-950 text-emerald-300">${b.status || b.estado || ''}</span></td>
+                                                        <td class="px-5 py-3.5 text-xs ${isDark ? 'text-slate-300' : 'text-slate-600'}">${b.date || ''} ${b.time ? 'às ' + b.time : ''}</td>
+                                                        <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-800">${b.status || b.estado || ''}</span></td>
                                                         <td class="px-5 py-3.5 font-semibold">${formatCurrency(b.totalPrice ?? b.valorBruto ?? 0)}</td>
                                                         <td class="px-5 py-3.5 text-right">
                                                             <button onclick="state.bookings = state.bookings.filter(x => x.id !== '${b.id}'); render();" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-semibold">Remover</button>
@@ -1302,18 +1320,18 @@
                         const activeUser = allUsers.find(x => (x.email || '').toLowerCase() === activeEmail);
 
                         return `
-                            <div class="min-h-[calc(100vh-4rem)] bg-[#070d19] text-slate-100 py-8">
+                            <div class="min-h-[calc(100vh-4rem)] ${wrapClass} py-8">
                                 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                                    <h2 class="text-2xl font-bold">Central de Suporte / Chat</h2>
-                                    <div class="grid md:grid-cols-3 bg-[#0d1526] rounded-2xl border border-slate-800 overflow-hidden min-h-[420px]">
-                                        <div class="border-r border-slate-800 divide-y divide-slate-800/70">
+                                    <h2 class="text-2xl font-bold ${isDark ? 'text-white' : 'text-brasao'}">Central de Suporte / Chat</h2>
+                                    <div class="grid md:grid-cols-3 ${cardClass} rounded-2xl border overflow-hidden min-h-[420px]">
+                                        <div class="border-r ${isDark ? 'border-slate-800 divide-y divide-slate-800/70' : 'border-slate-200 divide-y divide-slate-100'}">
                                             ${threadEmails.map(email => {
                                                 const usr = allUsers.find(x => (x.email || '').toLowerCase() === email);
                                                 return `
-                                                    <button onclick="state.supportTargetEmail='${email}'; render();" class="w-full p-4 text-left hover:bg-slate-900/70 flex items-center justify-between ${email === activeEmail ? 'bg-slate-900' : ''}">
+                                                    <button onclick="state.supportTargetEmail='${email}'; render();" class="w-full p-4 text-left flex items-center justify-between ${email === activeEmail ? (isDark ? 'bg-slate-900' : 'bg-blue-50/70') : (isDark ? 'hover:bg-slate-900/70' : 'hover:bg-slate-50')}">
                                                         <div>
-                                                            <div class="font-bold text-sm text-white">${usr?.name || email}</div>
-                                                            <div class="text-xs text-slate-400">${usr?.roleLabel || 'Usuário'}</div>
+                                                            <div class="font-bold text-sm ${isDark ? 'text-white' : 'text-brasao'}">${usr?.name || email}</div>
+                                                            <div class="text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}">${usr?.roleLabel || 'Usuário'}</div>
                                                         </div>
                                                         <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-red-500 text-white">1</span>
                                                     </button>
@@ -1321,23 +1339,23 @@
                                             }).join('')}
                                         </div>
                                         <div class="md:col-span-2 flex flex-col justify-between p-5 gap-4">
-                                            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                                            <div class="flex items-center justify-between border-b ${isDark ? 'border-slate-800' : 'border-slate-200'} pb-3">
                                                 <div>
-                                                    <div class="font-bold text-white">${activeUser?.name || activeEmail || 'Selecione uma conversa'}</div>
-                                                    <div class="text-xs text-slate-400">${activeEmail}</div>
+                                                    <div class="font-bold ${isDark ? 'text-white' : 'text-brasao'}">${activeUser?.name || activeEmail || 'Selecione uma conversa'}</div>
+                                                    <div class="text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}">${activeEmail}</div>
                                                 </div>
                                                 ${activeUser ? `<button onclick="openAdminEditUserModal('${activeUser.userType}', '${activeUser.id}')" class="px-3.5 py-2 rounded-xl bg-safira text-white text-xs font-semibold">Editar Perfil do Usuário</button>` : ''}
                                             </div>
                                             <div class="space-y-3 overflow-y-auto max-h-72 flex-1">
                                                 ${activeMessages.map(m => `
-                                                    <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-sm">
-                                                        <p class="text-slate-100">${m.text}</p>
+                                                    <div class="p-3.5 rounded-xl ${isDark ? 'bg-slate-900 border border-slate-800 text-slate-100' : 'bg-fundo border border-slate-200 text-texto'} text-sm">
+                                                        <p>${m.text}</p>
                                                         <span class="text-[11px] text-slate-400 block mt-1 text-right">${m.date}</span>
                                                     </div>
                                                 `).join('')}
                                             </div>
                                             <form onsubmit="sendSupportMessage(event)" class="flex gap-2">
-                                                <input id="support-input" type="text" required placeholder="Responder ao usuário..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                                                <input id="support-input" type="text" required placeholder="Responder ao usuário..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm ${inputClass}">
                                                 <button class="px-5 py-2.5 rounded-xl bg-safira text-white text-sm font-semibold">Enviar</button>
                                             </form>
                                         </div>
@@ -1349,26 +1367,26 @@
 
                     if (tab === 'config') {
                         return `
-                            <div class="min-h-[calc(100vh-4rem)] bg-[#070d19] text-slate-100 py-10 flex justify-center px-4">
+                            <div class="min-h-[calc(100vh-4rem)] ${wrapClass} py-10 flex justify-center px-4">
                                 <form onsubmit="event.preventDefault();
                                     state.platformConfig.commissionRate = (Number(document.getElementById('cfg-comm').value) || 0) / 100;
                                     state.platformConfig.monthlyPlanPrice = Number(document.getElementById('cfg-month').value) || state.platformConfig.monthlyPlanPrice;
                                     state.platformConfig.annualPlanPrice = Number(document.getElementById('cfg-year').value) || state.platformConfig.annualPlanPrice;
                                     showToast('Configurações financeiras atualizadas!', 'success');
                                     render();
-                                " class="w-full max-w-2xl bg-[#0d1526] border border-slate-800 rounded-2xl p-7 space-y-5">
-                                    <h2 class="text-2xl font-bold">Configurações Financeiras</h2>
+                                " class="w-full max-w-2xl ${cardClass} border rounded-2xl p-7 space-y-5">
+                                    <h2 class="text-2xl font-bold ${isDark ? 'text-white' : 'text-brasao'}">Configurações Financeiras</h2>
                                     <div>
-                                        <label class="block text-xs text-slate-300 mb-1.5">Taxa de Comissão sobre Agendamentos (%)</label>
-                                        <input id="cfg-comm" type="number" step="0.1" value="${(state.platformConfig.commissionRate * 100).toFixed(1)}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm">
+                                        <label class="block text-xs ${isDark ? 'text-slate-300' : 'text-slate-600'} mb-1.5">Taxa de Comissão sobre Agendamentos (%)</label>
+                                        <input id="cfg-comm" type="number" step="0.1" value="${(state.platformConfig.commissionRate * 100).toFixed(1)}" class="w-full px-4 py-2.5 rounded-xl border text-sm ${inputClass}">
                                     </div>
                                     <div>
-                                        <label class="block text-xs text-slate-300 mb-1.5">Valor do Plano Mensal (R$)</label>
-                                        <input id="cfg-month" type="number" step="0.01" value="${state.platformConfig.monthlyPlanPrice.toFixed(2)}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm">
+                                        <label class="block text-xs ${isDark ? 'text-slate-300' : 'text-slate-600'} mb-1.5">Valor do Plano Mensal (R$)</label>
+                                        <input id="cfg-month" type="number" step="0.01" value="${state.platformConfig.monthlyPlanPrice.toFixed(2)}" class="w-full px-4 py-2.5 rounded-xl border text-sm ${inputClass}">
                                     </div>
                                     <div>
-                                        <label class="block text-xs text-slate-300 mb-1.5">Valor do Plano Anual (R$)</label>
-                                        <input id="cfg-year" type="number" step="0.01" value="${state.platformConfig.annualPlanPrice.toFixed(2)}" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm">
+                                        <label class="block text-xs ${isDark ? 'text-slate-300' : 'text-slate-600'} mb-1.5">Valor do Plano Anual (R$)</label>
+                                        <input id="cfg-year" type="number" step="0.01" value="${state.platformConfig.annualPlanPrice.toFixed(2)}" class="w-full px-4 py-2.5 rounded-xl border text-sm ${inputClass}">
                                     </div>
                                     <div class="flex justify-end">
                                         <button class="px-6 py-2.5 rounded-xl bg-safira hover:bg-brasao text-white text-sm font-semibold">Salvar Configurações</button>
@@ -1379,38 +1397,40 @@
                     }
 
                     return `
-                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-safira">Painel Administrativo</span>
-                                <h2 class="text-3xl font-extrabold text-brasao">Visão Geral da ${state.brandName}</h2>
-                            </div>
-                            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                                <div class="bg-superficie p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Contas Criadas</span><p class="text-2xl font-extrabold mt-2">${allUsers.length}</p><span class="text-[11px] text-slate-400">${state.parents.length} pais • ${state.teachers.length} profs</span></div>
-                                <div class="bg-superficie p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Usuários Ativos</span><p class="text-2xl font-extrabold text-emerald-600 mt-2">${activeUsers}</p><span class="text-[11px] text-slate-400">${state.platformConfig.totalVisits} acessos</span></div>
-                                <div class="bg-superficie p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Plano Mensal</span><p class="text-2xl font-extrabold text-safira mt-2">${monthlySubs}</p><span class="text-[11px] text-slate-400">${formatCurrency(state.platformConfig.monthlyPlanPrice)}/mês</span></div>
-                                <div class="bg-superficie p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Plano Anual</span><p class="text-2xl font-extrabold text-amber-500 mt-2">${annualSubs}</p><span class="text-[11px] text-slate-400">${formatCurrency(state.platformConfig.annualPlanPrice)}/ano</span></div>
-                                <div class="bg-brasao text-white p-5 rounded-2xl shadow-soft"><span class="text-xs text-blue-200">Agendamentos</span><p class="text-2xl font-extrabold text-ouro mt-2">${state.bookings.length}</p><span class="text-[11px] text-blue-200">Taxa: ${formatCurrency(totalCommission)}</span></div>
-                                <div class="bg-safira text-white p-5 rounded-2xl shadow-soft"><span class="text-xs text-blue-100">Receita Planos</span><p class="text-2xl font-extrabold mt-2">${formatCurrency(totalRevenue)}</p></div>
-                            </div>
-                            <div class="bg-superficie rounded-2xl border shadow-sm overflow-x-auto">
-                                <div class="px-5 py-4 border-b font-bold text-brasao flex items-center gap-2">
-                                    <i data-lucide="activity" class="w-4 h-4 text-safira"></i> Atividades Recentes
+                        <div class="min-h-[calc(100vh-4rem)] ${wrapClass}">
+                            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-safira">Painel Administrativo</span>
+                                    <h2 class="text-3xl font-extrabold ${isDark ? 'text-white' : 'text-brasao'}">Visão Geral da ${state.brandName}</h2>
                                 </div>
-                                <table class="w-full text-sm text-left">
-                                    <thead class="text-xs uppercase text-slate-400 border-b">
-                                        <tr><th class="px-5 py-3">Usuário</th><th class="px-5 py-3">Perfil</th><th class="px-5 py-3">Data / Hora</th><th class="px-5 py-3">Ação</th></tr>
-                                    </thead>
-                                    <tbody class="divide-y">
-                                        ${state.adminActivities.map(a => `
-                                            <tr>
-                                                <td class="px-5 py-3 font-semibold text-brasao">${a.user}</td>
-                                                <td class="px-5 py-3"><span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-xs">${a.role}</span></td>
-                                                <td class="px-5 py-3 text-slate-500">${a.date}</td>
-                                                <td class="px-5 py-3 text-slate-700">${a.action}</td>
-                                            </tr>
-                                        `).join('')}
-                                    </tbody>
-                                </table>
+                                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                                    <div class="${cardClass} p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Contas Criadas</span><p class="text-2xl font-extrabold mt-2">${allUsers.length}</p><span class="text-[11px] text-slate-400">${state.parents.length} pais • ${state.teachers.length} profs</span></div>
+                                    <div class="${cardClass} p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Usuários Ativos</span><p class="text-2xl font-extrabold text-emerald-600 mt-2">${activeUsers}</p><span class="text-[11px] text-slate-400">${state.platformConfig.totalVisits} acessos</span></div>
+                                    <div class="${cardClass} p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Plano Mensal</span><p class="text-2xl font-extrabold text-safira mt-2">${monthlySubs}</p><span class="text-[11px] text-slate-400">${formatCurrency(state.platformConfig.monthlyPlanPrice)}/mês</span></div>
+                                    <div class="${cardClass} p-5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-500">Plano Anual</span><p class="text-2xl font-extrabold text-amber-500 mt-2">${annualSubs}</p><span class="text-[11px] text-slate-400">${formatCurrency(state.platformConfig.annualPlanPrice)}/ano</span></div>
+                                    <div class="bg-brasao text-white p-5 rounded-2xl shadow-soft"><span class="text-xs text-blue-200">Agendamentos</span><p class="text-2xl font-extrabold text-ouro mt-2">${state.bookings.length}</p><span class="text-[11px] text-blue-200">Taxa: ${formatCurrency(totalCommission)}</span></div>
+                                    <div class="bg-safira text-white p-5 rounded-2xl shadow-soft"><span class="text-xs text-blue-100">Receita Planos</span><p class="text-2xl font-extrabold mt-2">${formatCurrency(totalRevenue)}</p></div>
+                                </div>
+                                <div class="${cardClass} rounded-2xl border shadow-sm overflow-x-auto">
+                                    <div class="px-5 py-4 border-b ${headBorder} font-bold ${isDark ? 'text-white' : 'text-brasao'} flex items-center gap-2">
+                                        <i data-lucide="activity" class="w-4 h-4 text-safira"></i> Atividades Recentes
+                                    </div>
+                                    <table class="w-full text-sm text-left">
+                                        <thead class="text-xs uppercase border-b ${headBorder}">
+                                            <tr><th class="px-5 py-3">Usuário</th><th class="px-5 py-3">Perfil</th><th class="px-5 py-3">Data / Hora</th><th class="px-5 py-3">Ação</th></tr>
+                                        </thead>
+                                        <tbody class="divide-y ${rowDivider}">
+                                            ${state.adminActivities.map(a => `
+                                                <tr>
+                                                    <td class="px-5 py-3 font-semibold ${isDark ? 'text-white' : 'text-brasao'}">${a.user}</td>
+                                                    <td class="px-5 py-3"><span class="px-2.5 py-0.5 rounded-full ${isDark ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'} text-xs">${a.role}</span></td>
+                                                    <td class="px-5 py-3 text-slate-500">${a.date}</td>
+                                                    <td class="px-5 py-3 ${isDark ? 'text-slate-300' : 'text-slate-700'}">${a.action}</td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     `;
@@ -1725,6 +1745,8 @@
                     lucide.createIcons();
                 }
 
+                state.darkMode = localStorage.getItem('banca_dark_mode') === '1';
+                document.body.classList.toggle('dark-mode', state.darkMode);
                 window.onload = render;
     </script>
 </body>
