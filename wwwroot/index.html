@@ -222,6 +222,16 @@
                     supportMessages: [
                         { id: 'm1', sender: 'Ana Paula Ferreira', role: 'parent', targetEmail: 'ana.ferreira@email.com', text: 'Olá, preciso atualizar o telefone do meu perfil.', date: '19/12/2026 14:10' },
                         { id: 'm2', sender: 'Administração', role: 'admin', targetEmail: 'ana.ferreira@email.com', text: 'Recebido! Você pode alterar na aba Meu Perfil ou pedir ajuste direto aqui.', date: '19/12/2026 14:15' }
+                    ],
+                    bookingMessages: [
+                        {
+                            id: 'bm1',
+                            bookingId: 'b101',
+                            senderName: 'Ana Paula Ferreira',
+                            senderRole: 'parent',
+                            text: 'Olá, professora! Podemos confirmar os materiais para a aula de terça?',
+                            date: '18/12/2026 11:00'
+                        }
                     ]
                 };
 
@@ -742,13 +752,109 @@
                     const input = document.getElementById('support-input');
                     const text = input.value.trim();
                     if (!text) return;
+
+                    const u = state.currentUser;
+                    if (!u) {
+                        logoutSession();
+                        return;
+                    }
+
+                    const isAdmin = u.role === 'admin';
+                    const targetEmail = isAdmin ? state.supportTargetEmail : u.email;
+
+                    if (!targetEmail) {
+                        return showToast('Selecione uma conversa para responder.', 'warning');
+                    }
+
                     state.supportMessages.push({
-                        id: 'm' + Date.now(), sender: state.currentUser.name, role: state.currentUser.role,
-                        targetEmail: state.currentUser.email, text, date: new Date().toLocaleString('pt-BR')
+                        id: 'm' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        sender: isAdmin ? 'Administração' : u.name,
+                        role: u.role,
+                        targetEmail: targetEmail.toLowerCase(),
+                        text,
+                        date: new Date().toLocaleString('pt-BR')
                     });
+
                     input.value = '';
                     render();
                 }
+
+
+                function openBookingChatModal(bookingId) {
+                    const b = state.bookings.find(x => x.id === bookingId);
+                    if (!b) return;
+                    if (b.status !== 'Confirmado e Pago') {
+                        return showToast('O chat só é liberado após a confirmação e pagamento do agendamento.', 'warning');
+                    }
+
+                    const u = state.currentUser;
+                    const isOwner =
+                        String(u.id) === String(b.parentId) ||
+                        String(u.id) === String(b.teacherId) ||
+                        u.role === 'admin';
+
+                    if (!isOwner) {
+                        return showToast('Você não tem permissão para acessar esta conversa.', 'warning');
+                    }
+
+                    const msgs = state.bookingMessages.filter(m => m.bookingId === bookingId);
+
+                    openModal(`
+                        <div class="bg-brasao text-white p-5 rounded-t-2xl flex justify-between items-center">
+                            <div>
+                                <h3 class="font-bold text-lg">Chat da Aula #${b.id}</h3>
+                                <p class="text-xs text-blue-200">${b.teacherName} • ${b.parentName} (${b.studentName})</p>
+                            </div>
+                            <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
+
+                        <div class="p-5 space-y-4">
+                            <div id="booking-chat-list" class="bg-fundo p-4 rounded-2xl border space-y-2 max-h-72 overflow-y-auto">
+                                ${msgs.length
+                            ? msgs.map(m => {
+                                const isMe = m.senderRole === u.role && m.senderName === u.name;
+                                return `
+                                            <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+                                                <div class="max-w-[80%] p-3 rounded-xl text-sm ${isMe ? 'bg-safira text-white' : 'bg-superficie border'}">
+                                                    <div class="text-[11px] opacity-80 font-semibold mb-0.5">${m.senderName} • ${m.date}</div>
+                                                    <p>${m.text}</p>
+                                                </div>
+                                            </div>
+                                        `;
+                            }).join('')
+                            : `<p class="text-sm text-slate-500 text-center py-6">Nenhuma mensagem ainda. Combine os detalhes da aula por aqui.</p>`
+                        }
+                            </div>
+
+                            <form onsubmit="sendBookingMessage(event, '${b.id}')" class="flex gap-2">
+                                <input id="booking-chat-input" type="text" required placeholder="Digite sua mensagem..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
+                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-safira text-white font-semibold text-sm hover:bg-brasao transition">Enviar</button>
+                            </form>
+                        </div>
+                    `);
+                }
+
+                function sendBookingMessage(e, bookingId) {
+                    e.preventDefault();
+                    const input = document.getElementById('booking-chat-input');
+                    const text = input.value.trim();
+                    if (!text) return;
+
+                    const u = state.currentUser;
+                    state.bookingMessages.push({
+                        id: 'bm' + Date.now(),
+                        bookingId,
+                        senderName: u.name,
+                        senderRole: u.role,
+                        text,
+                        date: new Date().toLocaleString('pt-BR')
+                    });
+
+                    input.value = '';
+                    openBookingChatModal(bookingId);
+                }
+
+
 
                 function buyPlan(planName, amount) {
                     state.subscriptions.unshift({
@@ -969,19 +1075,92 @@
                         `;
                     }
                     if (state.activeTab === 'support') {
-                        return `
-                            <div class="max-w-3xl mx-auto p-6 space-y-4">
-                                <h2 class="text-xl font-bold text-brasao">Suporte com Administração</h2>
-                                <div class="bg-superficie p-4 rounded-2xl border space-y-2 max-h-80 overflow-y-auto">
-                                    ${state.supportMessages.map(m => `<div class="p-3 rounded-xl bg-fundo text-sm"><strong>${m.sender}:</strong> ${m.text}</div>`).join('')}
+                        const isAdmin = u.role === 'admin';
+
+                        if (!isAdmin) {
+                            const myEmail = (u.email || '').toLowerCase();
+                            const myMessages = state.supportMessages.filter(
+                                m => (m.targetEmail || '').toLowerCase() === myEmail
+                            );
+
+                            return `
+            <div class="max-w-3xl mx-auto p-6 space-y-4">
+                <h2 class="text-xl font-bold text-brasao">Suporte com Administração</h2>
+                <div class="bg-superficie p-4 rounded-2xl border space-y-2 max-h-80 overflow-y-auto">
+                    ${myMessages.length
+                                    ? myMessages.map(m => `
+                            <div class="p-3 rounded-xl ${m.role === 'admin' ? 'bg-blue-50/10 border border-safira/30' : 'bg-fundo'} text-sm">
+                                <div class="flex justify-between gap-2 mb-1">
+                                    <strong>${m.sender}</strong>
+                                    <span class="text-[11px] text-slate-400">${m.date}</span>
                                 </div>
-                                <form onsubmit="sendSupportMessage(event)" class="flex gap-2">
-                                    <input id="support-input" type="text" required placeholder="Digite sua mensagem..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
-                                    <button class="px-5 py-2.5 rounded-xl bg-safira text-white font-semibold text-sm">Enviar</button>
-                                </form>
+                                <p>${m.text}</p>
                             </div>
-                        `;
+                        `).join('')
+                                    : `<p class="text-sm text-slate-500 text-center py-6">Nenhuma mensagem ainda. Envie sua dúvida para a administração.</p>`
+                                }
+                </div>
+                <form onsubmit="sendSupportMessage(event)" class="flex gap-2">
+                    <input id="support-input" type="text" required placeholder="Digite sua mensagem..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
+                    <button class="px-5 py-2.5 rounded-xl bg-safira text-white font-semibold text-sm">Enviar</button>
+                </form>
+            </div>
+        `;
+                        }
+
+                        const threadEmails = [...new Set(state.supportMessages.map(m => (m.targetEmail || '').toLowerCase()).filter(Boolean))];
+                        if (!state.supportTargetEmail && threadEmails.length) {
+                            state.supportTargetEmail = threadEmails[0];
+                        }
+                        const activeEmail = (state.supportTargetEmail || '').toLowerCase();
+                        const activeMessages = state.supportMessages.filter(m => (m.targetEmail || '').toLowerCase() === activeEmail);
+
+                        return `
+        <div class="max-w-5xl mx-auto p-6 space-y-4">
+            <h2 class="text-xl font-bold text-brasao">Suporte • Todos os Chats (Admin)</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-superficie p-3 rounded-2xl border space-y-2 max-h-96 overflow-y-auto">
+                    <p class="text-xs font-bold uppercase text-slate-400 px-2">Conversas</p>
+                    ${threadEmails.length
+                                ? threadEmails.map(email => {
+                                    const lastMsg = [...state.supportMessages].reverse().find(m => (m.targetEmail || '').toLowerCase() === email);
+                                    const selected = email === activeEmail;
+                                    return `
+                                <button onclick="state.supportTargetEmail='${email}'; render();" class="w-full text-left p-3 rounded-xl border transition ${selected ? 'border-safira bg-blue-50/10' : 'border-transparent hover:bg-slate-50/10'}">
+                                    <div class="text-xs font-bold text-brasao truncate">${email}</div>
+                                    <div class="text-[11px] text-slate-500 truncate mt-0.5">${lastMsg ? lastMsg.text : ''}</div>
+                                </button>
+                            `;
+                                }).join('')
+                                : `<p class="text-xs text-slate-500 px-2">Nenhuma conversa aberta.</p>`
+                            }
+                </div>
+
+                <div class="md:col-span-2 bg-superficie p-4 rounded-2xl border flex flex-col gap-3">
+                    <div class="text-xs font-bold text-safira border-b pb-2">
+                        ${activeEmail ? `Conversa com: ${activeEmail}` : 'Selecione uma conversa'}
+                    </div>
+                    <div class="space-y-2 max-h-72 overflow-y-auto flex-1">
+                        ${activeMessages.map(m => `
+                            <div class="p-3 rounded-xl ${m.role === 'admin' ? 'bg-blue-50/10 border border-safira/30' : 'bg-fundo'} text-sm">
+                                <div class="flex justify-between gap-2 mb-1">
+                                    <strong>${m.sender}</strong>
+                                    <span class="text-[11px] text-slate-400">${m.date}</span>
+                                </div>
+                                <p>${m.text}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <form onsubmit="sendSupportMessage(event)" class="flex gap-2">
+                        <input id="support-input" type="text" required placeholder="Responder usuário..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
+                        <button class="px-5 py-2.5 rounded-xl bg-safira text-white font-semibold text-sm">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    `;
                     }
+
                     if (u.role === 'admin') {
                         return `
                             <div class="max-w-6xl mx-auto p-6 space-y-6">
@@ -1050,10 +1229,14 @@
                                 <div class="max-w-4xl mx-auto p-6 space-y-3">
                                     ${state.bookings.filter(b => String(b.parentId) === String(parent.id)).map(b => `
                                         <div class="bg-superficie p-4 rounded-xl border flex justify-between items-center">
-                                            <div>
-                                                <h3 class="font-bold text-brasao">${b.teacherName}</h3>
-                                                <p class="text-xs text-slate-500">Status: <strong>${b.status}</strong> • ${formatCurrency(b.totalPrice)}</p>
-                                            </div>
+                                        <div>
+                                        <h3 class="font-bold text-brasao">${b.teacherName}</h3>
+                                        <p class="text-xs text-slate-500">Status: <strong>${b.status || b.estado}</strong> • ${formatCurrency(b.totalPrice ?? b.valorBruto ?? 0)}</p>
+                                        ${(b.contatoProfessor?.telefone || b.teacherPhone)
+                                                                                ? `<p class="text-xs text-slate-600 mt-1">Telefone do professor: <strong>${b.contatoProfessor?.telefone || b.teacherPhone}</strong></p>`
+                                                                                : ''}
+                                    </div>
+
                                             ${b.status === 'Aguardando Pagamento' ? `<button onclick="openPaymentModal('${b.id}')" class="px-4 py-2 rounded-xl bg-ouro text-brasao font-bold text-xs">Pagar (PIX / Cartão)</button>` : ''}
                                         </div>
                                     `).join('')}

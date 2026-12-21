@@ -53,22 +53,26 @@ namespace Banca_online.Controllers
 
             var responsavelIds = itens.Select(a => a.ResponsavelUsuarioId).Distinct().ToList();
             var responsaveis = await _db.Responsaveis.AsNoTracking()
-     .Where(r => r.UsuarioId.HasValue && responsavelIds.Contains(r.UsuarioId.Value))
-     .ToDictionaryAsync(r => r.UsuarioId!.Value);
+                .Where(r => r.UsuarioId.HasValue && responsavelIds.Contains(r.UsuarioId.Value))
+                .ToDictionaryAsync(r => r.UsuarioId!.Value);
 
             var professoresIds = itens.Select(a => a.ProfessorUsuarioId).Distinct().ToList();
             var professores = await _db.Professores.AsNoTracking()
-    .Where(p => p.UsuarioId.HasValue && professoresIds.Contains(p.UsuarioId.Value))
-    .ToDictionaryAsync(p => p.UsuarioId!.Value);
+                .Where(p => p.UsuarioId.HasValue && professoresIds.Contains(p.UsuarioId.Value))
+                .ToDictionaryAsync(p => p.UsuarioId!.Value);
 
             var resposta = itens.Select(a =>
             {
                 responsaveis.TryGetValue(a.ResponsavelUsuarioId, out var resp);
                 professores.TryGetValue(a.ProfessorUsuarioId, out var prof);
 
+                var confirmadoOuConcluido =
+                    a.Estado == EstadoAgendamento.Confirmado ||
+                    a.Estado == EstadoAgendamento.Concluido;
+
                 var enderecoLiberado =
                     a.Modalidade == ModalidadeAula.Presencial &&
-                    (a.Estado == EstadoAgendamento.Confirmado || a.Estado == EstadoAgendamento.Concluido);
+                    confirmadoOuConcluido;
 
                 return new
                 {
@@ -87,7 +91,8 @@ namespace Banca_online.Controllers
                     a.ValorLiquidoProfessor,
                     a.CriadoEm,
                     enderecoLiberado,
-                    contato = enderecoLiberado ? new { telefone = resp?.Telefone } : null
+                    contato = enderecoLiberado ? new { telefone = resp?.Telefone } : null,
+                    contatoProfessor = confirmadoOuConcluido ? new { telefone = prof?.Telefone } : null
                 };
             });
 
@@ -155,7 +160,6 @@ namespace Banca_online.Controllers
                 ValorLiquidoProfessor = valorLiquido,
                 CriadoEm = DateTime.UtcNow
             };
-
 
             _db.Agendamentos.Add(agendamento);
             await _db.SaveChangesAsync();
