@@ -1,4 +1,0 @@
-wwwroot\StyleSheet.css
-wwwroot\index.html
-C:\Users\mateu\source\repos\Banca-Online\wwwroot\StyleSheet.css
-C:\Users\mateu\source\repos\Banca-Online\wwwroot\index.html

@@ -704,29 +704,37 @@
 
                 async function loadTeachersFromApi() {
                     try {
-                        const list = await apiFetch('/Professores');
+                        const list = await apiFetch('/Perfil/professores');
                         if (!Array.isArray(list) || !list.length) return;
-                        state.teachers = list.map(t => ({
-                            id: String(t.id ?? t.usuarioId ?? ''),
-                            name: t.nome ?? 'Professor',
-                            photo: `https://placehold.co/150x150/0F244A/EAB308?text=${encodeURIComponent((t.nome || 'PR').slice(0, 2).toUpperCase())}`,
-                            formation: t.formacao ?? 'Pedagogia',
-                            formationDetail: t.formacao ?? '',
-                            bio: t.bioCarreira ?? '',
-                            career: t.bioCarreira ?? '',
-                            subjects: Array.isArray(t.disciplinasHabilitadas) ? t.disciplinasHabilitadas : [],
-                            extraSubjectPrice: Number(t.acrescimoPorMateria ?? 15),
-                            basePrice: Number(t.valorBaseAula ?? 50),
-                            rating: 5.0,
-                            modality: 'Ambos',
-                            city: 'Salvador - BA'
-                        }));
+                        state.teachers = list.map(t => {
+                            const displayName = t.name ?? t.nome ?? 'Professor';
+                            const formationText = t.formation ?? t.formacao ?? 'Pedagogia';
+                            const bioText = t.bio ?? t.bioCarreira ?? '';
+                            const subjectList = Array.isArray(t.subjects)
+                                ? t.subjects
+                                : (Array.isArray(t.disciplinasHabilitadas) ? t.disciplinasHabilitadas : []);
+                            return {
+                                id: String(t.id ?? t.usuarioId ?? ''),
+                                name: displayName,
+                                photo: `https://placehold.co/150x150/0F244A/EAB308?text=${encodeURIComponent(displayName.slice(0, 2).toUpperCase())}`,
+                                formation: formationText,
+                                formationDetail: t.formationDetail ?? formationText,
+                                bio: bioText,
+                                career: t.career ?? bioText,
+                                subjects: subjectList,
+                                extraSubjectPrice: Number(t.extraSubjectPrice ?? t.acrescimoPorMateria ?? 15),
+                                basePrice: Number(t.basePrice ?? t.valorBaseAula ?? 50),
+                                rating: Number(t.rating ?? 5.0),
+                                modality: t.modality ?? 'Ambos',
+                                city: t.city ?? 'Salvador - BA'
+                            };
+                        });
                     } catch (_) { }
                 }
 
                 async function loadBookingsFromApi() {
                     try {
-                        const bookings = await apiFetch('/Agendamentos');
+                        const bookings = await apiFetch('/Agendamentos/meus');
                         if (Array.isArray(bookings)) {
                             state.bookings = bookings;
                         }
@@ -1614,7 +1622,6 @@
                         `;
                     }
 
-                    // TEACHER VIEWS
                     const teacher = state.teachers.find(t => String(t.id) === String(u.id)) || state.teachers[0];
                     if (state.activeTab === 'profile') {
                         return `
