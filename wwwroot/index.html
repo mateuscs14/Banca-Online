@@ -95,24 +95,22 @@
             }
         }
 
-        .sidebar-light-active {
-            background-color: rgba(29, 78, 216, 0.10);
-            color: #0F244A !important;
-            font-weight: 700;
-        }
-
-        .sidebar-dark-active {
-            background-color: rgba(255, 255, 255, 0.08);
+        .sidebar-active {
+            background-color: rgba(255, 255, 255, 0.07);
             color: #F59E0B !important;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .sidebar-scroll::-webkit-scrollbar {
-            width: 5px;
+            width: 6px;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
         }
 
         .sidebar-scroll::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.35);
+            background: rgba(148, 163, 184, 0.45);
             border-radius: 999px;
         }
     </style>
@@ -137,10 +135,9 @@
                 const SCHOOL_YEARS = ['1º ano', '2º ano', '3º ano', '4º ano', '5º ano', '6º ano'];
 
                 const AVATAR_TONES = [
-                    'bg-[#DDEBE1] text-[#1E3A2F]',
-                    'bg-[#EFE3D2] text-[#4A3520]',
-                    'bg-[#EAE5F3] text-[#35284D]',
-                    'bg-[#DEEAF3] text-[#1F3A52]'
+                    'bg-[#E6EEFC] text-[#1D4ED8] border border-[#C7D8F8]',
+                    'bg-[#EEF2FF] text-[#1E3A8A] border border-[#D4DEFC]',
+                    'bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD]'
                 ];
 
                 const state = {
@@ -168,8 +165,45 @@
                         modality: 'Todas',
                         sort: 'recommended'
                     },
-                    teacherFilters: { onlyMySubjects: true },
-                    studentOpportunities: [],
+                    teacherFilters: { onlyMySubjects: false },
+                    studentOpportunities: [
+                        {
+                            id: 'opp-1',
+                            studentName: 'Lucas Ferreira',
+                            year: '4º ano',
+                            parentName: 'Ana Paula Ferreira',
+                            parentEmail: 'ana.ferreira@email.com',
+                            parentPhone: '(71) 99812-3456',
+                            city: 'Salvador/BA',
+                            modality: 'Online e presencial',
+                            subjects: ['Matemática', 'Leitura & Interpretação'],
+                            description: 'Melhoria em frações iniciais e leitura.'
+                        },
+                        {
+                            id: 'opp-2',
+                            studentName: 'TeuzinhoGameplay',
+                            year: '1º ano',
+                            parentName: 'Ana Paula Ferreira',
+                            parentEmail: 'ana.ferreira@email.com',
+                            parentPhone: '(71) 99812-3456',
+                            city: 'Salvador/BA',
+                            modality: 'Online',
+                            subjects: ['Português'],
+                            description: 'Melhoria escolar.'
+                        },
+                        {
+                            id: 'opp-3',
+                            studentName: 'Gabriel Almeida',
+                            year: '6º ano',
+                            parentName: 'Marcelo Almeida',
+                            parentEmail: 'marcelo.almeida@email.com',
+                            parentPhone: '(71) 99123-4567',
+                            city: 'Salvador/BA',
+                            modality: 'Presencial',
+                            subjects: ['Matemática', 'História'],
+                            description: 'Acompanhamento de tarefas e organização para provas.'
+                        }
+                    ],
                     teachers: [
                         {
                             id: 't1',
@@ -186,54 +220,6 @@
                             rating: 4.9,
                             modality: 'Online e presencial',
                             city: 'Salvador - BA'
-                        },
-                        {
-                            id: 't2',
-                            name: 'Prof. Ricardo Santos',
-                            email: 'ricardo.santos@bancaonline.com.br',
-                            photo: 'https://placehold.co/150x150/0F244A/EAB308?text=RS',
-                            formation: 'Matemática',
-                            formationDetail: 'Licenciatura em Matemática (UEFS)',
-                            bio: 'Especialista em tornar a Matemática leve e divertida para alunos do 3º ao 6º ano. Foco em tabuada, frações e resolução de problemas.',
-                            career: 'Professor do Ensino Fundamental II • Tutor Online certificado',
-                            subjects: ['Matemática'],
-                            extraSubjectPrice: 25,
-                            basePrice: 70,
-                            rating: 4.8,
-                            modality: 'Online',
-                            city: 'Feira de Santana - BA'
-                        },
-                        {
-                            id: 't3',
-                            name: 'Profa. Beatriz Lima',
-                            email: 'beatriz.lima@bancaonline.com.br',
-                            photo: 'https://placehold.co/150x150/1D4ED8/EAB308?text=BL',
-                            formation: 'Letras',
-                            formationDetail: 'Licenciatura em Letras (UNEB)',
-                            bio: 'Reforço em leitura, redação e inglês para o Ensino Fundamental I.',
-                            career: 'Docente há 6 anos em turmas de alfabetização e reforço',
-                            subjects: ['Português', 'Inglês', 'Redação', 'Leitura & Interpretação'],
-                            extraSubjectPrice: 18,
-                            basePrice: 60,
-                            rating: 5.0,
-                            modality: 'Online e presencial',
-                            city: 'Salvador - BA'
-                        },
-                        {
-                            id: 't4',
-                            name: 'Prof. Carlos Eduardo',
-                            email: 'carlos.eduardo@bancaonline.com.br',
-                            photo: 'https://placehold.co/150x150/0F244A/FFFFFF?text=CE',
-                            formation: 'Ciências Humanas',
-                            formationDetail: 'Licenciatura em História e Geografia (UCSAL)',
-                            bio: 'Aulas com mapas mentais e estudo dirigido para provas do 4º ao 6º ano.',
-                            career: '8 anos de experiência em reforço escolar',
-                            subjects: ['História', 'Geografia', 'Redação'],
-                            extraSubjectPrice: 15,
-                            basePrice: 55,
-                            rating: 4.7,
-                            modality: 'Presencial',
-                            city: 'Salvador - BA'
                         }
                     ],
                     parents: [
@@ -241,7 +227,6 @@
                             id: 'p1',
                             name: 'Ana Paula Ferreira',
                             email: 'ana.ferreira@email.com',
-                            photo: 'https://placehold.co/150x150/EAB308/0F244A?text=AP',
                             phone: '(71) 99812-3456',
                             address: {
                                 cep: '40140-110',
@@ -253,13 +238,8 @@
                                 state: 'BA'
                             },
                             students: [
-                                {
-                                    id: 's1',
-                                    name: 'Lucas Ferreira',
-                                    year: '4º ano',
-                                    improvements: ['Matemática', 'Leitura & Interpretação'],
-                                    description: 'Melhoria em frações iniciais e leitura.'
-                                }
+                                { id: 's1', name: 'Lucas Ferreira', year: '4º ano', improvements: ['Matemática', 'Leitura & Interpretação'], description: 'Melhoria em frações iniciais e leitura.' },
+                                { id: 's2', name: 'TeuzinhoGameplay', year: '1º ano', improvements: ['Português'], description: 'Melhoria escolar.' }
                             ]
                         }
                     ],
@@ -287,8 +267,7 @@
                         { id: 'h1', bookingId: 'b101', actor: 'Ana Paula Ferreira', action: 'Solicitou agendamento', detail: 'Presencial • 22/12/2026 15:00', date: '18/12/2026 10:00' }
                     ],
                     supportMessages: [
-                        { id: 'm1', sender: 'Ana Paula Ferreira', role: 'parent', targetEmail: 'ana.ferreira@email.com', text: 'Olá, suporte! Gostaria de confirmar meu endereço no cadastro.', date: '19/12/2026 14:20' },
-                        { id: 'm2', sender: 'Prof. Ricardo Santos', role: 'teacher', targetEmail: 'ricardo.santos@bancaonline.com.br', text: 'Boa tarde! Posso atualizar minha especialização no perfil?', date: '20/12/2026 09:15' }
+                        { id: 'm1', sender: 'Ana Paula Ferreira', role: 'parent', targetEmail: 'ana.ferreira@email.com', text: 'Olá, suporte! Gostaria de confirmar meu endereço no cadastro.', date: '19/12/2026 14:20' }
                     ]
                 };
 
@@ -401,31 +380,6 @@
                     render();
                 }
 
-                function toggleBlockUser(email) {
-                    const normalized = String(email || '').toLowerCase();
-                    if (!normalized) return;
-                    if (state.blockedEmails.includes(normalized)) {
-                        state.blockedEmails = state.blockedEmails.filter(e => e !== normalized);
-                        showToast(`Usuário ${email} desbloqueado.`, 'success');
-                    } else {
-                        state.blockedEmails.push(normalized);
-                        showToast(`Usuário ${email} bloqueado.`, 'warning');
-                    }
-                    render();
-                }
-
-                function saveAdminConfig(e) {
-                    e.preventDefault();
-                    const comm = Number(document.getElementById('adm-commission').value);
-                    const monthly = Number(document.getElementById('adm-monthly').value);
-                    const annual = Number(document.getElementById('adm-annual').value);
-                    if (!Number.isNaN(comm) && comm >= 0 && comm <= 100) state.platformConfig.commissionRate = comm / 100;
-                    if (!Number.isNaN(monthly) && monthly > 0) state.platformConfig.monthlyPlanPrice = monthly;
-                    if (!Number.isNaN(annual) && annual > 0) state.platformConfig.annualPlanPrice = annual;
-                    showToast('Configurações da plataforma atualizadas!', 'success');
-                    render();
-                }
-
                 async function lookupCep(cepInputId, streetId, neighborhoodId, cityId, stateId) {
                     const digits = (document.getElementById(cepInputId)?.value || '').replace(/\D/g, '');
                     if (digits.length !== 8) return showToast('Informe um CEP válido com 8 dígitos.', 'warning');
@@ -483,7 +437,6 @@
                                 email: state.currentUser.email,
                                 phone: profile.telefone ?? profile.Telefone ?? existing?.phone ?? '',
                                 address: existing?.address || {},
-                                photo: existing?.photo || `https://placehold.co/150x150/1D4ED8/FFFFFF?text=${getInitials(state.currentUser.name)}`,
                                 students
                             };
                             if (existing) Object.assign(existing, mapped);
@@ -496,31 +449,22 @@
                     try {
                         const list = await apiFetch('/Perfil/professores');
                         if (!Array.isArray(list) || !list.length) return;
-                        const apiTeachers = list.map(t => {
-                            const name = t.name ?? t.nome ?? 'Professor';
-                            const formation = t.formation ?? t.formacao ?? 'Pedagogia';
-                            const bio = t.bio ?? t.bioCarreira ?? '';
-                            const subjects = Array.isArray(t.subjects)
-                                ? t.subjects
-                                : (Array.isArray(t.disciplinasHabilitadas) ? t.disciplinasHabilitadas : []);
-                            return {
-                                id: String(t.id ?? t.usuarioId ?? ''),
-                                name,
-                                email: String(t.email ?? t.Email ?? '').trim(),
-                                photo: t.photo ?? '',
-                                formation,
-                                formationDetail: t.formationDetail ?? formation,
-                                bio,
-                                career: t.career ?? bio,
-                                subjects,
-                                basePrice: Number(t.basePrice ?? t.valorBaseAula ?? 60),
-                                extraSubjectPrice: Number(t.extraSubjectPrice ?? t.acrescimoPorMateria ?? 20),
-                                rating: Number(t.rating ?? 4.9),
-                                modality: t.modality ?? 'Online e presencial',
-                                city: t.city ?? 'Salvador - BA'
-                            };
-                        });
-                        state.teachers = apiTeachers;
+                        state.teachers = list.map(t => ({
+                            id: String(t.id ?? t.usuarioId ?? ''),
+                            name: t.name ?? t.nome ?? 'Professor',
+                            email: String(t.email ?? t.Email ?? '').trim(),
+                            photo: t.photo ?? '',
+                            formation: t.formation ?? t.formacao ?? 'Pedagogia',
+                            formationDetail: t.formationDetail ?? t.formacao ?? 'Pedagogia',
+                            bio: t.bio ?? t.bioCarreira ?? '',
+                            career: t.career ?? t.bioCarreira ?? '',
+                            subjects: Array.isArray(t.subjects) ? t.subjects : (Array.isArray(t.disciplinasHabilitadas) ? t.disciplinasHabilitadas : []),
+                            basePrice: Number(t.basePrice ?? t.valorBaseAula ?? 60),
+                            extraSubjectPrice: Number(t.extraSubjectPrice ?? t.acrescimoPorMateria ?? 20),
+                            rating: Number(t.rating ?? 4.9),
+                            modality: t.modality ?? 'Online e presencial',
+                            city: t.city ?? 'Salvador - BA'
+                        }));
                     } catch (_) { }
                 }
 
@@ -529,36 +473,23 @@
                     for (const ep of endpoints) {
                         try {
                             const list = await apiFetch(ep);
-                            if (Array.isArray(list)) {
+                            if (Array.isArray(list) && list.length) {
                                 state.studentOpportunities = list.map((item, idx) => ({
                                     id: String(item.id ?? item.Id ?? `opp-${idx}`),
                                     studentName: item.nomeAluno ?? item.NomeAluno ?? item.name ?? 'Aluno(a)',
                                     year: item.anoEscolar ? `${item.anoEscolar}º ano` : (item.year || '1º ao 6º ano'),
                                     parentName: item.responsavelNome ?? item.ResponsavelNome ?? item.parentName ?? 'Responsável',
-                                    city: item.cidade ?? item.Cidade ?? 'Salvador - BA',
+                                    parentEmail: item.responsavelEmail ?? item.ResponsavelEmail ?? '',
+                                    parentPhone: item.telefone ?? item.Telefone ?? '',
+                                    city: item.cidade ?? item.Cidade ?? 'Salvador/BA',
                                     modality: item.modalidade ?? item.Modalidade ?? 'Online e presencial',
-                                    subjects: Array.isArray(item.melhorias ?? item.Melhorias)
-                                        ? (item.melhorias ?? item.Melhorias)
-                                        : (Array.isArray(item.subjects) ? item.subjects : ['Reforço escolar']),
-                                    description: item.descricao ?? item.Descricao ?? item.description ?? 'Busca reforço escolar.'
+                                    subjects: Array.isArray(item.melhorias ?? item.Melhorias) ? (item.melhorias ?? item.Melhorias) : ['Reforço escolar'],
+                                    description: item.descricao ?? item.Descricao ?? 'Melhoria escolar.'
                                 }));
                                 return;
                             }
                         } catch (_) { }
                     }
-
-                    state.studentOpportunities = state.parents.flatMap(p =>
-                        (p.students || []).map(s => ({
-                            id: `${p.id}-${s.id}`,
-                            studentName: s.name,
-                            year: s.year || '1º ao 6º ano',
-                            parentName: p.name,
-                            city: p.address?.city ? `${p.address.city} - ${p.address.state || 'BA'}` : 'Salvador - BA',
-                            modality: 'Online e presencial',
-                            subjects: s.improvements || ['Reforço escolar'],
-                            description: s.description || 'Aluno cadastrado pelo responsável.'
-                        }))
-                    );
                 }
 
                 async function loadBookingsFromApi() {
@@ -594,7 +525,6 @@
 
                     const email = (document.getElementById('auth-email')?.value || '').trim();
                     const password = document.getElementById('auth-password')?.value || '';
-
                     if (!email || !password) return showToast('Informe e-mail e senha.', 'warning');
                     if (state.blockedEmails.includes(email.toLowerCase())) {
                         return showToast('Esta conta foi bloqueada pela administração.', 'warning');
@@ -611,16 +541,10 @@
                             }, { authRequired: false });
 
                             const auth = normalizeAuthPayload(data, email);
-                            if (!auth.token) throw new Error('Credenciais inválidas ou token não retornado pela API.');
+                            if (!auth.token) throw new Error('Credenciais inválidas.');
 
                             localStorage.setItem('banca_token', auth.token);
-                            state.currentUser = {
-                                role: auth.role,
-                                id: auth.id,
-                                name: auth.role === 'admin' ? 'Administrador Geral' : auth.name,
-                                email: auth.email,
-                                token: auth.token
-                            };
+                            state.currentUser = { role: auth.role, id: auth.id, name: auth.role === 'admin' ? 'Administrador Geral' : auth.name, email: auth.email, token: auth.token };
 
                             await Promise.all([
                                 loadMyProfileFromApi(),
@@ -643,56 +567,30 @@
                         const isTeacher = state.registerRole === 'teacher';
                         const formation = isTeacher ? (document.getElementById('auth-formation')?.value || 'Pedagogia') : '';
                         const allowed = FORMATION_SUBJECTS[formation] || ['Português'];
-                        const checked = isTeacher
-                            ? Array.from(document.querySelectorAll('input[name="reg-subject"]:checked')).map(c => c.value)
-                            : [];
+                        const checked = isTeacher ? Array.from(document.querySelectorAll('input[name="reg-subject"]:checked')).map(c => c.value) : [];
                         const subjects = checked.length ? checked.filter(s => allowed.includes(s)) : [allowed[0]];
 
                         const data = await apiFetch('/Auth/cadastro', {
                             method: 'POST',
                             body: JSON.stringify({
-                                nome: name,
-                                email,
-                                senha: password,
+                                nome: name, email, senha: password,
                                 perfil: isTeacher ? 'Professor' : 'Responsavel',
                                 formacao: formation,
                                 disciplinasHabilitadas: isTeacher ? subjects.join(', ') : '',
-                                bioCarreira: '',
-                                valorBaseAula: isTeacher ? 60 : 0,
-                                acrescimoPorMateria: isTeacher ? 20 : 0,
-                                nomeAluno: '',
-                                anoEscolar: 1,
-                                necessidades: ''
+                                bioCarreira: '', valorBaseAula: isTeacher ? 60 : 0, acrescimoPorMateria: isTeacher ? 20 : 0,
+                                nomeAluno: '', anoEscolar: 1, necessidades: ''
                             })
                         }, { authRequired: false });
 
                         const auth = normalizeAuthPayload(data, email, name);
                         if (!auth.token) {
                             state.authMode = 'login';
-                            showToast('Conta criada! Faça login com seu e-mail e senha.', 'success');
+                            showToast('Conta criada! Faça login.', 'success');
                             return;
                         }
 
                         localStorage.setItem('banca_token', auth.token);
-                        state.currentUser = {
-                            role: auth.role,
-                            id: auth.id,
-                            name: auth.name,
-                            email: auth.email,
-                            token: auth.token
-                        };
-
-                        if (auth.role === 'parent') {
-                            state.parents.unshift({
-                                id: auth.id, name: auth.name, email: auth.email, phone: '', address: {}, students: []
-                            });
-                        } else if (auth.role === 'teacher') {
-                            state.teachers.unshift({
-                                id: auth.id, name: auth.name, email: auth.email, photo: '', formation, formationDetail: formation,
-                                bio: '', career: '', subjects, basePrice: 60, extraSubjectPrice: 20, rating: 5.0, modality: 'Online e presencial', city: 'Salvador - BA'
-                            });
-                        }
-
+                        state.currentUser = { role: auth.role, id: auth.id, name: auth.name, email: auth.email, token: auth.token };
                         state.activeTab = 'profile';
                         showToast('Conta criada com sucesso!', 'success');
                     } catch (err) {
@@ -705,15 +603,64 @@
                     }
                 }
 
+                function openOpportunityModal(oppId) {
+                    const o = state.studentOpportunities.find(x => String(x.id) === String(oppId));
+                    if (!o) return;
+                    openModal(`
+                        <div class="bg-sidebar text-white p-6 rounded-t-2xl flex items-start justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold">${o.studentName} • ${o.year}</h3>
+                                <p class="text-xs text-blue-200 mt-1">Responsável: ${o.parentName} • ${o.city}</p>
+                            </div>
+                            <button onclick="closeModal()" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
+                        <div class="p-6 space-y-4 text-sm">
+                            <p class="text-slate-600">${o.description}</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${o.subjects.map(s => `<span class="px-3 py-1 rounded-lg bg-blue-50 text-safira text-xs font-semibold">${s} ✓</span>`).join('')}
+                            </div>
+                            <div class="flex justify-end gap-2 pt-4 border-t border-slate-100">
+                                <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl border text-xs font-semibold">Fechar</button>
+                                <button onclick="proposeBookingToStudent('${o.id}')" class="px-5 py-2.5 rounded-xl bg-safira text-white text-xs font-bold">Propor Agendamento</button>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                function proposeBookingToStudent(oppId) {
+                    const o = state.studentOpportunities.find(x => String(x.id) === String(oppId));
+                    const u = state.currentUser;
+                    if (!o || !u) return;
+
+                    const booking = {
+                        id: 'b' + Date.now().toString().slice(-5),
+                        teacherId: String(u.id),
+                        teacherName: u.name,
+                        parentEmail: (o.parentEmail || '').toLowerCase(),
+                        parentName: o.parentName,
+                        studentName: `${o.studentName} (${o.year})`,
+                        subjects: o.subjects,
+                        modality: o.modality || 'Online',
+                        date: '2026-12-23',
+                        time: '16:00',
+                        totalPrice: 65,
+                        commissionFee: 3.25,
+                        teacherNet: 61.75,
+                        status: 'Aguardando Pagamento'
+                    };
+
+                    state.bookings.unshift(booking);
+                    addHistory(booking.id, u.name, 'Propôs agendamento', `Para ${o.studentName} (${o.parentName})`);
+                    closeModal();
+                    showToast(`Agendamento proposto para ${o.studentName}!`, 'success');
+                    state.activeTab = 'bookings';
+                    render();
+                }
+
                 async function requestBooking(teacherId) {
                     const u = state.currentUser;
                     const teacher = state.teachers.find(t => String(t.id) === String(teacherId));
                     if (!u || !teacher) return;
-
-                    const parent = state.parents.find(p => String(p.id) === String(u.id) || (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())) || {
-                        id: u.id, name: u.name, email: u.email, students: []
-                    };
-                    const studentLabel = parent.students?.[0] ? `${parent.students[0].name} (${parent.students[0].year})` : 'Aluno(a)';
 
                     const booking = {
                         id: 'b' + Date.now().toString().slice(-5),
@@ -722,82 +669,32 @@
                         parentId: String(u.id),
                         parentEmail: (u.email || '').toLowerCase(),
                         parentName: u.name,
-                        studentName: studentLabel,
+                        studentName: 'Aluno(a)',
                         subjects: [teacher.subjects?.[0] || 'Reforço'],
-                        modality: (teacher.modality || '').toLowerCase().includes('presencial') && !(teacher.modality || '').toLowerCase().includes('online') ? 'Presencial' : 'Online',
+                        modality: 'Online',
                         date: '2026-12-23',
                         time: '16:00',
                         totalPrice: Number(teacher.basePrice || 60),
                         commissionFee: +(Number(teacher.basePrice || 60) * state.platformConfig.commissionRate).toFixed(2),
                         teacherNet: +(Number(teacher.basePrice || 60) * (1 - state.platformConfig.commissionRate)).toFixed(2),
-                        paymentMethod: null,
                         status: 'Pendente (Professor)'
                     };
 
                     state.bookings.unshift(booking);
                     addHistory(booking.id, u.name, 'Solicitou agendamento', `Com ${teacher.name}`);
-
-                    try {
-                        await apiFetch('/Agendamentos', {
-                            method: 'POST',
-                            body: JSON.stringify({
-                                professorId: teacher.id,
-                                modalidade: booking.modality,
-                                dataAula: `${booking.date}T${booking.time}:00`,
-                                disciplinas: booking.subjects
-                            })
-                        });
-                    } catch (_) { }
-
                     closeModal();
-                    showToast('Solicitação de agendamento enviada!', 'success');
+                    showToast('Solicitação enviada!', 'success');
                     state.activeTab = 'bookings';
-                    render();
-                }
-
-                function respondBooking(bookingId, accept) {
-                    const b = state.bookings.find(x => String(x.id) === String(bookingId));
-                    if (!b) return;
-                    b.status = accept ? 'Aguardando Pagamento' : 'Recusado';
-                    addHistory(b.id, state.currentUser.name, accept ? 'Aceitou agendamento' : 'Recusou agendamento', accept ? 'Liberado para pagamento' : 'Encerrado');
-                    render();
-                }
-
-                function openPaymentModal(bookingId) {
-                    const b = state.bookings.find(x => String(x.id) === String(bookingId));
-                    if (!b) return;
-                    openModal(`
-                        <div class="bg-sidebar text-white p-5 rounded-t-2xl flex justify-between items-center">
-                            <div><h3 class="font-bold text-lg">Pagamento da Aula #${b.id}</h3><p class="text-xs text-blue-200">${b.teacherName} • ${formatCurrency(b.totalPrice)}</p></div>
-                            <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
-                        </div>
-                        <div class="p-6 space-y-4">
-                            <div class="grid grid-cols-2 gap-3">
-                                <button onclick="confirmBookingPayment('${b.id}', 'PIX')" class="p-4 rounded-xl border-2 border-safira bg-blue-50 text-safira font-bold text-sm">Pagar com PIX</button>
-                                <button onclick="confirmBookingPayment('${b.id}', 'Cartão')" class="p-4 rounded-xl border-2 border-brasao bg-brasao text-white font-bold text-sm">Pagar com Cartão</button>
-                            </div>
-                        </div>
-                    `);
-                }
-
-                function confirmBookingPayment(bookingId, method) {
-                    const b = state.bookings.find(x => String(x.id) === String(bookingId));
-                    if (!b) return;
-                    b.paymentMethod = method;
-                    b.status = 'Confirmado';
-                    addHistory(b.id, state.currentUser.name, `Pagamento confirmado (${method})`, 'Aula confirmada');
-                    closeModal();
-                    showToast('Pagamento confirmado!', 'success');
                     render();
                 }
 
                 async function saveParentProfile(e) {
                     e.preventDefault();
                     const u = state.currentUser;
-                    const parent = state.parents.find(p => String(p.id) === String(u.id) || (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())) || {
-                        id: u.id, name: u.name, email: u.email, students: []
-                    };
-                    const addr = {
+                    const parent = state.parents.find(p => String(p.id) === String(u.id) || (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())) || { id: u.id, name: u.name, email: u.email, students: [] };
+                    parent.name = document.getElementById('p-name').value.trim() || parent.name;
+                    parent.phone = document.getElementById('p-phone').value.trim();
+                    parent.address = {
                         cep: formatCep(document.getElementById('addr-cep').value),
                         street: document.getElementById('addr-street').value.trim(),
                         number: document.getElementById('addr-number').value.trim(),
@@ -806,29 +703,23 @@
                         city: document.getElementById('addr-city').value.trim(),
                         state: document.getElementById('addr-state').value.trim().toUpperCase()
                     };
-                    const name = document.getElementById('p-name').value.trim() || parent.name;
-                    const phone = document.getElementById('p-phone').value.trim();
-                    const firstStudent = parent.students?.[0];
-                    const anoNum = parseInt((firstStudent?.year || '1').replace(/\D/g, ''), 10) || 1;
+                    if (!state.parents.some(p => p === parent)) state.parents.unshift(parent);
+                    u.name = parent.name;
 
                     try {
+                        const firstStudent = parent.students?.[0];
                         await apiFetch('/Perfil/responsavel', {
                             method: 'PUT',
                             body: JSON.stringify({
-                                Nome: name,
-                                Telefone: phone,
+                                Nome: parent.name,
+                                Telefone: parent.phone,
                                 NomeAluno: firstStudent?.name || '',
-                                AnoEscolar: anoNum,
+                                AnoEscolar: parseInt((firstStudent?.year || '1').replace(/\D/g, ''), 10) || 1,
                                 Melhorias: firstStudent?.improvements || []
                             })
                         });
                     } catch (_) { }
 
-                    parent.name = name;
-                    parent.phone = phone;
-                    parent.address = addr;
-                    if (!state.parents.some(p => p === parent)) state.parents.unshift(parent);
-                    u.name = name;
                     showToast('Perfil salvo!', 'success');
                     render();
                 }
@@ -836,59 +727,39 @@
                 async function addStudent(e) {
                     e.preventDefault();
                     const u = state.currentUser;
-                    const parent = state.parents.find(p =>
-                        String(p.id) === String(u.id) ||
-                        (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())
-                    ) || {
-                        id: u.id, name: u.name, email: u.email, phone: '', address: {}, students: []
-                    };
-
+                    const parent = state.parents.find(p => String(p.id) === String(u.id) || (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())) || { id: u.id, name: u.name, email: u.email, phone: '', address: {}, students: [] };
                     const name = (document.getElementById('st-name')?.value || '').trim();
                     const year = document.getElementById('st-year')?.value || '1º ano';
                     const desc = (document.getElementById('st-desc')?.value || '').trim();
                     const improvements = Array.from(document.querySelectorAll('input[name="st-imp"]:checked')).map(c => c.value);
+                    if (!name || !improvements.length) return showToast('Preencha nome e ao menos uma matéria.', 'warning');
 
-                    if (!name) return showToast('Informe o nome do aluno(a).', 'warning');
-                    if (!improvements.length) return showToast('Selecione ao menos uma área de melhoria.', 'warning');
-
-                    const anoNum = parseInt(year.replace(/\D/g, ''), 10) || 1;
-                    const newStudent = {
-                        id: 'st-' + Date.now(),
-                        name,
-                        year,
-                        improvements,
-                        description: desc
-                    };
-
-                    parent.students = Array.isArray(parent.students) ? [...parent.students, newStudent] : [newStudent];
+                    const newStudent = { id: 'st-' + Date.now(), name, year, improvements, description: desc };
+                    parent.students = [...(parent.students || []), newStudent];
                     if (!state.parents.some(p => p === parent)) state.parents.unshift(parent);
 
-                    try {
-                        await apiFetch('/Perfil/responsavel', {
-                            method: 'PUT',
-                            body: JSON.stringify({
-                                Nome: parent.name,
-                                Telefone: parent.phone || '',
-                                NomeAluno: parent.students[0].name,
-                                AnoEscolar: anoNum,
-                                Melhorias: improvements
-                            })
-                        });
-                    } catch (_) { }
+                    state.studentOpportunities.unshift({
+                        id: 'opp-' + Date.now(),
+                        studentName: name,
+                        year,
+                        parentName: parent.name,
+                        parentEmail: parent.email || '',
+                        parentPhone: parent.phone || '',
+                        city: parent.address?.city ? `${parent.address.city}/${parent.address.state || 'BA'}` : 'Salvador/BA',
+                        modality: 'Online e presencial',
+                        subjects: improvements,
+                        description: desc || 'Melhoria escolar.'
+                    });
 
-                    showToast(`${name} adicionado(a) à lista de alunos!`, 'success');
+                    showToast(`${name} cadastrado(a)!`, 'success');
                     render();
                 }
 
                 function removeStudent(studentId) {
                     const u = state.currentUser;
-                    const parent = state.parents.find(p =>
-                        String(p.id) === String(u.id) ||
-                        (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())
-                    );
-                    if (!parent || !Array.isArray(parent.students)) return;
-                    parent.students = parent.students.filter(s => String(s.id) !== String(studentId));
-                    showToast('Aluno removido da lista.', 'info');
+                    const parent = state.parents.find(p => String(p.id) === String(u.id) || (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase()));
+                    if (!parent) return;
+                    parent.students = (parent.students || []).filter(s => String(s.id) !== String(studentId));
                     render();
                 }
 
@@ -896,43 +767,33 @@
                     e.preventDefault();
                     const u = state.currentUser;
                     const teacher = state.teachers.find(t => String(t.id) === String(u.id) || (t.email && u.email && t.email.toLowerCase() === u.email.toLowerCase())) || state.teachers[0];
-                    const name = document.getElementById('t-name').value.trim() || teacher.name;
-                    const photo = (document.getElementById('t-photo')?.value || '').trim();
-                    const city = (document.getElementById('t-city')?.value || 'Salvador - BA').trim();
-                    const formationDetail = document.getElementById('t-formation-detail').value.trim() || teacher.formation;
-                    const bio = document.getElementById('t-bio').value.trim();
-                    const career = document.getElementById('t-career').value.trim();
-                    const basePrice = Number(document.getElementById('t-base-price').value) || teacher.basePrice;
-                    const extraSubjectPrice = Number(document.getElementById('t-extra-price').value) || teacher.extraSubjectPrice;
-                    const modality = document.getElementById('t-modality').value;
+                    teacher.name = document.getElementById('t-name').value.trim() || teacher.name;
+                    teacher.photo = (document.getElementById('t-photo')?.value || '').trim();
+                    teacher.city = document.getElementById('t-city').value.trim() || 'Salvador - BA';
+                    teacher.formationDetail = document.getElementById('t-formation-detail').value.trim() || teacher.formation;
+                    teacher.bio = document.getElementById('t-bio').value.trim();
+                    teacher.career = document.getElementById('t-career').value.trim();
+                    teacher.basePrice = Number(document.getElementById('t-base-price').value) || teacher.basePrice;
+                    teacher.extraSubjectPrice = Number(document.getElementById('t-extra-price').value) || teacher.extraSubjectPrice;
+                    teacher.modality = document.getElementById('t-modality').value;
                     const checked = Array.from(document.querySelectorAll('input[name="t-subject"]:checked')).map(c => c.value);
-                    const subjects = checked.length ? checked : teacher.subjects;
+                    if (checked.length) teacher.subjects = checked;
+                    u.name = teacher.name;
 
                     try {
                         await apiFetch('/Perfil/professor', {
                             method: 'PUT',
                             body: JSON.stringify({
-                                Nome: name,
-                                Formacao: formationDetail,
-                                BioCarreira: bio || career,
-                                DisciplinasHabilitadas: subjects,
-                                ValorBaseAula: basePrice,
-                                AcrescimoPorMateria: extraSubjectPrice
+                                Nome: teacher.name,
+                                Formacao: teacher.formationDetail,
+                                BioCarreira: teacher.bio || teacher.career,
+                                DisciplinasHabilitadas: teacher.subjects,
+                                ValorBaseAula: teacher.basePrice,
+                                AcrescimoPorMateria: teacher.extraSubjectPrice
                             })
                         });
                     } catch (_) { }
 
-                    teacher.name = name;
-                    teacher.photo = photo;
-                    teacher.city = city;
-                    teacher.formationDetail = formationDetail;
-                    teacher.bio = bio;
-                    teacher.career = career;
-                    teacher.basePrice = basePrice;
-                    teacher.extraSubjectPrice = extraSubjectPrice;
-                    teacher.modality = modality;
-                    teacher.subjects = subjects;
-                    u.name = name;
                     showToast('Alterações públicas salvas!', 'success');
                     render();
                 }
@@ -942,79 +803,41 @@
                     const input = document.getElementById('support-input');
                     const text = (input?.value || '').trim();
                     if (!text || !state.currentUser) return;
-
                     const isAdmin = state.currentUser.role === 'admin';
                     const targetEmail = (isAdmin ? state.supportTargetEmail : state.currentUser.email || 'usuario@bancaonline.com.br').toLowerCase();
-
-                    state.supportMessages.push({
-                        id: 'm' + Date.now(),
-                        sender: isAdmin ? 'Administração' : state.currentUser.name,
-                        role: state.currentUser.role,
-                        targetEmail,
-                        text,
-                        date: new Date().toLocaleString('pt-BR')
-                    });
+                    state.supportMessages.push({ id: 'm' + Date.now(), sender: isAdmin ? 'Administração' : state.currentUser.name, role: state.currentUser.role, targetEmail, text, date: new Date().toLocaleString('pt-BR') });
                     input.value = '';
-                    showToast('Mensagem enviada ao suporte!', 'success');
                     render();
                 }
 
-                function openTeacherProfileModal(teacherId) {
-                    const t = state.teachers.find(x => String(x.id) === String(teacherId));
-                    if (!t) return;
-                    openModal(`
-                        <div class="bg-sidebar text-white p-6 rounded-t-2xl flex items-start justify-between">
-                            <div class="flex items-center gap-4">
-                                <div class="w-16 h-16 rounded-2xl bg-white/10 text-amber-400 flex items-center justify-center font-extrabold text-xl border border-white/15">
-                                    ${getInitials(t.name)}
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-bold">${t.name}</h3>
-                                    <p class="text-xs text-blue-200 mt-0.5">${t.formationDetail || t.formation}</p>
-                                    <p class="text-xs text-amber-300 mt-1">★ ${Number(t.rating || 4.9).toFixed(1)} • ${t.city || 'Salvador - BA'}</p>
-                                </div>
-                            </div>
-                            <button onclick="closeModal()" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-                        </div>
-                        <div class="p-6 space-y-4 text-sm">
-                            <div>
-                                <h4 class="font-bold text-brasao mb-1">Resumo da carreira</h4>
-                                <p class="text-slate-600">${t.career || 'Educador particular.'}</p>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brasao mb-1">Apresentação</h4>
-                                <p class="text-slate-600 leading-relaxed">${t.bio || 'Educador dedicado ao reforço escolar do 1º ao 6º ano.'}</p>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${(t.subjects || []).map(s => `<span class="px-3 py-1 rounded-lg bg-blue-50 text-safira text-xs font-semibold">${s}</span>`).join('')}
-                            </div>
-                            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
-                                <div>
-                                    <span class="text-xs text-slate-500 block">A partir de</span>
-                                    <span class="text-2xl font-extrabold text-brasao">${formatCurrency(t.basePrice)}</span>
-                                    <span class="text-xs text-slate-400"> / aula</span>
-                                </div>
-                                <div class="flex gap-2">
-                                    <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Fechar</button>
-                                    <button onclick="requestBooking('${t.id}')" class="px-5 py-2.5 rounded-xl bg-safira text-white text-xs font-semibold hover:bg-brasao transition">Solicitar agendamento</button>
-                                </div>
-                            </div>
-                        </div>
-                    `);
+                function toggleBlockUser(email) {
+                    const norm = String(email || '').toLowerCase();
+                    if (!norm) return;
+                    state.blockedEmails = state.blockedEmails.includes(norm) ? state.blockedEmails.filter(x => x !== norm) : [...state.blockedEmails, norm];
+                    render();
                 }
 
-                function renderBrandLogo(darkSidebar) {
+                function saveAdminConfig(e) {
+                    e.preventDefault();
+                    state.platformConfig.commissionRate = (Number(document.getElementById('adm-commission').value) || 5) / 100;
+                    state.platformConfig.monthlyPlanPrice = Number(document.getElementById('adm-monthly').value) || 49.90;
+                    state.platformConfig.annualPlanPrice = Number(document.getElementById('adm-annual').value) || 478.80;
+                    showToast('Configurações salvas!', 'success');
+                    render();
+                }
+
+                function renderBrandLogo() {
                     return `
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-laranja text-white flex items-center justify-center shadow-md shrink-0">
+                            <div class="w-11 h-11 rounded-xl bg-laranja text-white flex items-center justify-center shadow-md shrink-0">
                                 <i data-lucide="graduation-cap" class="w-6 h-6"></i>
                             </div>
                             <div>
-                                <div class="text-xl font-extrabold leading-none tracking-tight ${darkSidebar ? 'text-white' : 'text-brasao'}">
+                                <div class="text-xl font-extrabold leading-none tracking-tight text-white">
                                     Banca<span class="text-laranja">Online</span>
                                 </div>
-                                <span class="block text-[9px] uppercase tracking-[0.2em] ${darkSidebar ? 'text-slate-300' : 'text-slate-500'} font-semibold mt-1">
-                                    Aprender transforma.
+                                <span class="block text-[9px] uppercase tracking-[0.22em] text-slate-300 font-semibold mt-1.5 leading-tight">
+                                    APRENDER<br>TRANSFORMA.
                                 </span>
                             </div>
                         </div>
@@ -1024,80 +847,46 @@
                 function renderAuth() {
                     const isLogin = state.authMode === 'login';
                     const allowedSubjects = FORMATION_SUBJECTS[state.registerFormation] || [];
-
                     return `
                         <div class="min-h-screen flex flex-col lg:flex-row bg-white">
-                            <div class="lg:w-1/2 bg-gradient-to-br from-[#0B2239] via-[#0F3165] to-[#1D4ED8] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
-                                <div class="relative z-10">${renderBrandLogo(true)}</div>
-                                <div class="relative z-10 my-12 max-w-lg">
+                            <div class="lg:w-1/2 bg-gradient-to-br from-[#0B2239] via-[#0F3165] to-[#1D4ED8] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+                                <div>${renderBrandLogo()}</div>
+                                <div class="my-12 max-w-lg">
                                     <span class="block text-[11px] uppercase tracking-[0.22em] font-bold text-[#F59E0B] mb-4">Educação que aproxima</span>
                                     <h2 class="text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight mb-6">
                                         Conectando pais e professores do <span class="text-[#F59E0B]">1º ao 6º ano.</span>
                                     </h2>
-                                    <p class="text-blue-100/90 text-base leading-relaxed mb-8">
-                                        Conectamos famílias a educadores que fazem a diferença. Do 1º ao 6º ano, online ou presencial.
-                                    </p>
-                                    <button type="button" onclick="document.getElementById('auth-email')?.focus();" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-laranja hover:bg-[#cc6c00] text-white font-bold text-sm transition shadow-lg">
-                                        <span>Conhecer os professores</span>
-                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                                    </button>
+                                    <p class="text-blue-100/90 text-base leading-relaxed">Aulas particulares com foco em evolução real.</p>
                                 </div>
-                                <div class="relative z-10 pt-6 border-t border-white/10 text-xs text-blue-200/80">
-                                    © 2026 Banca Online • Educação com propósito
-                                </div>
+                                <div class="text-xs text-blue-200/80">© 2026 Banca Online</div>
                             </div>
 
-                            <div class="lg:w-1/2 flex flex-col items-center justify-center p-6 sm:p-10 bg-fundo">
-                                <div class="w-full max-w-md bg-superficie rounded-3xl shadow-card border border-slate-200/80 p-8 sm:p-10 fade-in">
-                                    <div class="text-center mb-7">
-                                        <h3 class="text-2xl font-extrabold text-brasao">${isLogin ? 'Entrar na plataforma' : 'Criar conta'}</h3>
-                                        <p class="text-sm text-slate-500 mt-1.5">${isLogin ? 'Informe seu e-mail e senha para acessar' : 'Preencha seus dados para começar'}</p>
-                                    </div>
-
+                            <div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-10 bg-fundo">
+                                <div class="w-full max-w-md bg-superficie rounded-3xl shadow-card border border-slate-200 p-8 sm:p-10 fade-in">
+                                    <h3 class="text-2xl font-extrabold text-brasao text-center mb-6">${isLogin ? 'Entrar na plataforma' : 'Criar conta'}</h3>
                                     <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
                                         ${!isLogin ? `
-                                            <div>
-                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">Nome completo</label>
-                                                <input id="auth-name" type="text" required placeholder="Seu nome completo" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-                                            </div>
-                                            <div>
-                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">Perfil</label>
-                                                <select onchange="state.registerRole = this.value; render();" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-                                                    <option value="parent" ${state.registerRole === 'parent' ? 'selected' : ''}>Responsável (Pai/Mãe)</option>
-                                                    <option value="teacher" ${state.registerRole === 'teacher' ? 'selected' : ''}>Professor(a)</option>
-                                                </select>
-                                            </div>
+                                            <input id="auth-name" type="text" required placeholder="Nome completo" class="w-full px-4 py-3 rounded-xl border text-sm">
+                                            <select onchange="state.registerRole = this.value; render();" class="w-full px-4 py-3 rounded-xl border text-sm">
+                                                <option value="parent" ${state.registerRole === 'parent' ? 'selected' : ''}>Responsável (Pai/Mãe)</option>
+                                                <option value="teacher" ${state.registerRole === 'teacher' ? 'selected' : ''}>Professor(a)</option>
+                                            </select>
                                             ${state.registerRole === 'teacher' ? `
-                                                <div>
-                                                    <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">Formação</label>
-                                                    <select id="auth-formation" onchange="state.registerFormation = this.value; render();" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-                                                        ${Object.keys(FORMATION_SUBJECTS).map(f => `<option value="${f}" ${state.registerFormation === f ? 'selected' : ''}>${f}</option>`).join('')}
-                                                    </select>
-                                                </div>
+                                                <select id="auth-formation" onchange="state.registerFormation = this.value; render();" class="w-full px-4 py-3 rounded-xl border text-sm">
+                                                    ${Object.keys(FORMATION_SUBJECTS).map(f => `<option value="${f}">${f}</option>`).join('')}
+                                                </select>
                                                 <div class="flex flex-wrap gap-1.5">
-                                                    ${allowedSubjects.map(s => `<label class="text-xs px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer bg-slate-50"><input type="checkbox" name="reg-subject" value="${s}" checked> ${s}</label>`).join('')}
+                                                    ${allowedSubjects.map(s => `<label class="text-xs px-2.5 py-1 rounded-lg border cursor-pointer"><input type="checkbox" name="reg-subject" value="${s}" checked> ${s}</label>`).join('')}
                                                 </div>
                                             ` : ''}
                                         ` : ''}
-                                        <div>
-                                            <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">E-mail</label>
-                                            <input id="auth-email" type="email" required placeholder="seu@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-                                        </div>
-                                        <div>
-                                            <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">Senha</label>
-                                            <input id="auth-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-                                        </div>
-                                        ${!isLogin ? `
-                                            <div>
-                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">Confirmar senha</label>
-                                                <input id="auth-confirm-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-                                            </div>
-                                        ` : ''}
-                                        <button type="submit" ${state.isSubmittingAuth ? 'disabled' : ''} class="w-full py-3.5 rounded-xl bg-safira hover:bg-brasao text-white font-bold text-sm transition shadow-sm disabled:opacity-60">
+                                        <input id="auth-email" type="email" required placeholder="seu@email.com" class="w-full px-4 py-3 rounded-xl border text-sm">
+                                        <input id="auth-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border text-sm">
+                                        ${!isLogin ? `<input id="auth-confirm-password" type="password" required placeholder="Confirmar senha" class="w-full px-4 py-3 rounded-xl border text-sm">` : ''}
+                                        <button type="submit" ${state.isSubmittingAuth ? 'disabled' : ''} class="w-full py-3.5 rounded-xl bg-safira text-white font-bold text-sm hover:bg-brasao transition">
                                             ${state.isSubmittingAuth ? 'Aguarde...' : (isLogin ? 'Entrar' : 'Cadastrar')}
                                         </button>
                                     </form>
-
                                     <button type="button" onclick="state.authMode = state.authMode === 'login' ? 'register' : 'login'; render();" class="w-full mt-5 text-xs text-safira font-semibold hover:underline">
                                         ${isLogin ? 'Ainda não tem conta? Criar conta' : 'Já tenho conta'}
                                     </button>
@@ -1109,63 +898,41 @@
 
                 function renderSidebar() {
                     const u = state.currentUser;
-                    const dark = state.darkMode;
                     const roleTitle = u.role === 'admin' ? 'Painel administrativo' : u.role === 'teacher' ? 'Área do professor' : 'Área do responsável';
-
                     const navPrincipal = u.role === 'admin'
                         ? [
                             { id: 'admin', label: 'Painel admin', icon: 'shield-check' },
-                            { id: 'home', label: 'Catálogo', icon: 'search' },
+                            { id: 'home', label: 'Oportunidades', icon: 'search' },
                             { id: 'bookings', label: 'Agendamentos', icon: 'calendar' },
                             { id: 'history', label: 'Histórico', icon: 'history' },
                             { id: 'plans', label: 'Planos e benefícios', icon: 'crown' }
                         ]
                         : [
-                            { id: 'home', label: u.role === 'teacher' ? 'Encontre seu aluno' : 'Encontrar professores', icon: 'search' },
+                            { id: 'home', label: 'Oportunidades', icon: 'search' },
                             { id: 'bookings', label: 'Agendamentos', icon: 'calendar' },
                             { id: 'history', label: 'Histórico', icon: 'history' },
                             { id: 'plans', label: 'Planos e benefícios', icon: 'crown' }
                         ];
 
-                    const navAccount = [
-                        { id: 'profile', label: 'Meu perfil', icon: 'user-circle' },
-                        { id: 'support', label: 'Ajuda e suporte', icon: 'message-square' }
-                    ];
-
-                    const asideClasses = dark
-                        ? 'bg-sidebar text-slate-300 border-white/5'
-                        : 'bg-[#EEF3F9] text-brasao border-slate-200';
-                    const badgeClasses = dark
-                        ? 'border-white/10 bg-white/[0.03] text-slate-200'
-                        : 'border-slate-200 bg-white text-brasao';
-                    const groupLabelClasses = dark ? 'text-slate-500' : 'text-slate-400';
-                    const linkHover = dark ? 'hover:bg-white/5 hover:text-white text-slate-300' : 'hover:bg-white/80 hover:text-brasao text-slate-600';
-                    const activeClass = dark ? 'sidebar-dark-active' : 'sidebar-light-active';
-                    const promoClasses = dark
-                        ? 'border-white/10 bg-white/[0.03] text-white'
-                        : 'border-slate-200 bg-white text-brasao';
-
                     return `
-                        <aside class="${state.mobileMenuOpen ? 'flex fixed inset-y-0 left-0 z-40' : 'hidden lg:flex lg:sticky lg:top-0'} w-64 h-screen ${asideClasses} flex-col justify-between shrink-0 border-r transition-colors duration-200">
+                        <aside class="${state.mobileMenuOpen ? 'flex fixed inset-y-0 left-0 z-40' : 'hidden lg:flex lg:sticky lg:top-0'} w-64 h-screen bg-sidebar text-slate-300 flex-col justify-between shrink-0 border-r border-white/10">
                             <div class="flex-1 overflow-y-auto sidebar-scroll p-5 space-y-6">
                                 <div class="flex items-center justify-between">
-                                    <div class="cursor-pointer" onclick="state.activeTab='${u.role === 'admin' ? 'admin' : 'home'}'; render();">${renderBrandLogo(dark)}</div>
-                                    <button onclick="state.mobileMenuOpen=false; render();" class="lg:hidden opacity-70 hover:opacity-100">
-                                        <i data-lucide="x" class="w-5 h-5"></i>
-                                    </button>
+                                    <div class="cursor-pointer" onclick="state.activeTab='${u.role === 'admin' ? 'admin' : 'home'}'; render();">${renderBrandLogo()}</div>
+                                    <button onclick="state.mobileMenuOpen=false; render();" class="lg:hidden text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button>
                                 </div>
 
-                                <div class="px-3.5 py-2.5 rounded-xl border ${badgeClasses} flex items-center gap-2.5 text-xs font-semibold">
-                                    <i data-lucide="${u.role === 'admin' ? 'shield' : 'users'}" class="w-4 h-4 text-laranja"></i>
+                                <div class="px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/[0.03] flex items-center gap-2.5 text-xs font-medium text-slate-100">
+                                    <i data-lucide="users" class="w-4 h-4 text-laranja"></i>
                                     <span>${roleTitle}</span>
                                 </div>
 
                                 <div>
-                                    <div class="text-[10px] uppercase tracking-widest font-bold ${groupLabelClasses} px-3 mb-2">Principal</div>
+                                    <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-slate-400 px-3 mb-2">PRINCIPAL</div>
                                     <nav class="space-y-1">
                                         ${navPrincipal.map(item => `
-                                            <button onclick="state.activeTab='${item.id}'; state.mobileMenuOpen=false; render();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition ${state.activeTab === item.id ? activeClass : linkHover}">
-                                                <span class="flex items-center gap-3 text-left">
+                                            <button onclick="state.activeTab='${item.id}'; state.mobileMenuOpen=false; render();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] transition ${state.activeTab === item.id ? 'sidebar-active' : 'hover:bg-white/5 text-slate-300'}">
+                                                <span class="flex items-center gap-3">
                                                     <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
                                                     <span>${item.label}</span>
                                                 </span>
@@ -1176,51 +943,37 @@
                                 </div>
 
                                 <div>
-                                    <div class="text-[10px] uppercase tracking-widest font-bold ${groupLabelClasses} px-3 mb-2">Sua conta</div>
+                                    <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-slate-400 px-3 mb-2">SUA CONTA</div>
                                     <nav class="space-y-1">
-                                        ${navAccount.map(item => `
-                                            <button onclick="state.activeTab='${item.id}'; state.mobileMenuOpen=false; render();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition ${state.activeTab === item.id ? activeClass : linkHover}">
-                                                <span class="flex items-center gap-3">
-                                                    <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
-                                                    <span>${item.label}</span>
-                                                </span>
-                                            </button>
-                                        `).join('')}
-                                        <button onclick="toggleDarkModeFromSwitch()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition ${linkHover}">
-                                            <span class="flex items-center gap-3">
-                                                <i data-lucide="${dark ? 'sun' : 'moon'}" class="w-4 h-4 shrink-0"></i>
-                                                <span>${dark ? 'Modo claro' : 'Modo noturno'}</span>
-                                            </span>
+                                        <button onclick="state.activeTab='profile'; state.mobileMenuOpen=false; render();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition ${state.activeTab === 'profile' ? 'sidebar-active' : 'hover:bg-white/5 text-slate-300'}">
+                                            <i data-lucide="user-circle" class="w-4 h-4"></i><span>Meu perfil</span>
+                                        </button>
+                                        <button onclick="state.activeTab='support'; state.mobileMenuOpen=false; render();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition ${state.activeTab === 'support' ? 'sidebar-active' : 'hover:bg-white/5 text-slate-300'}">
+                                            <i data-lucide="message-square" class="w-4 h-4"></i><span>Ajuda e suporte</span>
+                                        </button>
+                                        <button onclick="toggleDarkModeFromSwitch()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] hover:bg-white/5 text-slate-300 transition">
+                                            <i data-lucide="${state.darkMode ? 'sun' : 'moon'}" class="w-4 h-4"></i><span>${state.darkMode ? 'Modo claro' : 'Modo noturno'}</span>
                                         </button>
                                     </nav>
                                 </div>
 
-                                <div class="p-4 rounded-2xl border ${promoClasses} space-y-2.5">
+                                <div class="p-4 rounded-2xl border border-white/10 bg-white/[0.03] space-y-2">
                                     <i data-lucide="book-open" class="w-5 h-5 text-laranja"></i>
-                                    <div class="text-sm font-bold leading-snug">Uma pequena ajuda.<br>Uma grande diferença.</div>
-                                    <p class="text-[11px] opacity-75 leading-relaxed">O próximo passo na educação do seu filho começa aqui.</p>
-                                    <button onclick="state.activeTab='plans'; render();" class="inline-flex items-center gap-1.5 text-xs font-semibold text-laranja hover:underline">
-                                        <span>Conheça nossos planos</span>
-                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                                    </button>
+                                    <div class="text-sm font-bold text-white leading-snug">Uma pequena ajuda.<br>Uma grande diferença.</div>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed">O próximo passo na educação do seu filho começa aqui.</p>
+                                    <button onclick="state.activeTab='plans'; render();" class="text-xs font-semibold text-laranja hover:underline">Conheça nossos planos →</button>
                                 </div>
                             </div>
 
-                            <div class="p-4 border-t ${dark ? 'border-white/10' : 'border-slate-200'} shrink-0">
-                                <div class="flex items-center justify-between gap-2 px-1">
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <div class="w-9 h-9 rounded-full ${dark ? 'bg-white/10 text-white' : 'bg-brasao text-white'} text-xs font-bold flex items-center justify-center shrink-0">
-                                            ${getInitials(u.name)}
-                                        </div>
-                                        <div class="min-w-0">
-                                            <div class="text-xs font-bold truncate">${u.name}</div>
-                                            <button onclick="logoutSession()" class="text-[11px] opacity-70 hover:text-red-500 transition">Sair da conta</button>
-                                        </div>
+                            <div class="p-4 border-t border-white/10 flex items-center justify-between gap-2 shrink-0">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-9 h-9 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center shrink-0">${getInitials(u.name)}</div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs font-semibold text-white truncate">${u.name}</div>
+                                        <button onclick="logoutSession()" class="text-[11px] text-slate-400 hover:text-red-400">Sair da conta</button>
                                     </div>
-                                    <button onclick="logoutSession()" title="Sair" class="p-1.5 rounded-lg opacity-70 hover:opacity-100">
-                                        <i data-lucide="log-out" class="w-4 h-4"></i>
-                                    </button>
                                 </div>
+                                <button onclick="logoutSession()" class="p-1.5 text-slate-400 hover:text-white"><i data-lucide="log-out" class="w-4 h-4"></i></button>
                             </div>
                         </aside>
                     `;
@@ -1229,69 +982,101 @@
                 function renderTopBar() {
                     const labels = {
                         admin: 'Painel admin',
-                        home: state.currentUser.role === 'teacher' ? 'Encontre seu aluno' : 'Encontrar professores',
+                        home: 'Oportunidades',
                         bookings: 'Agendamentos',
                         history: 'Histórico',
                         plans: 'Planos e benefícios',
                         profile: 'Meu perfil',
                         support: 'Ajuda e suporte'
                     };
-
                     return `
-                        <header class="h-16 bg-superficie border-b border-slate-200 px-5 sm:px-8 flex items-center justify-between sticky top-0 z-20">
-                            <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
-                                <span class="hidden sm:inline">Sua jornada de aprendizado</span>
-                                <span class="hidden sm:inline text-slate-300">/</span>
-                                <span class="font-bold text-brasao">${labels[state.activeTab] || 'Início'}</span>
+                        <header class="sticky top-0 z-20 bg-superficie border-b border-slate-200">
+                            <div class="h-16 px-5 sm:px-8 flex items-center justify-between">
+                                <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+                                    <span class="hidden sm:inline">Sua jornada de aprendizado</span>
+                                    <span class="hidden sm:inline text-slate-300">/</span>
+                                    <span class="font-semibold text-brasao">${labels[state.activeTab] || 'Oportunidades'}</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-500">
+                                        <i data-lucide="graduation-cap" class="w-4 h-4 text-brasao"></i> 1º ao 6º ano
+                                    </span>
+                                    <button onclick="state.activeTab='profile'; render();" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brasao hover:text-safira">
+                                        <span>Minha conta</span>
+                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button onclick="state.mobileMenuOpen = !state.mobileMenuOpen; render();" class="p-2 rounded-xl border border-slate-200 text-brasao lg:hidden">
+                                        <i data-lucide="menu" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="flex items-center gap-4">
-                                <span class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-500">
-                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-brasao"></i> 1º ao 6º ano
-                                </span>
-                                <button onclick="state.activeTab='profile'; render();" class="inline-flex items-center gap-1.5 text-xs font-bold text-brasao hover:text-safira">
-                                    <span>Minha conta</span>
-                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                                </button>
-                                <button onclick="state.mobileMenuOpen = !state.mobileMenuOpen; render();" class="p-2 rounded-xl border border-slate-200 text-brasao lg:hidden">
-                                    <i data-lucide="menu" class="w-4 h-4"></i>
-                                </button>
+                            <div class="bg-[#F1F5F9] border-t border-slate-200/80 py-2 px-4 text-center text-[11px] text-slate-500">
+                                Demonstração - Dados ilustrativos. Alterações valem apenas nesta visita; nenhum pagamento é realizado.
                             </div>
                         </header>
                     `;
                 }
 
-                function renderHeroBanner() {
+                function renderTeacherOpportunities() {
+                    const u = state.currentUser;
+                    const teacher = state.teachers.find(t => String(t.id) === String(u.id) || (t.email && u.email && t.email.toLowerCase() === u.email.toLowerCase())) || state.teachers[0];
+                    const subjects = teacher?.subjects?.length ? teacher.subjects : ['Português', 'Matemática', 'Leitura & Interpretação'];
+
                     return `
-                        <div class="rounded-3xl bg-gradient-to-r from-[#061D3E] via-[#0B3270] to-[#1D4ED8] text-white p-7 sm:p-10 shadow-soft flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden relative">
-                            <div class="max-w-lg space-y-4 relative z-10">
-                                <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#F59E0B]">
-                                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                                    <span>Reforço do 1º ao 6º ano</span>
+                        <div class="space-y-6 fade-in">
+                            <div class="rounded-3xl bg-gradient-to-r from-[#091E42] via-[#10347A] to-[#1D4ED8] text-white p-7 sm:p-9 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-6">
+                                <div class="space-y-2.5">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] font-semibold">Área do Professor</span>
+                                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Oportunidades • Pais & Alunos</h1>
+                                    <p class="text-xs sm:text-sm text-blue-100/90">
+                                        Suas matérias habilitadas: <strong class="text-white">${subjects.join(', ')}.</strong>
+                                    </p>
                                 </div>
-                                <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-                                    Mais confiança hoje.<br>Mais possibilidades amanhã.
-                                </h3>
-                                <p class="text-blue-100/90 text-sm leading-relaxed">
-                                    Aulas online ou presenciais com professores que transformam dificuldades em novas conquistas.
-                                </p>
-                                <div class="flex flex-wrap gap-5 pt-2 text-xs font-semibold text-blue-100">
-                                    <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#F59E0B]"></i> Ensino personalizado</span>
-                                    <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#F59E0B]"></i> Educadores qualificados</span>
-                                </div>
+                                <button onclick="state.activeTab='profile'; render();" class="px-5 py-3 rounded-xl bg-laranja hover:bg-[#cc6c00] text-white font-semibold text-xs sm:text-sm transition shrink-0 shadow-md">
+                                    Editar Perfil & Carreira
+                                </button>
                             </div>
-                            <div class="shrink-0 relative z-10 hidden sm:block">
-                                <svg width="210" height="150" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="115" cy="75" r="68" fill="rgba(255,255,255,0.06)"/>
-                                    <rect x="65" y="18" width="84" height="102" rx="10" transform="rotate(-7 65 18)" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
-                                    <text x="82" y="54" fill="#0F244A" font-family="Inter, sans-serif" font-size="20" font-weight="800" transform="rotate(-7 82 54)">Aa</text>
-                                    <rect x="82" y="66" width="46" height="4" rx="2" fill="#CBD5E1" transform="rotate(-7 82 66)"/>
-                                    <text x="79" y="96" fill="#0F244A" font-family="Inter, sans-serif" font-size="15" font-weight="700" transform="rotate(-7 79 96)">2 + 2 =</text>
-                                    <text x="128" y="91" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="18" font-weight="800" transform="rotate(-7 128 91)">4</text>
-                                    <rect x="38" y="114" width="110" height="14" rx="5" transform="rotate(-4 38 114)" fill="#E67A00"/>
-                                    <rect x="44" y="126" width="112" height="13" rx="5" transform="rotate(-2 44 126)" fill="#94A3B8"/>
-                                    <path d="M162 28L174 32L146 118L134 114L162 28Z" fill="#F59E0B"/>
-                                    <path d="M134 114L146 118L136 128L134 114Z" fill="#FDE68A"/>
-                                </svg>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                ${state.studentOpportunities.map((o, idx) => `
+                                    <div class="bg-superficie rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between space-y-5">
+                                        <div class="space-y-4">
+                                            <div class="flex items-start justify-between gap-3">
+                                                <div class="flex items-center gap-3.5 min-w-0">
+                                                    <div class="w-12 h-12 rounded-2xl ${AVATAR_TONES[idx % AVATAR_TONES.length]} font-bold text-sm flex items-center justify-center shrink-0">
+                                                        ${getInitials(o.parentName)}
+                                                    </div>
+                                                    <div class="min-w-0">
+                                                        <h3 class="font-bold text-brasao text-base truncate">
+                                                            ${o.studentName} <span class="text-safira font-semibold">• ${o.year}</span>
+                                                        </h3>
+                                                        <p class="text-xs text-slate-500 truncate">Responsável: ${o.parentName} • ${o.city}</p>
+                                                    </div>
+                                                </div>
+                                                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold shrink-0">
+                                                    Compatível
+                                                </span>
+                                            </div>
+
+                                            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 text-xs text-slate-600">
+                                                ${o.description}
+                                            </div>
+
+                                            <div class="flex flex-wrap gap-2">
+                                                ${o.subjects.map(s => `<span class="px-3 py-1 rounded-lg bg-blue-50 text-safira text-xs font-semibold">${s} ✓</span>`).join('')}
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center justify-end gap-2.5 pt-2">
+                                            <button onclick="openOpportunityModal('${o.id}')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-brasao hover:bg-slate-50 transition">
+                                                Ver Perfil do Responsável
+                                            </button>
+                                            <button onclick="proposeBookingToStudent('${o.id}')" class="px-4 py-2.5 rounded-xl bg-safira hover:bg-brasao text-white text-xs font-semibold transition">
+                                                Propor Agendamento
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
                             </div>
                         </div>
                     `;
@@ -1303,70 +1088,29 @@
                         ...state.teachers.map(t => ({ name: t.name, email: t.email || 'sem-email', role: 'Professor' })),
                         ...state.parents.map(p => ({ name: p.name, email: p.email || 'sem-email', role: 'Responsável' }))
                     ];
-
                     return `
-                        <div class="space-y-7 fade-in">
-                            <div>
-                                <span class="block text-[11px] uppercase tracking-[0.2em] font-bold text-laranja mb-2">Administração Geral</span>
-                                <h1 class="text-3xl font-extrabold text-brasao tracking-tight">Painel de Controle</h1>
-                                <p class="text-sm text-slate-500 mt-1">Acompanhe métricas, usuários, agendamentos, comissões e suporte da plataforma.</p>
-                            </div>
-
+                        <div class="space-y-6 fade-in">
+                            <h1 class="text-3xl font-extrabold text-brasao">Painel de Controle</h1>
                             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                                <div class="bg-superficie p-5 rounded-2xl border border-slate-200 shadow-card">
-                                    <div class="text-xs text-slate-500 font-semibold">Visitas totais</div>
-                                    <div class="text-2xl font-extrabold text-brasao mt-1">${state.platformConfig.totalVisits}</div>
-                                </div>
-                                <div class="bg-superficie p-5 rounded-2xl border border-slate-200 shadow-card">
-                                    <div class="text-xs text-slate-500 font-semibold">Professores</div>
-                                    <div class="text-2xl font-extrabold text-safira mt-1">${state.teachers.length}</div>
-                                </div>
-                                <div class="bg-superficie p-5 rounded-2xl border border-slate-200 shadow-card">
-                                    <div class="text-xs text-slate-500 font-semibold">Agendamentos</div>
-                                    <div class="text-2xl font-extrabold text-brasao mt-1">${state.bookings.length}</div>
-                                </div>
-                                <div class="bg-superficie p-5 rounded-2xl border border-slate-200 shadow-card">
-                                    <div class="text-xs text-slate-500 font-semibold">Comissão acumulada</div>
-                                    <div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatCurrency(totalCommission)}</div>
-                                </div>
+                                <div class="bg-superficie p-5 rounded-2xl border"><div class="text-xs text-slate-500">Visitas</div><div class="text-2xl font-extrabold text-brasao mt-1">${state.platformConfig.totalVisits}</div></div>
+                                <div class="bg-superficie p-5 rounded-2xl border"><div class="text-xs text-slate-500">Professores</div><div class="text-2xl font-extrabold text-safira mt-1">${state.teachers.length}</div></div>
+                                <div class="bg-superficie p-5 rounded-2xl border"><div class="text-xs text-slate-500">Agendamentos</div><div class="text-2xl font-extrabold text-brasao mt-1">${state.bookings.length}</div></div>
+                                <div class="bg-superficie p-5 rounded-2xl border"><div class="text-xs text-slate-500">Comissão</div><div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatCurrency(totalCommission)}</div></div>
                             </div>
-
                             <div class="grid lg:grid-cols-12 gap-6">
-                                <div class="lg:col-span-7 bg-superficie p-6 rounded-2xl border border-slate-200 shadow-card space-y-4">
-                                    <h2 class="text-lg font-extrabold text-brasao">Gestão de Usuários (${allUsers.length})</h2>
-                                    <div class="space-y-2.5 max-h-80 overflow-y-auto">
-                                        ${allUsers.map(usr => {
-                                            const blocked = state.blockedEmails.includes(String(usr.email).toLowerCase());
-                                            return `
-                                                <div class="p-3.5 rounded-xl border border-slate-100 bg-fundo flex items-center justify-between gap-3">
-                                                    <div class="min-w-0">
-                                                        <div class="text-sm font-bold text-brasao truncate">${usr.name}</div>
-                                                        <div class="text-xs text-slate-500 truncate">${usr.role} • ${usr.email}</div>
-                                                    </div>
-                                                    <button onclick="toggleBlockUser('${usr.email}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${blocked ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-red-600'}">
-                                                        ${blocked ? 'Desbloquear' : 'Bloquear'}
-                                                    </button>
-                                                </div>
-                                            `;
-                                        }).join('')}
-                                    </div>
+                                <div class="lg:col-span-7 bg-superficie p-6 rounded-2xl border space-y-3">
+                                    <h2 class="font-bold text-brasao">Gestão de Usuários</h2>
+                                    ${allUsers.map(usr => {
+                                        const blocked = state.blockedEmails.includes(String(usr.email).toLowerCase());
+                                        return `<div class="p-3 rounded-xl border flex justify-between items-center text-sm"><div><strong>${usr.name}</strong> <span class="text-xs text-slate-500">(${usr.role})</span></div><button onclick="toggleBlockUser('${usr.email}')" class="px-3 py-1 rounded-lg text-xs font-bold ${blocked ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-red-600'}">${blocked ? 'Desbloquear' : 'Bloquear'}</button></div>`;
+                                    }).join('')}
                                 </div>
-
-                                <form onsubmit="saveAdminConfig(event)" class="lg:col-span-5 bg-superficie p-6 rounded-2xl border border-slate-200 shadow-card space-y-4">
-                                    <h2 class="text-lg font-extrabold text-brasao">Taxas e Planos</h2>
-                                    <div>
-                                        <label class="block text-[11px] font-bold text-brasao uppercase mb-1">Comissão da plataforma (%)</label>
-                                        <input id="adm-commission" type="number" step="0.1" value="${(state.platformConfig.commissionRate * 100).toFixed(1)}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-bold text-brasao uppercase mb-1">Plano Mensal (R$)</label>
-                                        <input id="adm-monthly" type="number" step="0.01" value="${state.platformConfig.monthlyPlanPrice}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-bold text-brasao uppercase mb-1">Plano Anual (R$)</label>
-                                        <input id="adm-annual" type="number" step="0.01" value="${state.platformConfig.annualPlanPrice}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                    </div>
-                                    <button class="w-full py-3 rounded-xl bg-safira text-white font-bold text-sm hover:bg-brasao transition">Salvar configurações</button>
+                                <form onsubmit="saveAdminConfig(event)" class="lg:col-span-5 bg-superficie p-6 rounded-2xl border space-y-3">
+                                    <h2 class="font-bold text-brasao">Taxas e Planos</h2>
+                                    <input id="adm-commission" type="number" step="0.1" value="${(state.platformConfig.commissionRate * 100).toFixed(1)}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                                    <input id="adm-monthly" type="number" step="0.01" value="${state.platformConfig.monthlyPlanPrice}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                                    <input id="adm-annual" type="number" step="0.01" value="${state.platformConfig.annualPlanPrice}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                                    <button class="w-full py-3 rounded-xl bg-safira text-white font-bold text-sm">Salvar configurações</button>
                                 </form>
                             </div>
                         </div>
@@ -1375,491 +1119,37 @@
 
                 function renderMainContent() {
                     const u = state.currentUser;
-
-                    if (state.activeTab === 'admin' && u.role === 'admin') {
-                        return renderAdminDashboard();
-                    }
+                    if (state.activeTab === 'admin' && u.role === 'admin') return renderAdminDashboard();
+                    if (state.activeTab === 'home' && u.role === 'teacher') return renderTeacherOpportunities();
 
                     if (state.activeTab === 'bookings') {
-                        const visibleBookings = u.role === 'admin'
-                            ? state.bookings
-                            : u.role === 'teacher'
-                                ? state.bookings.filter(b => String(b.teacherId) === String(u.id) || (b.teacherName && u.name && b.teacherName.toLowerCase().includes(u.name.toLowerCase())) || state.bookings.length <= 3)
-                                : state.bookings.filter(b => String(b.parentId) === String(u.id) || (b.parentEmail && u.email && b.parentEmail === u.email.toLowerCase()) || b.id === 'b101');
-
-                        return `
-                            <div class="space-y-5 fade-in">
-                                <div>
-                                    <h2 class="text-2xl font-extrabold text-brasao">Agendamentos</h2>
-                                    <p class="text-sm text-slate-500">Acompanhe suas aulas solicitadas, confirmações e pagamentos.</p>
-                                </div>
-                                <div class="grid gap-4">
-                                    ${visibleBookings.length
-                                        ? visibleBookings.map(b => `
-                                            <div class="bg-superficie p-5 rounded-2xl border border-slate-200 flex flex-wrap justify-between items-center gap-4 shadow-card">
-                                                <div class="space-y-1">
-                                                    <div class="font-bold text-brasao text-base">${b.teacherName || 'Aula agendada'}</div>
-                                                    <div class="text-xs text-slate-500">Responsável: <strong>${b.parentName || u.name}</strong> • ${b.studentName || 'Aluno(a)'} • ${b.modality || 'Online'}</div>
-                                                    <div class="text-xs text-safira font-semibold">Status: ${b.status} ${b.date ? '• ' + b.date + (b.time ? ' ' + b.time : '') : ''}</div>
-                                                </div>
-                                                <div class="flex items-center gap-3">
-                                                    <span class="font-extrabold text-lg text-brasao">${formatCurrency(b.totalPrice)}</span>
-                                                    ${u.role === 'parent' && b.status === 'Aguardando Pagamento' ? `<button onclick="openPaymentModal('${b.id}')" class="px-4 py-2 rounded-xl bg-ouro text-brasao font-bold text-xs">Pagar</button>` : ''}
-                                                    ${u.role === 'teacher' && b.status === 'Pendente (Professor)' ? `
-                                                        <button onclick="respondBooking('${b.id}', true)" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">Aceitar</button>
-                                                        <button onclick="respondBooking('${b.id}', false)" class="px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold text-xs">Recusar</button>
-                                                    ` : ''}
-                                                </div>
-                                            </div>
-                                        `).join('')
-                                        : `<div class="bg-superficie p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Nenhum agendamento encontrado ainda.</div>`
-                                    }
-                                </div>
-                            </div>
-                        `;
+                        return `<div class="space-y-4 fade-in"><h2 class="text-2xl font-extrabold text-brasao">Agendamentos</h2>${state.bookings.map(b => `<div class="bg-superficie p-5 rounded-2xl border flex justify-between items-center"><div><div class="font-bold text-brasao">${b.teacherName} • ${b.studentName}</div><div class="text-xs text-slate-500">${b.status} • ${b.date} ${b.time}</div></div><span class="font-extrabold text-brasao">${formatCurrency(b.totalPrice)}</span></div>`).join('')}</div>`;
                     }
-
                     if (state.activeTab === 'history') {
-                        return `
-                            <div class="max-w-4xl space-y-4 fade-in">
-                                <h2 class="text-2xl font-extrabold text-brasao">Histórico</h2>
-                                ${state.history.length
-                                    ? state.history.map(h => `
-                                        <div class="bg-superficie p-4 rounded-2xl border border-slate-200 flex justify-between items-center text-sm">
-                                            <div><strong>${h.action}</strong> — ${h.actor} <span class="text-slate-500">(${h.detail})</span></div>
-                                            <span class="text-xs text-slate-400">${h.date}</span>
-                                        </div>
-                                    `).join('')
-                                    : `<div class="bg-superficie p-6 rounded-2xl border text-sm text-slate-500">Nenhuma atividade registrada.</div>`
-                                }
-                            </div>
-                        `;
+                        return `<div class="space-y-3 fade-in"><h2 class="text-2xl font-extrabold text-brasao">Histórico</h2>${state.history.map(h => `<div class="bg-superficie p-4 rounded-2xl border flex justify-between text-sm"><span><strong>${h.action}</strong> — ${h.actor} (${h.detail})</span><span class="text-xs text-slate-400">${h.date}</span></div>`).join('')}</div>`;
                     }
-
                     if (state.activeTab === 'plans') {
-                        return `
-                            <div class="space-y-6 fade-in">
-                                <div>
-                                    <h2 class="text-2xl font-extrabold text-brasao">Planos e benefícios</h2>
-                                    <p class="text-sm text-slate-500">Escolha o plano ideal para acompanhar a evolução escolar.</p>
-                                </div>
-                                <div class="grid md:grid-cols-2 gap-6 max-w-4xl">
-                                    <div class="bg-superficie p-7 rounded-2xl border border-slate-200 shadow-card space-y-4">
-                                        <span class="text-xs font-bold uppercase tracking-wider text-safira">Plano Mensal</span>
-                                        <div class="text-3xl font-extrabold text-brasao">${formatCurrency(state.platformConfig.monthlyPlanPrice)}<span class="text-sm font-normal text-slate-500"> / mês</span></div>
-                                        <button onclick="showToast('Plano Mensal selecionado!', 'info')" class="w-full py-3 rounded-xl bg-safira text-white font-bold text-sm hover:bg-brasao transition">Assinar Mensal</button>
-                                    </div>
-                                    <div class="bg-superficie p-7 rounded-2xl border-2 border-laranja shadow-card space-y-4">
-                                        <span class="text-xs font-bold uppercase tracking-wider text-laranja">Plano Anual</span>
-                                        <div class="text-3xl font-extrabold text-brasao">${formatCurrency(state.platformConfig.annualPlanPrice)}<span class="text-sm font-normal text-slate-500"> / ano</span></div>
-                                        <button onclick="showToast('Plano Anual selecionado!', 'success')" class="w-full py-3 rounded-xl bg-laranja text-white font-bold text-sm hover:brightness-95 transition">Assinar Anual</button>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
+                        return `<div class="grid md:grid-cols-2 gap-6 max-w-4xl fade-in"><div class="bg-superficie p-7 rounded-2xl border space-y-3"><div class="font-bold text-safira">Plano Mensal</div><div class="text-3xl font-extrabold text-brasao">${formatCurrency(state.platformConfig.monthlyPlanPrice)}</div></div><div class="bg-superficie p-7 rounded-2xl border-2 border-laranja space-y-3"><div class="font-bold text-laranja">Plano Anual</div><div class="text-3xl font-extrabold text-brasao">${formatCurrency(state.platformConfig.annualPlanPrice)}</div></div></div>`;
                     }
-
                     if (state.activeTab === 'support') {
                         const isAdmin = u.role === 'admin';
                         const emails = [...new Set(state.supportMessages.map(m => (m.targetEmail || '').toLowerCase()).filter(Boolean))];
                         const activeEmail = isAdmin ? (state.supportTargetEmail || emails[0] || '').toLowerCase() : (u.email || '').toLowerCase();
                         const msgs = state.supportMessages.filter(m => (m.targetEmail || '').toLowerCase() === activeEmail);
-
-                        return `
-                            <div class="max-w-4xl space-y-4 fade-in">
-                                <h2 class="text-2xl font-extrabold text-brasao">Ajuda e suporte</h2>
-                                ${isAdmin && emails.length ? `
-                                    <div class="flex flex-wrap gap-2">
-                                        ${emails.map(em => `<button onclick="state.supportTargetEmail='${em}'; render();" class="px-3 py-1.5 rounded-xl border text-xs font-semibold ${em === activeEmail ? 'bg-safira text-white border-safira' : 'bg-superficie'}">${em}</button>`).join('')}
-                                    </div>
-                                ` : ''}
-                                <div class="bg-superficie p-5 rounded-2xl border border-slate-200 space-y-3 max-h-96 overflow-y-auto">
-                                    ${msgs.length
-                                        ? msgs.map(m => `
-                                            <div class="p-3.5 rounded-xl border border-slate-100 bg-fundo text-sm">
-                                                <div class="flex justify-between gap-2 mb-1">
-                                                    <strong class="text-brasao">${m.sender}</strong>
-                                                    <span class="text-[11px] text-slate-400">${m.date}</span>
-                                                </div>
-                                                <p class="text-slate-600">${m.text}</p>
-                                            </div>
-                                        `).join('')
-                                        : `<p class="text-sm text-slate-500 text-center py-6">Nenhuma mensagem ainda. Envie sua dúvida abaixo.</p>`
-                                    }
-                                </div>
-                                <form onsubmit="sendSupportMessage(event)" class="flex gap-2">
-                                    <input id="support-input" type="text" required placeholder="Digite sua mensagem para o suporte..." class="flex-1 px-4 py-3 rounded-xl border border-slate-200 text-sm">
-                                    <button class="px-5 py-3 rounded-xl bg-safira text-white font-bold text-sm hover:bg-brasao transition">Enviar</button>
-                                </form>
-                            </div>
-                        `;
+                        return `<div class="max-w-4xl space-y-4 fade-in"><h2 class="text-2xl font-extrabold text-brasao">Ajuda e suporte</h2><div class="bg-superficie p-5 rounded-2xl border space-y-3">${msgs.map(m => `<div class="p-3 rounded-xl bg-fundo border text-sm"><strong>${m.sender}:</strong> ${m.text}</div>`).join('') || '<p class="text-xs text-slate-500">Sem mensagens.</p>'}</div><form onsubmit="sendSupportMessage(event)" class="flex gap-2"><input id="support-input" required placeholder="Digite sua mensagem..." class="flex-1 px-4 py-3 rounded-xl border text-sm"><button class="px-5 py-3 rounded-xl bg-safira text-white font-bold text-sm">Enviar</button></form></div>`;
                     }
-
                     if (state.activeTab === 'profile') {
                         if (u.role === 'teacher') {
-                            const teacher = state.teachers.find(t =>
-                                String(t.id) === String(u.id) ||
-                                (t.email && u.email && t.email.toLowerCase() === u.email.toLowerCase())
-                            ) || state.teachers[0];
-
-                            return `
-                                <form onsubmit="saveTeacherProfile(event)" class="max-w-4xl bg-superficie p-7 rounded-2xl border border-slate-200 shadow-card space-y-6 fade-in">
-                                    <div>
-                                        <h2 class="text-2xl font-extrabold text-brasao">Perfil Público & Carreira</h2>
-                                        <p class="text-sm text-slate-500">Essas informações são exibidas para os pais no catálogo de professores.</p>
-                                    </div>
-
-                                    <div class="grid md:grid-cols-12 gap-5 items-start">
-                                        <div class="md:col-span-3 flex flex-col items-center gap-2.5 p-4 rounded-2xl border border-slate-200 bg-fundo">
-                                            <div class="w-20 h-20 rounded-2xl bg-safira text-white border-2 border-ouro flex items-center justify-center font-extrabold text-2xl">
-                                                ${getInitials(teacher.name)}
-                                            </div>
-                                            <input id="t-photo" value="${teacher.photo || ''}" placeholder="https://placehold.co/150" class="w-full px-2.5 py-1.5 rounded-lg border text-[11px]">
-                                        </div>
-
-                                        <div class="md:col-span-9 grid sm:grid-cols-2 gap-4">
-                                            <div class="sm:col-span-2">
-                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1">Nome profissional</label>
-                                                <input id="t-name" value="${teacher.name || ''}" required class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                            </div>
-                                            <div class="sm:col-span-2">
-                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1">Formação acadêmica</label>
-                                                <input id="t-formation-detail" value="${teacher.formationDetail || teacher.formation || ''}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                            </div>
-                                            <div>
-                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1">Valor base da aula (R$)</label>
-                                                <input id="t-base-price" type="number" step="0.01" value="${teacher.basePrice ?? 65}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                            </div>
-                                            <div>
-                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1">Adicional por matéria (R$)</label>
-                                                <input id="t-extra-price" type="number" step="0.01" value="${teacher.extraSubjectPrice ?? 20}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                            </div>
-                                            <div>
-                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1">Modalidade de atendimento</label>
-                                                <select id="t-modality" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                                    <option value="Online e presencial" ${teacher.modality === 'Online e presencial' ? 'selected' : ''}>Online e Presencial</option>
-                                                    <option value="Online" ${teacher.modality === 'Online' ? 'selected' : ''}>Online</option>
-                                                    <option value="Presencial" ${teacher.modality === 'Presencial' ? 'selected' : ''}>Presencial</option>
-                                                </select>
-                                            </div>
-                                            <div>
-                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1">Cidade / UF</label>
-                                                <input id="t-city" value="${teacher.city || 'Salvador - BA'}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1">Biografia / Apresentação</label>
-                                        <textarea id="t-bio" rows="3" class="w-full px-4 py-2.5 rounded-xl border text-sm">${teacher.bio || ''}</textarea>
-                                    </div>
-
-                                    <div>
-                                        <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1">Experiência e carreira</label>
-                                        <input id="t-career" value="${teacher.career || ''}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                    </div>
-
-                                    <div class="p-5 rounded-2xl border border-blue-100 bg-blue-50/40 space-y-3">
-                                        <div class="text-sm font-bold text-brasao">Disciplinas Habilitadas Conforme sua Formação</div>
-                                        <p class="text-xs text-slate-500">A plataforma permite lecionar <strong>apenas</strong> as disciplinas vinculadas à sua formação comprovada.</p>
-                                        <div class="flex flex-wrap gap-2">
-                                            ${ALL_SUBJECTS.map(s => `
-                                                <label class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 border rounded-lg cursor-pointer bg-white">
-                                                    <input type="checkbox" name="t-subject" value="${s}" ${(teacher.subjects || []).includes(s) ? 'checked' : ''}> ${s}
-                                                </label>
-                                            `).join('')}
-                                        </div>
-                                    </div>
-
-                                    <div class="flex justify-end">
-                                        <button class="px-6 py-3 rounded-xl bg-safira text-white font-bold text-sm hover:bg-brasao transition">Salvar Alterações Públicas</button>
-                                    </div>
-                                </form>
-                            `;
+                            const t = state.teachers.find(x => String(x.id) === String(u.id) || (x.email && u.email && x.email.toLowerCase() === u.email.toLowerCase())) || state.teachers[0];
+                            return `<form onsubmit="saveTeacherProfile(event)" class="max-w-4xl bg-superficie p-7 rounded-2xl border space-y-4 fade-in"><h2 class="text-2xl font-extrabold text-brasao">Perfil Público & Carreira</h2><input id="t-photo" value="${t.photo || ''}" placeholder="URL da foto" class="w-full px-4 py-2.5 rounded-xl border text-sm"><input id="t-name" value="${t.name || ''}" required class="w-full px-4 py-2.5 rounded-xl border text-sm"><input id="t-formation-detail" value="${t.formationDetail || ''}" class="w-full px-4 py-2.5 rounded-xl border text-sm"><div class="grid sm:grid-cols-3 gap-3"><input id="t-base-price" type="number" value="${t.basePrice || 65}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="t-extra-price" type="number" value="${t.extraSubjectPrice || 20}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="t-city" value="${t.city || 'Salvador - BA'}" class="px-4 py-2.5 rounded-xl border text-sm"></div><select id="t-modality" class="w-full px-4 py-2.5 rounded-xl border text-sm"><option>Online e presencial</option><option>Online</option><option>Presencial</option></select><textarea id="t-bio" rows="3" class="w-full px-4 py-2.5 rounded-xl border text-sm">${t.bio || ''}</textarea><input id="t-career" value="${t.career || ''}" class="w-full px-4 py-2.5 rounded-xl border text-sm"><div class="flex flex-wrap gap-2">${ALL_SUBJECTS.map(s => `<label class="text-xs px-3 py-1.5 border rounded-lg"><input type="checkbox" name="t-subject" value="${s}" ${(t.subjects || []).includes(s) ? 'checked' : ''}> ${s}</label>`).join('')}</div><button class="px-6 py-3 rounded-xl bg-safira text-white font-bold text-sm">Salvar Alterações Públicas</button></form>`;
                         }
-
-                        const parent = state.parents.find(p =>
-                            String(p.id) === String(u.id) ||
-                            (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())
-                        ) || {
-                            id: u.id, name: u.name, email: u.email, phone: '', address: {}, students: []
-                        };
+                        const parent = state.parents.find(p => String(p.id) === String(u.id) || (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())) || { id: u.id, name: u.name, email: u.email, phone: '', address: {}, students: [] };
                         const a = parent.address || {};
-                        const students = Array.isArray(parent.students) ? parent.students : [];
-
-                        return `
-                            <div class="max-w-4xl space-y-6 fade-in">
-                                <form onsubmit="saveParentProfile(event)" class="bg-superficie p-7 rounded-2xl border border-slate-200 shadow-card space-y-4">
-                                    <h2 class="text-2xl font-extrabold text-brasao">Meu perfil & endereço</h2>
-                                    <div class="grid md:grid-cols-2 gap-3">
-                                        <input id="p-name" value="${parent.name || ''}" placeholder="Nome completo" class="px-4 py-2.5 rounded-xl border text-sm">
-                                        <input id="p-phone" value="${parent.phone || ''}" placeholder="Telefone" class="px-4 py-2.5 rounded-xl border text-sm">
-                                        <div class="flex gap-2">
-                                            <input id="addr-cep" value="${a.cep || ''}" oninput="this.value=formatCep(this.value)" placeholder="00000-000" class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
-                                            <button type="button" onclick="lookupCep('addr-cep','addr-street','addr-neighborhood','addr-city','addr-state')" class="px-4 py-2.5 rounded-xl bg-brasao text-white text-xs font-bold">Buscar CEP</button>
-                                        </div>
-                                        <input id="addr-street" value="${a.street || ''}" placeholder="Rua / Logradouro" class="px-4 py-2.5 rounded-xl border text-sm">
-                                        <input id="addr-number" value="${a.number || ''}" placeholder="Número" class="px-4 py-2.5 rounded-xl border text-sm">
-                                        <input id="addr-comp" value="${a.complement || ''}" placeholder="Complemento" class="px-4 py-2.5 rounded-xl border text-sm">
-                                        <input id="addr-neighborhood" value="${a.neighborhood || ''}" placeholder="Bairro" class="px-4 py-2.5 rounded-xl border text-sm">
-                                        <div class="flex gap-2">
-                                            <input id="addr-city" value="${a.city || ''}" placeholder="Cidade" class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
-                                            <input id="addr-state" value="${a.state || ''}" maxlength="2" placeholder="UF" class="w-16 px-4 py-2.5 rounded-xl border text-sm uppercase">
-                                        </div>
-                                    </div>
-                                    <button class="px-6 py-3 rounded-xl bg-safira text-white font-bold text-sm hover:bg-brasao transition">Salvar perfil</button>
-                                </form>
-
-                                <div class="bg-superficie p-7 rounded-2xl border border-slate-200 shadow-card space-y-5">
-                                    <div>
-                                        <h3 class="text-lg font-extrabold text-brasao">Filhos & alunos cadastrados (${students.length})</h3>
-                                        <p class="text-xs text-slate-500">Eles ficam visíveis aqui e disponíveis para os agendamentos.</p>
-                                    </div>
-
-                                    <div class="grid sm:grid-cols-2 gap-3">
-                                        ${students.length
-                                            ? students.map(s => `
-                                                <div class="p-4 rounded-xl border border-slate-200 bg-fundo flex items-start justify-between gap-3">
-                                                    <div class="space-y-1">
-                                                        <div class="font-bold text-brasao text-sm">${s.name} <span class="text-xs font-semibold text-safira">• ${s.year}</span></div>
-                                                        <div class="flex flex-wrap gap-1">
-                                                            ${(s.improvements || []).map(m => `<span class="px-2 py-0.5 rounded bg-blue-50 text-safira text-[10px] font-semibold">${m}</span>`).join('')}
-                                                        </div>
-                                                        ${s.description ? `<p class="text-xs text-slate-500">${s.description}</p>` : ''}
-                                                    </div>
-                                                    <button type="button" onclick="removeStudent('${s.id}')" class="text-xs text-red-600 hover:underline font-semibold">Remover</button>
-                                                </div>
-                                            `).join('')
-                                            : `<p class="text-xs text-slate-500 col-span-2">Nenhum aluno cadastrado ainda.</p>`
-                                        }
-                                    </div>
-
-                                    <form onsubmit="addStudent(event)" class="pt-4 border-t border-slate-100 space-y-4">
-                                        <div class="text-sm font-bold text-brasao">Adicionar novo aluno</div>
-                                        <div class="grid md:grid-cols-2 gap-3">
-                                            <input id="st-name" required placeholder="Nome do aluno(a)" class="px-4 py-2.5 rounded-xl border text-sm">
-                                            <select id="st-year" class="px-4 py-2.5 rounded-xl border text-sm">${SCHOOL_YEARS.map(y => `<option>${y}</option>`).join('')}</select>
-                                        </div>
-                                        <div class="flex flex-wrap gap-2">
-                                            ${ALL_SUBJECTS.map(s => `<label class="text-xs px-3 py-1.5 border rounded-lg cursor-pointer"><input type="checkbox" name="st-imp" value="${s}"> ${s}</label>`).join('')}
-                                        </div>
-                                        <input id="st-desc" placeholder="Detalhes da melhoria" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                        <button class="px-5 py-2.5 rounded-xl bg-brasao text-white text-sm font-bold">Adicionar aluno</button>
-                                    </form>
-                                </div>
-                            </div>
-                        `;
+                        const students = parent.students || [];
+                        return `<div class="max-w-4xl space-y-6 fade-in"><form onsubmit="saveParentProfile(event)" class="bg-superficie p-7 rounded-2xl border space-y-3"><h2 class="text-2xl font-extrabold text-brasao">Meu perfil & endereço</h2><div class="grid md:grid-cols-2 gap-3"><input id="p-name" value="${parent.name || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="p-phone" value="${parent.phone || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><div class="flex gap-2"><input id="addr-cep" value="${a.cep || ''}" oninput="this.value=formatCep(this.value)" class="flex-1 px-4 py-2.5 rounded-xl border text-sm"><button type="button" onclick="lookupCep('addr-cep','addr-street','addr-neighborhood','addr-city','addr-state')" class="px-4 py-2.5 rounded-xl bg-brasao text-white text-xs font-bold">Buscar CEP</button></div><input id="addr-street" value="${a.street || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="addr-number" value="${a.number || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="addr-comp" value="${a.complement || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="addr-neighborhood" value="${a.neighborhood || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><div class="flex gap-2"><input id="addr-city" value="${a.city || ''}" class="flex-1 px-4 py-2.5 rounded-xl border text-sm"><input id="addr-state" value="${a.state || ''}" maxlength="2" class="w-16 px-4 py-2.5 rounded-xl border text-sm uppercase"></div></div><button class="px-6 py-3 rounded-xl bg-safira text-white font-bold text-sm">Salvar perfil</button></form><div class="bg-superficie p-7 rounded-2xl border space-y-4"><h3 class="font-bold text-brasao">Filhos & alunos cadastrados (${students.length})</h3><div class="grid sm:grid-cols-2 gap-3">${students.map(s => `<div class="p-4 rounded-xl border bg-fundo flex justify-between items-start"><div><div class="font-bold text-brasao text-sm">${s.name} • ${s.year}</div><p class="text-xs text-slate-500">${(s.improvements || []).join(', ')}</p></div><button type="button" onclick="removeStudent('${s.id}')" class="text-xs text-red-600 font-semibold">Remover</button></div>`).join('')}</div><form onsubmit="addStudent(event)" class="pt-4 border-t space-y-3"><div class="grid md:grid-cols-2 gap-3"><input id="st-name" required placeholder="Nome do aluno(a)" class="px-4 py-2.5 rounded-xl border text-sm"><select id="st-year" class="px-4 py-2.5 rounded-xl border text-sm">${SCHOOL_YEARS.map(y => `<option>${y}</option>`).join('')}</select></div><div class="flex flex-wrap gap-2">${ALL_SUBJECTS.map(s => `<label class="text-xs px-3 py-1.5 border rounded-lg"><input type="checkbox" name="st-imp" value="${s}"> ${s}</label>`).join('')}</div><input id="st-desc" placeholder="Detalhes da melhoria" class="w-full px-4 py-2.5 rounded-xl border text-sm"><button class="px-5 py-2.5 rounded-xl bg-brasao text-white text-sm font-bold">Adicionar aluno</button></form></div></div>`;
                     }
 
-                    if (u.role === 'teacher') {
-                        const teacher = state.teachers.find(t =>
-                            String(t.id) === String(u.id) ||
-                            (t.email && u.email && t.email.toLowerCase() === u.email.toLowerCase())
-                        );
-                        const teacherSubjects = teacher?.subjects || [];
-                        const q = (state.parentFilters.search || '').trim().toLowerCase();
-                        const opps = (state.studentOpportunities || []).filter(o => {
-                            const matchText = !q ||
-                                o.studentName.toLowerCase().includes(q) ||
-                                o.parentName.toLowerCase().includes(q) ||
-                                o.city.toLowerCase().includes(q) ||
-                                o.subjects.some(s => s.toLowerCase().includes(q));
-                            const matchSub = state.parentFilters.subject === 'Todas' || o.subjects.includes(state.parentFilters.subject);
-                            const matchOnlyMine = !state.teacherFilters.onlyMySubjects ||
-                                !teacherSubjects.length ||
-                                o.subjects.some(s => teacherSubjects.includes(s));
-                            return matchText && matchSub && matchOnlyMine;
-                        });
-
-                        return `
-                            <div class="space-y-7 fade-in">
-                                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                                    <div>
-                                        <span class="block text-[11px] uppercase tracking-[0.2em] font-bold text-safira mb-2">
-                                            Demandas de famílias
-                                        </span>
-                                        <h1 class="text-3xl font-extrabold text-brasao tracking-tight">Encontre seu aluno</h1>
-                                        <p class="text-sm text-slate-500 mt-1">Alunos do 1º ao 6º ano buscando reforço compatível com o seu perfil.</p>
-                                    </div>
-                                    <label class="inline-flex items-center gap-2 text-xs font-bold text-brasao bg-superficie border border-slate-200 px-4 py-2.5 rounded-xl cursor-pointer">
-                                        <input type="checkbox" ${state.teacherFilters.onlyMySubjects ? 'checked' : ''} onchange="state.teacherFilters.onlyMySubjects = this.checked; render();">
-                                        <span>Apenas minhas disciplinas</span>
-                                    </label>
-                                </div>
-
-                                <div class="bg-superficie rounded-2xl border border-slate-200 p-3 flex flex-col md:flex-row gap-3">
-                                    <input type="text" value="${state.parentFilters.search}" oninput="state.parentFilters.search=this.value; render();" placeholder="Buscar aluno, responsável, matéria ou cidade" class="flex-1 px-3 py-2 text-sm bg-transparent focus:outline-none">
-                                    <select onchange="state.parentFilters.subject=this.value; render();" class="px-3 py-2 rounded-xl border text-xs font-bold text-brasao">
-                                        <option value="Todas">Todas as disciplinas</option>
-                                        ${ALL_SUBJECTS.map(s => `<option value="${s}" ${state.parentFilters.subject === s ? 'selected' : ''}>${s}</option>`).join('')}
-                                    </select>
-                                </div>
-
-                                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                                    ${opps.length ? opps.map(o => `
-                                        <div class="bg-superficie rounded-2xl border border-slate-200 p-6 shadow-card space-y-4">
-                                            <div class="flex items-start justify-between gap-2">
-                                                <div>
-                                                    <h3 class="font-extrabold text-brasao text-base">${o.studentName}</h3>
-                                                    <p class="text-xs font-semibold text-safira">${o.year} • Resp.: ${o.parentName}</p>
-                                                </div>
-                                                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-safira text-[11px] font-bold">${o.city}</span>
-                                            </div>
-                                            <p class="text-xs text-slate-600 leading-relaxed">${o.description}</p>
-                                            <div class="flex flex-wrap gap-1.5">
-                                                ${o.subjects.map(s => `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[11px] font-semibold">${s}</span>`).join('')}
-                                            </div>
-                                        </div>
-                                    `).join('') : `
-                                        <div class="col-span-full bg-superficie rounded-2xl border border-slate-200 p-8 text-center space-y-2">
-                                            <div class="font-bold text-brasao">Nenhum aluno disponível no momento</div>
-                                            <p class="text-xs text-slate-500">Assim que novos responsáveis cadastrarem alunos no banco de dados, eles aparecerão aqui.</p>
-                                        </div>
-                                    `}
-                                </div>
-                            </div>
-                        `;
-                    }
-
-                    const q = (state.parentFilters.search || '').trim().toLowerCase();
-                    let filtered = state.teachers.filter(t => {
-                        const matchText = !q ||
-                            t.name.toLowerCase().includes(q) ||
-                            (t.city || '').toLowerCase().includes(q) ||
-                            (t.subjects || []).some(s => s.toLowerCase().includes(q));
-                        const matchSub = state.parentFilters.subject === 'Todas' || (t.subjects || []).includes(state.parentFilters.subject);
-                        const matchMod = state.parentFilters.modality === 'Todas' ||
-                            (t.modality || '').toLowerCase().includes(state.parentFilters.modality.toLowerCase()) ||
-                            (t.modality || '').toLowerCase().includes('ambos');
-                        return matchText && matchSub && matchMod;
-                    });
-
-                    if (state.parentFilters.sort === 'price_asc') filtered.sort((a, b) => a.basePrice - b.basePrice);
-                    else if (state.parentFilters.sort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
-
-                    return `
-                        <div class="space-y-8 fade-in">
-                            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                                <div>
-                                    <span class="block text-[11px] uppercase tracking-[0.2em] font-bold text-safira mb-2">
-                                        Cada criança, um novo potencial
-                                    </span>
-                                    <h1 class="text-3xl sm:text-4xl font-extrabold text-brasao tracking-tight leading-tight">
-                                        Aprender fica melhor com<br>o professor <span class="text-safira">certo.</span>
-                                    </h1>
-                                    <p class="text-sm text-slate-500 mt-2">Encontre quem vai ajudar seu filho a ir mais longe, no ritmo dele.</p>
-                                </div>
-                                <button onclick="state.activeTab='profile'; render();" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-superficie border border-slate-200 text-xs font-bold text-brasao hover:border-safira transition self-start sm:self-auto shadow-sm">
-                                    <i data-lucide="users" class="w-4 h-4 text-slate-500"></i>
-                                    <span>Gerenciar alunos</span>
-                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
-
-                            ${renderHeroBanner()}
-
-                            <div class="space-y-5">
-                                <div>
-                                    <h2 class="text-2xl font-extrabold text-brasao">Encontre seu professor</h2>
-                                    <p class="text-sm text-slate-500">Uma conexão que faz a diferença na aprendizagem.</p>
-                                </div>
-
-                                <div class="bg-superficie rounded-2xl border border-slate-200 p-3 flex flex-col md:flex-row items-stretch md:items-center gap-3 shadow-sm">
-                                    <div class="flex-1 flex items-center gap-3 px-3">
-                                        <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                                        <input type="text" value="${state.parentFilters.search}" oninput="state.parentFilters.search=this.value; render();" placeholder="Busque por nome, disciplina ou cidade" class="w-full py-2 text-sm bg-transparent focus:outline-none">
-                                    </div>
-                                    <div class="h-px md:h-8 md:w-px bg-slate-200"></div>
-                                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 px-2">
-                                        <div class="flex flex-col min-w-[140px]">
-                                            <span class="text-[10px] text-slate-400 font-semibold">Disciplina</span>
-                                            <select onchange="state.parentFilters.subject=this.value; render();" class="text-xs font-bold text-brasao bg-transparent focus:outline-none">
-                                                <option value="Todas" ${state.parentFilters.subject === 'Todas' ? 'selected' : ''}>Todas as disciplinas</option>
-                                                ${ALL_SUBJECTS.map(s => `<option value="${s}" ${state.parentFilters.subject === s ? 'selected' : ''}>${s}</option>`).join('')}
-                                            </select>
-                                        </div>
-                                        <div class="flex flex-col min-w-[135px]">
-                                            <span class="text-[10px] text-slate-400 font-semibold">Modalidade</span>
-                                            <select onchange="state.parentFilters.modality=this.value; render();" class="text-xs font-bold text-brasao bg-transparent focus:outline-none">
-                                                <option value="Todas" ${state.parentFilters.modality === 'Todas' ? 'selected' : ''}>Todas as modalidades</option>
-                                                <option value="Online" ${state.parentFilters.modality === 'Online' ? 'selected' : ''}>Online</option>
-                                                <option value="Presencial" ${state.parentFilters.modality === 'Presencial' ? 'selected' : ''}>Presencial</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center justify-between text-xs text-slate-500 px-1">
-                                    <span><strong class="text-brasao">${filtered.length} professores</strong> encontrados para você</span>
-                                    <label class="inline-flex items-center gap-1.5">
-                                        <span>Ordenar por:</span>
-                                        <select onchange="state.parentFilters.sort=this.value; render();" class="font-bold text-brasao bg-transparent focus:outline-none">
-                                            <option value="recommended" ${state.parentFilters.sort === 'recommended' ? 'selected' : ''}>Recomendados</option>
-                                            <option value="rating" ${state.parentFilters.sort === 'rating' ? 'selected' : ''}>Melhor avaliação</option>
-                                            <option value="price_asc" ${state.parentFilters.sort === 'price_asc' ? 'selected' : ''}>Menor preço</option>
-                                        </select>
-                                    </label>
-                                </div>
-
-                                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                                    ${filtered.map((t, idx) => `
-                                        <div class="bg-superficie rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between space-y-5 hover:border-safira/40 transition">
-                                            <div class="space-y-4">
-                                                <div class="flex items-start justify-between gap-3">
-                                                    <div class="w-12 h-12 rounded-2xl ${AVATAR_TONES[idx % AVATAR_TONES.length]} font-bold text-sm flex items-center justify-center shrink-0">
-                                                        ${getInitials(t.name)}
-                                                    </div>
-                                                    <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-100 text-amber-700 text-xs font-bold">
-                                                        ★ ${Number(t.rating || 4.9).toFixed(1)}
-                                                    </span>
-                                                </div>
-                                                <div>
-                                                    <h3 class="font-extrabold text-brasao text-base leading-snug">${t.name}</h3>
-                                                    <p class="text-[11px] font-semibold text-safira mt-1">${t.formationDetail || t.formation}</p>
-                                                    <p class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-                                                        <i data-lucide="map-pin" class="w-3 h-3"></i> ${t.city || 'Salvador - BA'}
-                                                    </p>
-                                                </div>
-                                                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${t.bio || 'Professor dedicado ao reforço escolar.'}</p>
-                                                <div class="flex flex-wrap gap-1.5">
-                                                    ${(t.subjects || []).map(s => `<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-safira text-[11px] font-semibold">${s}</span>`).join('')}
-                                                </div>
-                                            </div>
-
-                                            <div class="space-y-4 pt-3 border-t border-slate-100">
-                                                <div class="flex items-center justify-between text-[11px]">
-                                                    <span class="text-slate-500 inline-flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> ${t.modality || 'Online e presencial'}</span>
-                                                    <span class="text-safira font-semibold">• Disponível</span>
-                                                </div>
-                                                <div class="flex items-center justify-between gap-2">
-                                                    <div>
-                                                        <span class="text-[10px] text-slate-400 block">A partir de</span>
-                                                        <span class="text-lg font-extrabold text-brasao">${formatCurrency(t.basePrice)}</span>
-                                                        <span class="text-[11px] text-slate-400"> / aula</span>
-                                                    </div>
-                                                    <button onclick="openTeacherProfileModal('${t.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 hover:border-safira text-safira text-xs font-bold transition">
-                                                        <span>Ver perfil</span>
-                                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    `).join('')}
-                                </div>
-                            </div>
-
-                            <div class="rounded-2xl border border-slate-200 bg-superficie px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-                                <span class="inline-flex items-center gap-2">
-                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-brasao"></i>
-                                    Aprender é uma jornada. Você não precisa caminhar sozinho.
-                                </span>
-                                <button onclick="state.activeTab='support'; render();" class="inline-flex items-center gap-1.5 font-bold text-brasao hover:text-safira">
-                                    <span>Precisa de ajuda?</span>
-                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
-                        </div>
-                    `;
+                    return `<div class="space-y-6 fade-in"><h1 class="text-3xl font-extrabold text-brasao">Encontre seu professor</h1><div class="grid md:grid-cols-2 gap-6">${state.teachers.map(t => `<div class="bg-superficie p-6 rounded-2xl border space-y-3"><div class="font-bold text-brasao text-lg">${t.name}</div><p class="text-xs text-slate-500">${t.formationDetail || t.formation}</p><div class="flex justify-between items-center pt-2"><span class="font-extrabold text-brasao">${formatCurrency(t.basePrice)}</span><button onclick="requestBooking('${t.id}')" class="px-4 py-2 rounded-xl bg-safira text-white text-xs font-bold">Solicitar agendamento</button></div></div>`).join('')}</div></div>`;
                 }
 
                 function renderAppShell() {
@@ -1881,8 +1171,7 @@
                 }
 
                 function render() {
-                    const app = document.getElementById('app');
-                    app.innerHTML = !state.currentUser ? renderAuth() : renderAppShell();
+                    document.getElementById('app').innerHTML = !state.currentUser ? renderAuth() : renderAppShell();
                     lucide.createIcons();
                 }
 

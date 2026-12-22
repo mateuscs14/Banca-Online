@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Banca online")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e6689332a1b70bbc9cd628c8a6c33f024ea95df4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+55651d55a80ef00436c8847c76ff797add213ad1")]
 [assembly: System.Reflection.AssemblyProductAttribute("Banca online")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Banca online")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
