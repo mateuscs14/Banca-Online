@@ -8,79 +8,242 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="/StyleSheet.css">
-
-    <script>
-                tailwind.config = {
-                    theme: {
-                        extend: {
-                            colors: {
-                                safira: '#1D4ED8',
-                                brasao: '#0F244A',
-                                sidebar: '#0C2139',
-                                laranja: '#E67A00',
-                                ouro: '#EAB308',
-                                fundo: '#F8FAFC',
-                                superficie: '#FFFFFF',
-                                texto: '#0F172A'
-                            },
-                            fontFamily: {
-                                sans: ['Inter', 'sans-serif']
-                            },
-                            boxShadow: {
-                                soft: '0 4px 20px -2px rgba(15, 36, 74, 0.08)',
-                                card: '0 8px 24px -6px rgba(15, 36, 74, 0.06)'
-                            }
-                        }
-                    }
-                };
-    </script>
     <style>
-        body {
-            background-color: #F8FAFC;
-            color: #0F172A;
-            font-family: 'Inter', sans-serif;
+        :root {
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --line: #E2E8F0;
+            --text: #0B1B36;
+            --muted: #64748B;
+            --soft: #F8FAFC;
+            --blue: #1D4ED8;
+            --blue-text: #1740C4;
+            --blue-soft: #EEF4FF;
+            --navy: #0F2942;
+            --orange: #D97706;
         }
 
-            body.dark-mode {
-                background-color: #070d19;
-                color: #F8FAFC;
+        body.dark-mode {
+            --bg: #08111F;
+            --card: #0F1B2D;
+            --line: #22324A;
+            --text: #F1F5F9;
+            --muted: #94A3B8;
+            --soft: #0B1626;
+            --blue-text: #93B4FF;
+            --blue-soft: #172B52;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .blue {
+            color: var(--blue-text);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+        }
+
+        .softbox {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+
+        .inp {
+            width: 100%;
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 14px;
+        }
+
+            .inp:focus {
+                outline: 2px solid var(--blue);
+                outline-offset: 0;
             }
 
-                body.dark-mode .bg-superficie,
-                body.dark-mode .bg-white {
-                    background-color: #0d1526 !important;
-                    color: #F8FAFC !important;
-                    border-color: #1e293b !important;
+        .lbl {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .02em;
+            margin-bottom: 5px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: filter .15s;
+        }
+
+            .btn:hover {
+                filter: brightness(.94);
+            }
+
+            .btn:disabled {
+                opacity: .6;
+                cursor: wait;
+            }
+
+        .btn-blue {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .btn-navy {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .btn-orange {
+            background: var(--orange);
+            color: #0B1B36;
+        }
+
+        .btn-line {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--line);
+        }
+
+        .btn-red {
+            background: #FFE4E6;
+            color: #BE123C;
+        }
+
+        .chip {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: 500;
+            background: var(--soft);
+            color: var(--muted);
+            border: 1px solid var(--line);
+        }
+
+        .chip-blue {
+            background: var(--blue-soft);
+            color: var(--blue-text);
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        .chip-green {
+            background: #D1FAE5;
+            color: #065F46;
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        .chip-amber {
+            background: #FEF3C7;
+            color: #92400E;
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        .chip-red {
+            background: #FFE4E6;
+            color: #9F1239;
+            border-color: transparent;
+        }
+
+        .check {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            border-radius: 10px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            background: var(--navy);
+            color: #D5DFEA;
+        }
+
+        .nav {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            text-align: left;
+        }
+
+            .nav:hover {
+                background: rgba(255,255,255,.05);
+            }
+
+            .nav.active {
+                background: rgba(255,255,255,.09);
+                color: #F08C00;
+            }
+
+                .nav.active::before {
+                    content: '';
+                    position: absolute;
+                    left: -20px;
+                    top: 10px;
+                    bottom: 10px;
+                    width: 3px;
+                    background: #F08C00;
                 }
 
-                body.dark-mode .bg-fundo {
-                    background-color: #070d19 !important;
-                }
+        .nav-title {
+            font-size: 10px;
+            letter-spacing: .2em;
+            color: #93A5B8;
+            padding: 0 15px;
+            margin-bottom: 10px;
+        }
 
-                body.dark-mode .text-brasao,
-                body.dark-mode .text-slate-900,
-                body.dark-mode .text-slate-800 {
-                    color: #F8FAFC !important;
-                }
-
-                body.dark-mode .text-slate-600,
-                body.dark-mode .text-slate-500 {
-                    color: #94a3b8 !important;
-                }
-
-                body.dark-mode input,
-                body.dark-mode select,
-                body.dark-mode textarea {
-                    background-color: #0f172a !important;
-                    color: #f8fafc !important;
-                    border-color: #334155 !important;
-                }
+        .side-scroll {
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #60758B transparent;
+        }
 
         .fade-in {
-            animation: fadeIn 0.22s ease-out;
+            animation: fadeIn .2s ease-out;
         }
 
         @keyframes fadeIn {
@@ -91,1093 +254,559 @@
 
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: none;
             }
         }
 
-        .sidebar-active {
-            background-color: rgba(255, 255, 255, 0.07);
-            color: #F59E0B !important;
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
             font-weight: 600;
+            color: var(--muted);
+            padding: 13px 20px;
         }
 
-        .sidebar-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .sidebar-scroll::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        .sidebar-scroll::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.45);
-            border-radius: 999px;
+        td {
+            padding: 13px 20px;
+            font-size: 14px;
+            border-top: 1px solid var(--line);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
-
-    <div id="modal-root" class="fixed inset-0 z-40 hidden items-center justify-center bg-brasao/60 backdrop-blur-sm p-4 overflow-y-auto">
-        <div id="modal-content" class="bg-superficie rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto fade-in relative"></div>
+<body>
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3"></div>
+    <div id="modal-root" class="fixed inset-0 z-40 hidden items-center justify-center p-4" style="background:rgba(8,20,36,.6)">
+        <div id="modal-content" class="card w-full max-w-xl overflow-y-auto fade-in" style="max-height:90vh"></div>
     </div>
-
-    <div id="app" class="flex-1 flex flex-col"></div>
+    <div id="app"></div>
 
     <script>
+                const RENDER_API = 'https://banca-online-5ajg.onrender.com/api';
+                const isLocalApi = ['localhost', '127.0.0.1'].includes(location.hostname) && !['5500', '5173'].includes(location.port);
+                const API_URL = isLocalApi ? `${location.origin}/api` : RENDER_API;
+
                 const FORMATION_SUBJECTS = {
                     'Pedagogia': ['Português', 'Matemática', 'Leitura & Interpretação', 'História', 'Geografia', 'Ciências'],
                     'Matemática': ['Matemática', 'Ciências'],
                     'Letras': ['Português', 'Inglês', 'Redação', 'Leitura & Interpretação'],
                     'Ciências Humanas': ['História', 'Geografia', 'Redação']
                 };
-                const ALL_SUBJECTS = [...new Set(Object.values(FORMATION_SUBJECTS).flat())];
-                const SCHOOL_YEARS = ['1º ano', '2º ano', '3º ano', '4º ano', '5º ano', '6º ano'];
+                const ALL_SUBJECTS = ['Português', 'Matemática', 'Ciências', 'História', 'Geografia', 'Inglês', 'Leitura & Interpretação', 'Redação'];
+                const CAREER_MARK = '\n\nExperiência: ';
 
-                const AVATAR_TONES = [
-                    'bg-[#E6EEFC] text-[#1D4ED8] border border-[#C7D8F8]',
-                    'bg-[#EEF2FF] text-[#1E3A8A] border border-[#D4DEFC]',
-                    'bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD]'
+                const store = {
+                    get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+                    set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+                };
+
+                const DEFAULT_SUPPORT = [
+                    { id: 's1', sender: 'Ana Paula Ferreira', role: 'Responsável', target: 'ana.ferreira@email.com', text: 'Olá, suporte! Gostaria de solicitar a atualização do meu endereço no cadastro caso seja necessário confirmar algum comprovante.', date: '19/12/2026 14:20', unread: true },
+                    { id: 's2', sender: 'Prof. Ricardo Santos', role: 'Professor(a)', target: 'ricardo.santos@bancaonline.com.br', text: 'Bom dia! Posso alterar o valor base das minhas aulas de Matemática para o próximo mês?', date: '20/12/2026 08:45', unread: true },
+                    { id: 's3', sender: 'Profa. Mariana Oliveira', role: 'Professor(a)', target: 'mariana.oliveira@bancaonline.com.br', text: 'Olá, equipe! Recebi uma proposta de aula presencial e gostaria de confirmar a taxa.', date: '20/12/2026 10:15', unread: true }
+                ];
+
+                const DEFAULT_ACTIVITIES = [
+                    { user: 'Administrador Geral', role: 'Administrador', date: '21/12/2026 20:39', action: 'Login no Painel Administrativo' },
+                    { user: 'Mateus cesar santos', role: 'Responsável', date: '20/12/2026 12:53', action: 'Criou nova conta' },
+                    { user: 'Ana Paula Ferreira', role: 'Responsável', date: '20/12/2026 09:12', action: 'Realizou login na plataforma' },
+                    { user: 'Prof. Ricardo Santos', role: 'Professor', date: '20/12/2026 08:45', action: 'Enviou mensagem ao suporte' },
+                    { user: 'Marcelo Almeida', role: 'Responsável', date: '19/12/2026 21:30', action: 'Solicitou agendamento com Profa. Mariana' }
                 ];
 
                 const state = {
-                    brandName: 'BancaOnline',
-                    apiBaseUrl: 'https://banca-online-5ajg.onrender.com/api',
-                    darkMode: false,
-                    mobileMenuOpen: false,
-                    isSubmittingAuth: false,
-                    currentUser: null,
-                    authMode: 'login',
-                    registerRole: 'parent',
-                    registerFormation: 'Pedagogia',
-                    activeTab: 'home',
-                    supportTargetEmail: 'ana.ferreira@email.com',
-                    blockedEmails: [],
-                    platformConfig: {
-                        commissionRate: 0.05,
-                        monthlyPlanPrice: 49.90,
-                        annualPlanPrice: 478.80,
-                        totalVisits: 1485
-                    },
-                    parentFilters: {
-                        search: '',
-                        subject: 'Todas',
-                        modality: 'Todas',
-                        sort: 'recommended'
-                    },
-                    teacherFilters: { onlyMySubjects: false },
-                    studentOpportunities: [
-                        {
-                            id: 'opp-1',
-                            studentName: 'Lucas Ferreira',
-                            year: '4º ano',
-                            parentName: 'Ana Paula Ferreira',
-                            parentEmail: 'ana.ferreira@email.com',
-                            parentPhone: '(71) 99812-3456',
-                            city: 'Salvador/BA',
-                            modality: 'Online e presencial',
-                            subjects: ['Matemática', 'Leitura & Interpretação'],
-                            description: 'Melhoria em frações iniciais e leitura.'
-                        },
-                        {
-                            id: 'opp-2',
-                            studentName: 'TeuzinhoGameplay',
-                            year: '1º ano',
-                            parentName: 'Ana Paula Ferreira',
-                            parentEmail: 'ana.ferreira@email.com',
-                            parentPhone: '(71) 99812-3456',
-                            city: 'Salvador/BA',
-                            modality: 'Online',
-                            subjects: ['Português'],
-                            description: 'Melhoria escolar.'
-                        },
-                        {
-                            id: 'opp-3',
-                            studentName: 'Gabriel Almeida',
-                            year: '6º ano',
-                            parentName: 'Marcelo Almeida',
-                            parentEmail: 'marcelo.almeida@email.com',
-                            parentPhone: '(71) 99123-4567',
-                            city: 'Salvador/BA',
-                            modality: 'Presencial',
-                            subjects: ['Matemática', 'História'],
-                            description: 'Acompanhamento de tarefas e organização para provas.'
-                        }
-                    ],
-                    teachers: [
-                        {
-                            id: 't1',
-                            name: 'Profa. Mariana Oliveira',
-                            email: 'mariana.oliveira@bancaonline.com.br',
-                            photo: 'https://placehold.co/150x150/1D4ED8/FFFFFF?text=MO',
-                            formation: 'Pedagogia',
-                            formationDetail: 'Licenciatura em Pedagogia (UFBA) • Esp. em Alfabetização',
-                            bio: 'Mais de 9 anos ajudando crianças do 1º ao 5º ano a desenvolverem o gosto pela leitura, interpretação textual e raciocínio lógico matemático.',
-                            career: 'Coordenadora Pedagógica (2019–2023) • Professora Particular desde 2017',
-                            subjects: ['Português', 'Matemática', 'Leitura & Interpretação'],
-                            extraSubjectPrice: 20,
-                            basePrice: 65,
-                            rating: 4.9,
-                            modality: 'Online e presencial',
-                            city: 'Salvador - BA'
-                        }
-                    ],
-                    parents: [
-                        {
-                            id: 'p1',
-                            name: 'Ana Paula Ferreira',
-                            email: 'ana.ferreira@email.com',
-                            phone: '(71) 99812-3456',
-                            address: {
-                                cep: '40140-110',
-                                street: 'Rua Marechal Floriano',
-                                number: '245',
-                                complement: 'Apto 302',
-                                neighborhood: 'Canela',
-                                city: 'Salvador',
-                                state: 'BA'
-                            },
-                            students: [
-                                { id: 's1', name: 'Lucas Ferreira', year: '4º ano', improvements: ['Matemática', 'Leitura & Interpretação'], description: 'Melhoria em frações iniciais e leitura.' },
-                                { id: 's2', name: 'TeuzinhoGameplay', year: '1º ano', improvements: ['Português'], description: 'Melhoria escolar.' }
-                            ]
-                        }
-                    ],
-                    bookings: [
-                        {
-                            id: 'b101',
-                            teacherId: 't1',
-                            teacherName: 'Profa. Mariana Oliveira',
-                            parentId: 'p1',
-                            parentEmail: 'ana.ferreira@email.com',
-                            parentName: 'Ana Paula Ferreira',
-                            studentName: 'Lucas Ferreira (4º ano)',
-                            subjects: ['Português', 'Matemática'],
-                            modality: 'Presencial',
-                            date: '2026-12-22',
-                            time: '15:00',
-                            totalPrice: 85,
-                            commissionFee: 4.25,
-                            teacherNet: 80.75,
-                            paymentMethod: 'PIX',
-                            status: 'Confirmado'
-                        }
-                    ],
-                    history: [
-                        { id: 'h1', bookingId: 'b101', actor: 'Ana Paula Ferreira', action: 'Solicitou agendamento', detail: 'Presencial • 22/12/2026 15:00', date: '18/12/2026 10:00' }
-                    ],
-                    supportMessages: [
-                        { id: 'm1', sender: 'Ana Paula Ferreira', role: 'parent', targetEmail: 'ana.ferreira@email.com', text: 'Olá, suporte! Gostaria de confirmar meu endereço no cadastro.', date: '19/12/2026 14:20' }
-                    ]
+                    currentUser: null, loading: false, submitting: false, authMode: 'login', authForm: {},
+                    registerRole: 'parent', registerFormation: 'Pedagogia', registerSubjects: [...FORMATION_SUBJECTS['Pedagogia']],
+                    activeTab: 'home', mobileMenuOpen: false, sidebarHidden: false, darkMode: !!store.get('banca_dark_mode', 0),
+                    profile: null, teachers: [], opportunities: [], bookings: [],
+                    paidBookings: store.get('banca_paid_bookings', {}),
+                    users: null, metrics: null, accessLogs: [], activities: DEFAULT_ACTIVITIES,
+                    search: '', subjectFilter: 'Todas', teacherSort: 'recommended', teacherOnlyCompatible: false,
+                    supportEmail: 'ana.ferreira@email.com', supportMessages: store.get('banca_support', DEFAULT_SUPPORT),
+                    blocked: store.get('banca_blocked', []), config: store.get('banca_config', { commission: 5, monthly: 49.90, annual: 478.80 })
                 };
 
-                function getInitials(name = 'BO') {
-                    const clean = String(name).replace(/^(Profa\.|Prof\.|Dr\.|Dra\.)\s+/i, '').trim();
-                    const parts = clean.split(/\s+/).filter(Boolean);
-                    if (!parts.length) return 'BO';
-                    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-                    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-                }
+                const $ = id => document.getElementById(id);
+                const val = id => ($(id)?.value || '').trim();
+                const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                const csv = v => Array.isArray(v) ? v : String(v || '').split(',').map(s => s.trim()).filter(Boolean);
+                const money = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                const icon = (name, cls = 'w-4 h-4') => `<i data-lucide="${name}" class="${cls} shrink-0"></i>`;
+                const checkedValues = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(c => c.value);
+                const isBlocked = email => state.blocked.includes(String(email || '').toLowerCase());
+                const cleanPhone = p => /^0*$/.test(String(p || '').replace(/\D/g, '')) ? '' : p;
+                const sameText = (a, b) => a.toLowerCase() === b.toLowerCase();
 
-                function formatCurrency(v) {
-                    return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                function formatAddress(a) {
+                    if (!a) return '';
+                    const line1 = [a.street, a.number, a.complement].filter(Boolean).join(', ');
+                    const line2 = [a.neighborhood, [a.city, a.state].filter(Boolean).join('/')].filter(Boolean).join(' • ');
+                    const cep = a.cep ? `CEP ${a.cep}` : '';
+                    return [line1, line2, cep].filter(Boolean).join(' — ');
                 }
-
-                function formatCep(value) {
-                    const digits = String(value || '').replace(/\D/g, '').slice(0, 8);
-                    return digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits;
+                function dateTime(v) { const d = new Date(v); return !v || isNaN(d) ? '—' : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }); }
+                function initials(name) {
+                    const p = String(name || 'BO').replace(/^(Profa?|Dra?)\.\s+/i, '').trim().split(/\s+/);
+                    return (p.length > 1 ? p[0][0] + p[p.length - 1][0] : p[0].slice(0, 2)).toUpperCase();
                 }
-
-                function addHistory(bookingId, actor, action, detail) {
-                    state.history.unshift({ id: 'h' + Date.now(), bookingId, actor, action, detail, date: new Date().toLocaleString('pt-BR') });
-                }
-
+                function formatCep(v) { const d = String(v || '').replace(/\D/g, '').slice(0, 8); return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d; }
                 function showToast(message, type = 'info') {
-                    const container = document.getElementById('toast-container');
+                    const colors = { success: '#047857', info: '#1D4ED8', warning: '#B45309', error: '#BE123C' };
                     const el = document.createElement('div');
-                    const styles = {
-                        success: 'bg-brasao text-white border-l-4 border-ouro',
-                        info: 'bg-safira text-white border-l-4 border-white',
-                        warning: 'bg-amber-600 text-white border-l-4 border-white',
-                        error: 'bg-red-600 text-white border-l-4 border-white'
-                    };
-                    el.className = `${styles[type] || styles.info} px-4 py-3 rounded-xl shadow-xl text-sm font-medium pointer-events-auto fade-in`;
+                    el.className = 'px-4 py-3 rounded-xl shadow-xl text-sm font-medium text-white fade-in max-w-sm';
+                    el.style.background = colors[type] || colors.info;
                     el.textContent = message;
-                    container.appendChild(el);
-                    setTimeout(() => el.remove(), 4000);
+                    $('toast-container').appendChild(el);
+                    setTimeout(() => el.remove(), 4500);
                 }
-
-                function openModal(html) {
-                    const root = document.getElementById('modal-root');
-                    document.getElementById('modal-content').innerHTML = html;
-                    root.classList.remove('hidden');
-                    root.classList.add('flex');
-                    lucide.createIcons();
+                function openModal(title, body) {
+                    $('modal-content').innerHTML = `<div class="p-6"><div class="flex justify-between items-start gap-4 mb-5"><h2 class="text-xl">${title}</h2><button type="button" onclick="closeModal()" aria-label="Fechar">${icon('x', 'w-5 h-5')}</button></div>${body}</div>`;
+                    $('modal-root').classList.replace('hidden', 'flex');
+                    window.lucide?.createIcons();
                 }
+                function closeModal() { $('modal-root').classList.replace('flex', 'hidden'); }
+                $('modal-root').addEventListener('click', e => { if (e.target.id === 'modal-root') closeModal(); });
 
-                function closeModal() {
-                    const root = document.getElementById('modal-root');
-                    root.classList.add('hidden');
-                    root.classList.remove('flex');
-                }
+                const extrasKey = () => `banca_extras_${state.currentUser?.id}`;
+                const extras = () => store.get(extrasKey(), {});
 
-                document.getElementById('modal-root').addEventListener('click', (e) => {
-                    if (e.target.id === 'modal-root') closeModal();
-                });
-
-                async function apiFetch(endpoint, options = {}, { authRequired = true } = {}) {
+                async function apiFetch(endpoint, options = {}, authRequired = true) {
                     const token = localStorage.getItem('banca_token');
-                    const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
-                    if (token) headers['Authorization'] = `Bearer ${token}`;
+                    const headers = { 'Content-Type': 'application/json' };
+                    if (token && authRequired) headers.Authorization = `Bearer ${token}`;
 
-                    const response = await fetch(`${state.apiBaseUrl}${endpoint}`, { ...options, headers });
-                    if (response.status === 401 && authRequired) {
-                        localStorage.removeItem('banca_token');
-                        state.currentUser = null;
-                        render();
-                        throw new Error('Sessão expirada. Faça login novamente.');
-                    }
+                    let response;
+                    try { response = await fetch(API_URL + endpoint, { ...options, headers }); }
+                    catch { throw new Error('Não foi possível conectar ao servidor. Tente novamente em instantes.'); }
+                    if (response.status === 401 && authRequired) { logoutSession(); throw new Error('Sessão expirada. Faça login novamente.'); }
                     const data = await response.json().catch(() => null);
                     if (!response.ok) {
-                        throw new Error(data?.message || data?.erro || data?.title || `Erro HTTP ${response.status}`);
+                        const validation = data?.errors ? Object.values(data.errors).flat().join(' ') : '';
+                        const error = new Error(data?.mensagem || data?.erro || validation || data?.message || data?.title || `Erro HTTP ${response.status}`);
+                        error.status = response.status;
+                        throw error;
                     }
                     return data;
                 }
 
-                function normalizeAuthPayload(data, fallbackEmail, fallbackName = '') {
-                    const token = data?.token ?? data?.Token ?? data?.accessToken ?? '';
-                    const email = String(data?.email ?? data?.Email ?? fallbackEmail ?? '').trim();
-                    const name = String(data?.nome ?? data?.Nome ?? fallbackName ?? email).trim();
-                    const rawRole = String(data?.perfil ?? data?.Perfil ?? data?.role ?? '').trim();
-                    const id = String(data?.id ?? data?.Id ?? data?.usuarioId ?? email);
-
-                    const roleMap = {
-                        'Professor': 'teacher',
-                        'Teacher': 'teacher',
-                        'Responsavel': 'parent',
-                        'Responsável': 'parent',
-                        'Parent': 'parent',
-                        'Admin': 'admin',
-                        'Administrador': 'admin'
-                    };
-
-                    const role = roleMap[rawRole] || (email.toLowerCase() === 'admin@bancaonline.com.br' ? 'admin' : 'parent');
-                    return { token, email, name, role, id };
+                function startSession(data, email, name = '') {
+                    const roles = { professor: 'teacher', responsavel: 'parent', admin: 'admin', administrador: 'admin' };
+                    const role = roles[String(data?.perfil || '').toLowerCase()];
+                    if (!data?.token || !role) throw new Error('Resposta de autenticação inválida.');
+                    state.currentUser = { id: String(data.id), name: data.nome || name || email, email: data.email || email, role };
+                    localStorage.setItem('banca_token', data.token);
+                    store.set('banca_user', state.currentUser);
                 }
-
-                function toggleDarkModeFromSwitch() {
-                    state.darkMode = !state.darkMode;
-                    document.body.classList.toggle('dark-mode', state.darkMode);
-                    localStorage.setItem('banca_dark_mode', state.darkMode ? '1' : '0');
-                    render();
-                }
-
+                function clearData() { Object.assign(state, { profile: null, teachers: [], opportunities: [], bookings: [], users: null, metrics: null, accessLogs: [], search: '', supportEmail: 'ana.ferreira@email.com' }); }
                 function logoutSession() {
-                    localStorage.removeItem('banca_token');
-                    state.currentUser = null;
-                    state.authMode = 'login';
-                    state.mobileMenuOpen = false;
-                    render();
+                    localStorage.removeItem('banca_token'); localStorage.removeItem('banca_user'); clearData();
+                    Object.assign(state, { currentUser: null, authMode: 'login', mobileMenuOpen: false, loading: false, authForm: {} });
+                    closeModal(); render();
                 }
 
-                async function lookupCep(cepInputId, streetId, neighborhoodId, cityId, stateId) {
-                    const digits = (document.getElementById(cepInputId)?.value || '').replace(/\D/g, '');
-                    if (digits.length !== 8) return showToast('Informe um CEP válido com 8 dígitos.', 'warning');
-                    try {
-                        const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
-                        const data = await res.json();
-                        if (data.erro) return showToast('CEP não encontrado no ViaCEP.', 'warning');
-                        document.getElementById(streetId).value = data.logradouro || '';
-                        document.getElementById(neighborhoodId).value = data.bairro || '';
-                        document.getElementById(cityId).value = data.localidade || '';
-                        document.getElementById(stateId).value = (data.uf || '').toUpperCase();
-                        showToast('Endereço preenchido pelo CEP!', 'success');
-                    } catch {
-                        showToast('Não foi possível consultar o CEP agora.', 'warning');
+                async function loadProfile() {
+                    const res = await apiFetch('/Perfil/meu');
+                    const p = res?.perfil; const u = state.currentUser;
+                    if (!p || !u) return;
+                    const extra = extras();
+                    if (u.role === 'teacher') {
+                        const [bio, ...career] = String(p.bioCarreira || '').split(CAREER_MARK);
+                        state.profile = { name: p.nome, formation: p.formacao || '', bio, career: career.join(CAREER_MARK), subjects: csv(p.disciplinasHabilitadasCsv), basePrice: Number(p.valorBaseAula), extraPrice: Number(p.acrescimoPorMateria), photo: extra.photo || '', modality: extra.modality || 'Online e Presencial' };
+                    } else {
+                        state.profile = { name: p.nome, phone: cleanPhone(p.telefone), student: p.nomeAluno || '', year: p.anoEscolar || 1, needs: csv(p.necessidadesCsv), address: extra.address || {} };
                     }
+                    u.name = p.nome || u.name; store.set('banca_user', u);
                 }
-
-                async function loadMyProfileFromApi() {
-                    try {
-                        const profile = await apiFetch('/Perfil/meu');
-                        if (!profile || !state.currentUser) return;
-                        if (state.currentUser.role === 'teacher') {
-                            const existing = state.teachers.find(t => String(t.id) === String(state.currentUser.id) || (t.email && t.email.toLowerCase() === (state.currentUser.email || '').toLowerCase()));
-                            const mapped = {
-                                id: String(state.currentUser.id),
-                                name: profile.nome ?? profile.Nome ?? state.currentUser.name,
-                                email: state.currentUser.email,
-                                photo: profile.photo ?? existing?.photo ?? '',
-                                formation: profile.formacao ?? profile.Formacao ?? 'Pedagogia',
-                                formationDetail: profile.formacao ?? profile.Formacao ?? 'Pedagogia',
-                                bio: profile.bioCarreira ?? profile.BioCarreira ?? '',
-                                career: profile.bioCarreira ?? profile.BioCarreira ?? '',
-                                subjects: profile.disciplinasHabilitadas ?? profile.DisciplinasHabilitadas ?? [],
-                                basePrice: Number(profile.valorBaseAula ?? profile.ValorBaseAula ?? 60),
-                                extraSubjectPrice: Number(profile.acrescimoPorMateria ?? profile.AcrescimoPorMateria ?? 20),
-                                rating: 5.0,
-                                modality: 'Online e presencial',
-                                city: 'Salvador - BA'
-                            };
-                            if (existing) Object.assign(existing, mapped);
-                            else state.teachers.unshift(mapped);
-                        } else if (state.currentUser.role === 'parent') {
-                            const existing = state.parents.find(p => String(p.id) === String(state.currentUser.id) || (p.email && p.email.toLowerCase() === (state.currentUser.email || '').toLowerCase()));
-                            const students = (profile.nomeAluno ?? profile.NomeAluno)
-                                ? [{
-                                    id: 'db-student-1',
-                                    name: profile.nomeAluno ?? profile.NomeAluno,
-                                    year: `${profile.anoEscolar ?? profile.AnoEscolar ?? 1}º ano`,
-                                    improvements: profile.melhorias ?? profile.Melhorias ?? []
-                                }]
-                                : (existing?.students || []);
-                            const mapped = {
-                                id: String(state.currentUser.id),
-                                name: profile.nome ?? profile.Nome ?? state.currentUser.name,
-                                email: state.currentUser.email,
-                                phone: profile.telefone ?? profile.Telefone ?? existing?.phone ?? '',
-                                address: existing?.address || {},
-                                students
-                            };
-                            if (existing) Object.assign(existing, mapped);
-                            else state.parents.unshift(mapped);
-                        }
-                    } catch (_) { }
-                }
-
-                async function loadTeachersFromApi() {
-                    try {
-                        const list = await apiFetch('/Perfil/professores');
-                        if (!Array.isArray(list) || !list.length) return;
-                        state.teachers = list.map(t => ({
-                            id: String(t.id ?? t.usuarioId ?? ''),
-                            name: t.name ?? t.nome ?? 'Professor',
-                            email: String(t.email ?? t.Email ?? '').trim(),
-                            photo: t.photo ?? '',
-                            formation: t.formation ?? t.formacao ?? 'Pedagogia',
-                            formationDetail: t.formationDetail ?? t.formacao ?? 'Pedagogia',
-                            bio: t.bio ?? t.bioCarreira ?? '',
-                            career: t.career ?? t.bioCarreira ?? '',
-                            subjects: Array.isArray(t.subjects) ? t.subjects : (Array.isArray(t.disciplinasHabilitadas) ? t.disciplinasHabilitadas : []),
-                            basePrice: Number(t.basePrice ?? t.valorBaseAula ?? 60),
-                            extraSubjectPrice: Number(t.extraSubjectPrice ?? t.acrescimoPorMateria ?? 20),
-                            rating: Number(t.rating ?? 4.9),
-                            modality: t.modality ?? 'Online e presencial',
-                            city: t.city ?? 'Salvador - BA'
-                        }));
-                    } catch (_) { }
-                }
-
-                async function loadStudentOpportunitiesFromApi() {
-                    const endpoints = ['/Perfil/alunos', '/Responsavel/alunos', '/Oportunidades/alunos'];
-                    for (const ep of endpoints) {
-                        try {
-                            const list = await apiFetch(ep);
-                            if (Array.isArray(list) && list.length) {
-                                state.studentOpportunities = list.map((item, idx) => ({
-                                    id: String(item.id ?? item.Id ?? `opp-${idx}`),
-                                    studentName: item.nomeAluno ?? item.NomeAluno ?? item.name ?? 'Aluno(a)',
-                                    year: item.anoEscolar ? `${item.anoEscolar}º ano` : (item.year || '1º ao 6º ano'),
-                                    parentName: item.responsavelNome ?? item.ResponsavelNome ?? item.parentName ?? 'Responsável',
-                                    parentEmail: item.responsavelEmail ?? item.ResponsavelEmail ?? '',
-                                    parentPhone: item.telefone ?? item.Telefone ?? '',
-                                    city: item.cidade ?? item.Cidade ?? 'Salvador/BA',
-                                    modality: item.modalidade ?? item.Modalidade ?? 'Online e presencial',
-                                    subjects: Array.isArray(item.melhorias ?? item.Melhorias) ? (item.melhorias ?? item.Melhorias) : ['Reforço escolar'],
-                                    description: item.descricao ?? item.Descricao ?? 'Melhoria escolar.'
-                                }));
-                                return;
-                            }
-                        } catch (_) { }
-                    }
-                }
-
-                async function loadBookingsFromApi() {
-                    try {
-                        const bookings = await apiFetch('/Agendamentos/meus');
-                        if (Array.isArray(bookings) && bookings.length) {
-                            const normalized = bookings.map(b => ({
-                                id: String(b.id ?? b.Id ?? ('b' + Date.now())),
-                                teacherId: String(b.teacherId ?? b.professorId ?? b.ProfessorId ?? ''),
-                                teacherName: b.teacherName ?? b.professorNome ?? b.ProfessorNome ?? 'Professor',
-                                parentId: String(b.parentId ?? b.responsavelId ?? b.ResponsavelId ?? ''),
-                                parentEmail: String(b.parentEmail ?? b.responsavelEmail ?? b.ResponsavelEmail ?? '').toLowerCase(),
-                                parentName: b.parentName ?? b.responsavelNome ?? b.ResponsavelNome ?? 'Responsável',
-                                studentName: b.studentName ?? b.alunoNome ?? 'Aluno(a)',
-                                subjects: b.subjects ?? [],
-                                modality: b.modality ?? b.modalidade ?? 'Online',
-                                date: b.date ?? b.data ?? '',
-                                time: b.time ?? b.hora ?? '',
-                                totalPrice: Number(b.totalPrice ?? b.valorBruto ?? b.ValorBruto ?? 0),
-                                commissionFee: Number(b.commissionFee ?? 0),
-                                teacherNet: Number(b.teacherNet ?? b.valorLiquido ?? 0),
-                                status: b.status ?? b.estado ?? b.Estado ?? 'Pendente (Professor)'
-                            }));
-                            const ids = new Set(normalized.map(x => x.id));
-                            state.bookings = [...normalized, ...state.bookings.filter(x => !ids.has(x.id))];
-                        }
-                    } catch (_) { }
-                }
-
-                async function handleAuthSubmit(e) {
-                    e.preventDefault();
-                    if (state.isSubmittingAuth) return;
-
-                    const email = (document.getElementById('auth-email')?.value || '').trim();
-                    const password = document.getElementById('auth-password')?.value || '';
-                    if (!email || !password) return showToast('Informe e-mail e senha.', 'warning');
-                    if (state.blockedEmails.includes(email.toLowerCase())) {
-                        return showToast('Esta conta foi bloqueada pela administração.', 'warning');
-                    }
-
-                    state.isSubmittingAuth = true;
-                    render();
-
-                    try {
-                        if (state.authMode === 'login') {
-                            const data = await apiFetch('/Auth/login', {
-                                method: 'POST',
-                                body: JSON.stringify({ usuario: email, senha: password })
-                            }, { authRequired: false });
-
-                            const auth = normalizeAuthPayload(data, email);
-                            if (!auth.token) throw new Error('Credenciais inválidas.');
-
-                            localStorage.setItem('banca_token', auth.token);
-                            state.currentUser = { role: auth.role, id: auth.id, name: auth.role === 'admin' ? 'Administrador Geral' : auth.name, email: auth.email, token: auth.token };
-
-                            await Promise.all([
-                                loadMyProfileFromApi(),
-                                loadTeachersFromApi(),
-                                loadStudentOpportunitiesFromApi(),
-                                loadBookingsFromApi()
-                            ]);
-
-                            state.activeTab = auth.role === 'admin' ? 'admin' : 'home';
-                            showToast(`Bem-vindo(a), ${state.currentUser.name}!`, 'success');
-                            return;
-                        }
-
-                        const name = (document.getElementById('auth-name')?.value || '').trim();
-                        const confirmPassword = document.getElementById('auth-confirm-password')?.value || '';
-                        if (!name) throw new Error('Informe seu nome completo.');
-                        if (password.length < 6) throw new Error('A senha deve ter pelo menos 6 caracteres.');
-                        if (password !== confirmPassword) throw new Error('As senhas não conferem.');
-
-                        const isTeacher = state.registerRole === 'teacher';
-                        const formation = isTeacher ? (document.getElementById('auth-formation')?.value || 'Pedagogia') : '';
-                        const allowed = FORMATION_SUBJECTS[formation] || ['Português'];
-                        const checked = isTeacher ? Array.from(document.querySelectorAll('input[name="reg-subject"]:checked')).map(c => c.value) : [];
-                        const subjects = checked.length ? checked.filter(s => allowed.includes(s)) : [allowed[0]];
-
-                        const data = await apiFetch('/Auth/cadastro', {
-                            method: 'POST',
-                            body: JSON.stringify({
-                                nome: name, email, senha: password,
-                                perfil: isTeacher ? 'Professor' : 'Responsavel',
-                                formacao: formation,
-                                disciplinasHabilitadas: isTeacher ? subjects.join(', ') : '',
-                                bioCarreira: '', valorBaseAula: isTeacher ? 60 : 0, acrescimoPorMateria: isTeacher ? 20 : 0,
-                                nomeAluno: '', anoEscolar: 1, necessidades: ''
-                            })
-                        }, { authRequired: false });
-
-                        const auth = normalizeAuthPayload(data, email, name);
-                        if (!auth.token) {
-                            state.authMode = 'login';
-                            showToast('Conta criada! Faça login.', 'success');
-                            return;
-                        }
-
-                        localStorage.setItem('banca_token', auth.token);
-                        state.currentUser = { role: auth.role, id: auth.id, name: auth.name, email: auth.email, token: auth.token };
-                        state.activeTab = 'profile';
-                        showToast('Conta criada com sucesso!', 'success');
-                    } catch (err) {
-                        localStorage.removeItem('banca_token');
-                        state.currentUser = null;
-                        showToast(err?.message || 'Falha na autenticação.', 'error');
-                    } finally {
-                        state.isSubmittingAuth = false;
-                        render();
-                    }
-                }
-
-                function openOpportunityModal(oppId) {
-                    const o = state.studentOpportunities.find(x => String(x.id) === String(oppId));
-                    if (!o) return;
-                    openModal(`
-                        <div class="bg-sidebar text-white p-6 rounded-t-2xl flex items-start justify-between">
-                            <div>
-                                <h3 class="text-xl font-bold">${o.studentName} • ${o.year}</h3>
-                                <p class="text-xs text-blue-200 mt-1">Responsável: ${o.parentName} • ${o.city}</p>
-                            </div>
-                            <button onclick="closeModal()" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-                        </div>
-                        <div class="p-6 space-y-4 text-sm">
-                            <p class="text-slate-600">${o.description}</p>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${o.subjects.map(s => `<span class="px-3 py-1 rounded-lg bg-blue-50 text-safira text-xs font-semibold">${s} ✓</span>`).join('')}
-                            </div>
-                            <div class="flex justify-end gap-2 pt-4 border-t border-slate-100">
-                                <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl border text-xs font-semibold">Fechar</button>
-                                <button onclick="proposeBookingToStudent('${o.id}')" class="px-5 py-2.5 rounded-xl bg-safira text-white text-xs font-bold">Propor Agendamento</button>
-                            </div>
-                        </div>
-                    `);
-                }
-
-                function proposeBookingToStudent(oppId) {
-                    const o = state.studentOpportunities.find(x => String(x.id) === String(oppId));
-                    const u = state.currentUser;
-                    if (!o || !u) return;
-
-                    const booking = {
-                        id: 'b' + Date.now().toString().slice(-5),
-                        teacherId: String(u.id),
-                        teacherName: u.name,
-                        parentEmail: (o.parentEmail || '').toLowerCase(),
-                        parentName: o.parentName,
-                        studentName: `${o.studentName} (${o.year})`,
-                        subjects: o.subjects,
-                        modality: o.modality || 'Online',
-                        date: '2026-12-23',
-                        time: '16:00',
-                        totalPrice: 65,
-                        commissionFee: 3.25,
-                        teacherNet: 61.75,
-                        status: 'Aguardando Pagamento'
-                    };
-
-                    state.bookings.unshift(booking);
-                    addHistory(booking.id, u.name, 'Propôs agendamento', `Para ${o.studentName} (${o.parentName})`);
-                    closeModal();
-                    showToast(`Agendamento proposto para ${o.studentName}!`, 'success');
-                    state.activeTab = 'bookings';
-                    render();
-                }
-
-                async function requestBooking(teacherId) {
-                    const u = state.currentUser;
-                    const teacher = state.teachers.find(t => String(t.id) === String(teacherId));
-                    if (!u || !teacher) return;
-
-                    const booking = {
-                        id: 'b' + Date.now().toString().slice(-5),
-                        teacherId: String(teacher.id),
-                        teacherName: teacher.name,
-                        parentId: String(u.id),
-                        parentEmail: (u.email || '').toLowerCase(),
-                        parentName: u.name,
-                        studentName: 'Aluno(a)',
-                        subjects: [teacher.subjects?.[0] || 'Reforço'],
-                        modality: 'Online',
-                        date: '2026-12-23',
-                        time: '16:00',
-                        totalPrice: Number(teacher.basePrice || 60),
-                        commissionFee: +(Number(teacher.basePrice || 60) * state.platformConfig.commissionRate).toFixed(2),
-                        teacherNet: +(Number(teacher.basePrice || 60) * (1 - state.platformConfig.commissionRate)).toFixed(2),
-                        status: 'Pendente (Professor)'
-                    };
-
-                    state.bookings.unshift(booking);
-                    addHistory(booking.id, u.name, 'Solicitou agendamento', `Com ${teacher.name}`);
-                    closeModal();
-                    showToast('Solicitação enviada!', 'success');
-                    state.activeTab = 'bookings';
-                    render();
-                }
-
-                async function saveParentProfile(e) {
-                    e.preventDefault();
-                    const u = state.currentUser;
-                    const parent = state.parents.find(p => String(p.id) === String(u.id) || (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())) || { id: u.id, name: u.name, email: u.email, students: [] };
-                    parent.name = document.getElementById('p-name').value.trim() || parent.name;
-                    parent.phone = document.getElementById('p-phone').value.trim();
-                    parent.address = {
-                        cep: formatCep(document.getElementById('addr-cep').value),
-                        street: document.getElementById('addr-street').value.trim(),
-                        number: document.getElementById('addr-number').value.trim(),
-                        complement: document.getElementById('addr-comp').value.trim(),
-                        neighborhood: document.getElementById('addr-neighborhood').value.trim(),
-                        city: document.getElementById('addr-city').value.trim(),
-                        state: document.getElementById('addr-state').value.trim().toUpperCase()
-                    };
-                    if (!state.parents.some(p => p === parent)) state.parents.unshift(parent);
-                    u.name = parent.name;
-
-                    try {
-                        const firstStudent = parent.students?.[0];
-                        await apiFetch('/Perfil/responsavel', {
-                            method: 'PUT',
-                            body: JSON.stringify({
-                                Nome: parent.name,
-                                Telefone: parent.phone,
-                                NomeAluno: firstStudent?.name || '',
-                                AnoEscolar: parseInt((firstStudent?.year || '1').replace(/\D/g, ''), 10) || 1,
-                                Melhorias: firstStudent?.improvements || []
-                            })
-                        });
-                    } catch (_) { }
-
-                    showToast('Perfil salvo!', 'success');
-                    render();
-                }
-
-                async function addStudent(e) {
-                    e.preventDefault();
-                    const u = state.currentUser;
-                    const parent = state.parents.find(p => String(p.id) === String(u.id) || (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())) || { id: u.id, name: u.name, email: u.email, phone: '', address: {}, students: [] };
-                    const name = (document.getElementById('st-name')?.value || '').trim();
-                    const year = document.getElementById('st-year')?.value || '1º ano';
-                    const desc = (document.getElementById('st-desc')?.value || '').trim();
-                    const improvements = Array.from(document.querySelectorAll('input[name="st-imp"]:checked')).map(c => c.value);
-                    if (!name || !improvements.length) return showToast('Preencha nome e ao menos uma matéria.', 'warning');
-
-                    const newStudent = { id: 'st-' + Date.now(), name, year, improvements, description: desc };
-                    parent.students = [...(parent.students || []), newStudent];
-                    if (!state.parents.some(p => p === parent)) state.parents.unshift(parent);
-
-                    state.studentOpportunities.unshift({
-                        id: 'opp-' + Date.now(),
-                        studentName: name,
-                        year,
-                        parentName: parent.name,
-                        parentEmail: parent.email || '',
-                        parentPhone: parent.phone || '',
-                        city: parent.address?.city ? `${parent.address.city}/${parent.address.state || 'BA'}` : 'Salvador/BA',
-                        modality: 'Online e presencial',
-                        subjects: improvements,
-                        description: desc || 'Melhoria escolar.'
+                async function loadTeachers() {
+                    const list = await apiFetch('/Perfil/professores');
+                    state.teachers = (list || []).map(t => {
+                        const [bio, ...career] = String(t.bio || '').split(CAREER_MARK);
+                        return { id: String(t.id), name: t.name || 'Professor(a)', email: t.email || '', formation: t.formation || '', bio, career: career.join(CAREER_MARK), subjects: csv(t.subjects), basePrice: Number(t.basePrice || 0), extraPrice: Number(t.extraSubjectPrice || 0) };
                     });
-
-                    showToast(`${name} cadastrado(a)!`, 'success');
-                    render();
                 }
-
-                function removeStudent(studentId) {
-                    const u = state.currentUser;
-                    const parent = state.parents.find(p => String(p.id) === String(u.id) || (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase()));
-                    if (!parent) return;
-                    parent.students = (parent.students || []).filter(s => String(s.id) !== String(studentId));
-                    render();
+                function loadOpportunities() {
+                    const map = new Map();
+                    for (const b of state.bookings) {
+                        if (!map.has(b.parentId)) map.set(b.parentId, { id: b.parentId, student: b.student, year: '1º–6º ano', parent: b.parent || 'Responsável', subjects: b.subjects || [] });
+                    }
+                    state.opportunities = [...map.values()];
                 }
-
-                async function saveTeacherProfile(e) {
-                    e.preventDefault();
-                    const u = state.currentUser;
-                    const teacher = state.teachers.find(t => String(t.id) === String(u.id) || (t.email && u.email && t.email.toLowerCase() === u.email.toLowerCase())) || state.teachers[0];
-                    teacher.name = document.getElementById('t-name').value.trim() || teacher.name;
-                    teacher.photo = (document.getElementById('t-photo')?.value || '').trim();
-                    teacher.city = document.getElementById('t-city').value.trim() || 'Salvador - BA';
-                    teacher.formationDetail = document.getElementById('t-formation-detail').value.trim() || teacher.formation;
-                    teacher.bio = document.getElementById('t-bio').value.trim();
-                    teacher.career = document.getElementById('t-career').value.trim();
-                    teacher.basePrice = Number(document.getElementById('t-base-price').value) || teacher.basePrice;
-                    teacher.extraSubjectPrice = Number(document.getElementById('t-extra-price').value) || teacher.extraSubjectPrice;
-                    teacher.modality = document.getElementById('t-modality').value;
-                    const checked = Array.from(document.querySelectorAll('input[name="t-subject"]:checked')).map(c => c.value);
-                    if (checked.length) teacher.subjects = checked;
-                    u.name = teacher.name;
-
+                async function loadBookings() {
+                    const list = await apiFetch('/Agendamentos/meus');
+                    const paidMap = state.paidBookings || {};
+                    state.bookings = (list || []).map(b => {
+                        const id = Number(b.id);
+                        const localPay = paidMap[String(id)];
+                        const paid = Boolean(b.pago || b.pagamentoConfirmado || localPay);
+                        const rawStatus = String(b.estado || '');
+                        const status = (/confirmado/i.test(rawStatus) && !paid) ? 'Aguardando pagamento' : (paid && /confirmado/i.test(rawStatus) ? 'Pago / Confirmado' : rawStatus);
+                        return {
+                            id, teacherId: String(b.professorUsuarioId), teacher: b.professorNome,
+                            parentId: String(b.responsavelUsuarioId), parent: b.responsavelNome, student: b.alunoNome || 'Aluno(a)',
+                            subjects: csv(b.materias), modality: b.modalidade, status, paid,
+                            paymentMethod: localPay?.method || b.formaPagamento || '',
+                            date: b.dataHoraAula, total: Number(b.valorBruto), fee: Number(b.taxaPlataforma), net: Number(b.valorLiquidoProfessor),
+                            createdAt: b.criadoEm,
+                            address: localPay?.address || b.endereco || b.enderecoResponsavel || '',
+                            parentPhone: cleanPhone(b.contato?.telefone), teacherPhone: cleanPhone(b.contatoProfessor?.telefone)
+                        };
+                    });
+                }
+                function loadUsers() { state.users = null; }
+                async function loadMetrics() { try { state.metrics = await apiFetch(`/Admin/metricas?mensalidadePlataforma=${Number(state.config.monthly)}`); } catch (err) { if (err.status !== 404) throw err; } }
+                async function loadAccess() {
                     try {
-                        await apiFetch('/Perfil/professor', {
-                            method: 'PUT',
-                            body: JSON.stringify({
-                                Nome: teacher.name,
-                                Formacao: teacher.formationDetail,
-                                BioCarreira: teacher.bio || teacher.career,
-                                DisciplinasHabilitadas: teacher.subjects,
-                                ValorBaseAula: teacher.basePrice,
-                                AcrescimoPorMateria: teacher.extraSubjectPrice
-                            })
-                        });
-                    } catch (_) { }
+                        state.accessLogs = await apiFetch('/Admin/acessos?limite=10') || [];
+                        if (state.accessLogs.length) {
+                            state.activities = state.accessLogs.map(log => ({ user: log.usuario || log.email || log.nome || 'Usuário', role: roleLabel(log.perfil || log.role || ''), date: dateTime(log.criadoEm || log.dataHora || log.data), action: log.acao || log.evento || 'Realizou acesso na plataforma' }));
+                        }
+                    } catch (err) { if (err.status !== 404) throw err; }
+                }
 
-                    showToast('Alterações públicas salvas!', 'success');
+                async function loadAll() {
+                    state.loading = true; render();
+                    const role = state.currentUser.role;
+                    const jobs = [loadBookings()];
+                    if (role !== 'admin') jobs.push(loadProfile());
+                    if (role !== 'teacher') jobs.push(loadTeachers());
+                    if (role === 'admin') jobs.push(loadMetrics(), loadAccess());
+                    const results = await Promise.allSettled(jobs);
+                    if (role === 'teacher') loadOpportunities();
+                    if (role === 'admin') loadUsers();
+                    state.loading = false;
+                    if (!state.currentUser) return;
+                    const failed = results.find(r => r.status === 'rejected' && r.reason?.status !== 404);
+                    if (failed) showToast(failed.reason?.message || 'Erro ao carregar os dados.', 'error');
                     render();
                 }
 
-                function sendSupportMessage(e) {
-                    e.preventDefault();
-                    const input = document.getElementById('support-input');
-                    const text = (input?.value || '').trim();
-                    if (!text || !state.currentUser) return;
-                    const isAdmin = state.currentUser.role === 'admin';
-                    const targetEmail = (isAdmin ? state.supportTargetEmail : state.currentUser.email || 'usuario@bancaonline.com.br').toLowerCase();
-                    state.supportMessages.push({ id: 'm' + Date.now(), sender: isAdmin ? 'Administração' : state.currentUser.name, role: state.currentUser.role, targetEmail, text, date: new Date().toLocaleString('pt-BR') });
-                    input.value = '';
-                    render();
+                function keepAuth() { state.authForm = { name: val('auth-name'), email: val('auth-email'), password: $('auth-password')?.value || '', confirm: $('auth-confirm')?.value || '' }; if (document.querySelector('input[name="reg-subject"]')) state.registerSubjects = checkedValues('reg-subject'); }
+                function changeAuthMode() { keepAuth(); state.authMode = state.authMode === 'login' ? 'register' : 'login'; render(); }
+                function changeRole(role) { keepAuth(); state.registerRole = role; render(); }
+                function changeFormation(formation) { keepAuth(); state.registerFormation = formation; state.registerSubjects = [...FORMATION_SUBJECTS[formation]]; render(); }
+                async function handleAuthSubmit(e) {
+                    e.preventDefault(); if (state.submitting) return; keepAuth();
+                    const { name, email, password, confirm } = state.authForm;
+                    const isLogin = state.authMode === 'login'; const isTeacher = state.registerRole === 'teacher';
+                    if (!email || !password) return showToast('Preencha e-mail e senha.', 'warning');
+                    if (isLogin && isBlocked(email)) return showToast('Esta conta está bloqueada neste navegador.', 'warning');
+                    if (!isLogin) {
+                        if (name.length < 2) return showToast('Informe seu nome completo.', 'warning');
+                        if (name.length > 100) return showToast('O nome deve ter no máximo 100 caracteres.', 'warning');
+                        if (password.length < 6) return showToast('A senha deve ter pelo menos 6 caracteres.', 'warning');
+                        if (password !== confirm) return showToast('As senhas não conferem.', 'warning');
+                        if (isTeacher && !state.registerSubjects.length) return showToast('Selecione ao menos uma disciplina.', 'warning');
+                    }
+                    state.submitting = true; render();
+                    try {
+                        const body = isLogin ? { usuario: email, senha: password } : { nome: name, email, senha: password, perfil: isTeacher ? 'Professor' : 'Responsavel', formacao: isTeacher ? state.registerFormation : '', disciplinasHabilitadas: isTeacher ? state.registerSubjects.join(', ') : '', bioCarreira: '', valorBaseAula: isTeacher ? 60 : 0, acrescimoPorMateria: isTeacher ? 20 : 0, nomeAluno: '', anoEscolar: 1, necessidades: '' };
+                        const data = await apiFetch(isLogin ? '/Auth/login' : '/Auth/cadastro', { method: 'POST', body: JSON.stringify(body) }, false);
+                        clearData(); startSession(data, email, name); state.authForm = {}; state.submitting = false;
+                        state.activeTab = state.currentUser.role === 'admin' ? 'admin' : isLogin ? 'home' : 'profile';
+                        showToast(isLogin ? `Bem-vindo(a), ${state.currentUser.name}!` : 'Conta criada! Complete seu perfil.', 'success');
+                        await loadAll();
+                    } catch (err) { showToast(err.message || 'Falha na autenticação.', 'error'); }
+                    finally { if (state.submitting) { state.submitting = false; render(); } }
                 }
 
-                function toggleBlockUser(email) {
-                    const norm = String(email || '').toLowerCase();
-                    if (!norm) return;
-                    state.blockedEmails = state.blockedEmails.includes(norm) ? state.blockedEmails.filter(x => x !== norm) : [...state.blockedEmails, norm];
-                    render();
+                function go(tab) {
+                    state.activeTab = tab; state.mobileMenuOpen = false;
+                    if (tab === 'support' && state.currentUser?.role === 'admin') {
+                        const active = (state.supportEmail || '').toLowerCase();
+                        state.supportMessages = state.supportMessages.map(m => m.target === active ? { ...m, unread: false } : m);
+                        store.set('banca_support', state.supportMessages);
+                    }
+                    render(); window.scrollTo(0, 0);
+                }
+                function toggleMenu() { if (window.innerWidth >= 1024) state.sidebarHidden = !state.sidebarHidden; else state.mobileMenuOpen = !state.mobileMenuOpen; render(); }
+                function toggleDarkMode() { state.darkMode = !state.darkMode; store.set('banca_dark_mode', state.darkMode ? 1 : 0); document.body.classList.toggle('dark-mode', state.darkMode); render(); }
+                async function runAction(event, action) {
+                    const button = event?.submitter || event?.currentTarget; if (button) button.disabled = true;
+                    try { await action(); } catch (err) { showToast(err.message || 'Não foi possível concluir.', 'error'); } finally { if (button) button.disabled = false; }
+                }
+                async function lookupCep() {
+                    const digits = val('addr-cep').replace(/\D/g, '');
+                    if (digits.length !== 8) return showToast('Informe um CEP com 8 dígitos.', 'warning');
+                    try {
+                        const data = await (await fetch(`https://viacep.com.br/ws/${digits}/json/`)).json();
+                        if (data.erro) return showToast('CEP não encontrado.', 'warning');
+                        $('addr-street').value = data.logradouro || ''; $('addr-neighborhood').value = data.bairro || ''; $('addr-city').value = data.localidade || ''; $('addr-state').value = data.uf || '';
+                    } catch { showToast('Não foi possível consultar o CEP agora.', 'warning'); }
                 }
 
-                function saveAdminConfig(e) {
-                    e.preventDefault();
-                    state.platformConfig.commissionRate = (Number(document.getElementById('adm-commission').value) || 5) / 100;
-                    state.platformConfig.monthlyPlanPrice = Number(document.getElementById('adm-monthly').value) || 49.90;
-                    state.platformConfig.annualPlanPrice = Number(document.getElementById('adm-annual').value) || 478.80;
-                    showToast('Configurações salvas!', 'success');
-                    render();
-                }
+                function openBooking(kind, id) {
+                    const proposing = kind === 'propose';
+                    const target = (proposing ? state.opportunities : state.teachers).find(x => x.id === String(id));
+                    const teacher = proposing ? state.profile : target;
+                    if (!target || !teacher) return showToast('Não foi possível carregar o perfil.', 'error');
+                    if (!proposing && !state.profile?.student) { showToast('Cadastre o aluno no seu perfil antes de solicitar uma aula.', 'warning'); return go('profile'); }
+                    const subjects = teacher.subjects;
+                    if (!subjects.length) return showToast('Este professor ainda não tem disciplinas habilitadas.', 'warning');
+                    const needs = proposing ? target.subjects : state.profile.needs;
+                    const matches = subjects.filter(s => needs.some(n => sameText(n, s)));
+                    const selected = matches.length ? matches : [subjects[0]];
+                    const d = new Date();
+                    const localDate = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+                    const today = localDate(d); d.setDate(d.getDate() + 1);
 
-                function renderBrandLogo() {
-                    return `
-                        <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-xl bg-laranja text-white flex items-center justify-center shadow-md shrink-0">
-                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    openModal(proposing ? 'Propor agendamento' : 'Solicitar agendamento', `
+                        <p class="muted text-sm mb-4">${proposing ? `${esc(target.student)} • ${esc(target.year)}` : esc(target.name)}</p>
+                        <form onsubmit="submitBooking(event, '${kind}', '${esc(target.id)}')" class="space-y-4">
+                            <div><span class="lbl">Disciplinas</span><div class="flex flex-wrap gap-2">${subjects.map(s => `<label class="check"><input type="checkbox" name="book-subject" value="${esc(s)}" ${selected.includes(s) ? 'checked' : ''} onchange="updatePrice(${teacher.basePrice}, ${teacher.extraPrice})">${esc(s)}</label>`).join('')}</div></div>
+                            <div class="grid sm:grid-cols-3 gap-3">
+                                <label><span class="lbl">Data</span><input id="book-date" type="date" class="inp" required min="${today}" value="${localDate(d)}"></label>
+                                <label><span class="lbl">Horário</span><input id="book-time" type="time" class="inp" required value="16:00"></label>
+                                <label><span class="lbl">Modalidade</span><select id="book-modality" class="inp"><option>Online</option><option>Presencial</option></select></label>
                             </div>
-                            <div>
-                                <div class="text-xl font-extrabold leading-none tracking-tight text-white">
-                                    Banca<span class="text-laranja">Online</span>
+                            <div class="flex justify-between items-center pt-2"><strong id="book-price"></strong><button class="btn btn-blue">Enviar</button></div>
+                        </form>`);
+                    updatePrice(teacher.basePrice, teacher.extraPrice);
+                }
+                function updatePrice(base, extra) { const count = checkedValues('book-subject').length; $('book-price').textContent = `Total: ${money(count ? base + (count - 1) * extra : 0)}`; }
+                function submitBooking(e, kind, id) {
+                    e.preventDefault();
+                    const materias = checkedValues('book-subject'); const when = new Date(`${val('book-date')}T${val('book-time')}`);
+                    if (!materias.length) return showToast('Selecione ao menos uma disciplina.', 'warning');
+                    if (isNaN(when) || when <= new Date()) return showToast('Escolha uma data e um horário futuros.', 'warning');
+                    const body = { materias, modalidade: val('book-modality'), dataHoraAula: when.toISOString() };
+                    body[kind === 'propose' ? 'responsavelUsuarioId' : 'professorUsuarioId'] = Number(id);
+                    return runAction(e, async () => {
+                        await apiFetch(kind === 'propose' ? '/Agendamentos/propor' : '/Agendamentos', { method: 'POST', body: JSON.stringify(body) });
+                        closeModal(); showToast(kind === 'propose' ? 'Proposta enviada!' : 'Solicitação enviada!', 'success');
+                        state.activeTab = 'bookings'; await loadBookings(); loadOpportunities(); render();
+                    });
+                }
+                function respondBooking(e, id, aceitar) {
+                    return runAction(e, async () => {
+                        const payload = JSON.stringify({ aceitar });
+                        const routes = [{ path: `/Agendamentos/${id}/resposta`, method: 'PATCH' }, { path: `/Agendamentos/${id}/responder`, method: 'PATCH' }];
+                        let synced = false;
+                        for (const r of routes) {
+                            try { await apiFetch(r.path, { method: r.method, body: payload }); synced = true; break; }
+                            catch (err) { if (err.status !== 404 && err.status !== 405) throw err; }
+                        }
+                        if (synced) {
+                            await loadBookings(); loadOpportunities();
+                            showToast(aceitar ? 'Agendamento aceito! Aguardando pagamento do responsável.' : 'Agendamento recusado.', 'success');
+                        } else {
+                            const nextStatus = aceitar ? 'Aguardando pagamento' : 'Cancelado';
+                            state.bookings = state.bookings.map(b => b.id === Number(id) ? { ...b, status: nextStatus, paid: false } : b);
+                            showToast(`Estado atualizado na tela para ${nextStatus}.`, 'warning');
+                        }
+                        render();
+                    });
+                }
+
+                function openPaymentModal(id) {
+                    const b = state.bookings.find(x => x.id === Number(id));
+                    if (!b) return;
+                    openModal('Pagamento do Agendamento', `
+                        <div class="space-y-4 text-sm">
+                            <div class="softbox p-4 space-y-1">
+                                <div><strong>Professor(a):</strong> ${esc(b.teacher)}</div>
+                                <div><strong>Aluno(a):</strong> ${esc(b.student)} • ${esc(b.modality)}</div>
+                                <div><strong>Data:</strong> ${dateTime(b.date)}</div>
+                                <div class="pt-2 text-base"><strong>Valor total:</strong> <span class="blue font-bold">${money(b.total)}</span></div>
+                            </div>
+                            <form onsubmit="submitPayment(event, ${b.id})" class="space-y-4">
+                                <label class="block"><span class="lbl">Forma de pagamento</span>
+                                    <select id="pay-method" class="inp">
+                                        <option value="PIX">PIX (liberação imediata)</option>
+                                        <option value="Cartão de Crédito">Cartão de Crédito</option>
+                                        <option value="Boleto">Boleto Bancário</option>
+                                    </select>
+                                </label>
+                                <div class="flex justify-end gap-2 pt-2">
+                                    <button type="button" onclick="closeModal()" class="btn btn-line">Cancelar</button>
+                                    <button class="btn btn-blue">Confirmar pagamento</button>
                                 </div>
-                                <span class="block text-[9px] uppercase tracking-[0.22em] text-slate-300 font-semibold mt-1.5 leading-tight">
-                                    APRENDER<br>TRANSFORMA.
-                                </span>
-                            </div>
-                        </div>
-                    `;
+                            </form>
+                        </div>`);
                 }
+                function submitPayment(e, id) {
+                    e.preventDefault();
+                    const formaPagamento = val('pay-method') || 'PIX';
+                    const addr = formatAddress(state.profile?.address);
+                    return runAction(e, async () => {
+                        let synced = false;
+                        try { await apiFetch(`/Agendamentos/${id}/pagar`, { method: 'POST', body: JSON.stringify({ formaPagamento }) }); synced = true; }
+                        catch (err) { if (err.status !== 404 && err.status !== 405) throw err; }
+
+                        const paidMap = { ...(state.paidBookings || {}) };
+                        paidMap[String(id)] = { method: formaPagamento, address: addr };
+                        state.paidBookings = paidMap;
+                        store.set('banca_paid_bookings', state.paidBookings);
+
+                        if (synced) await loadBookings();
+                        else state.bookings = state.bookings.map(b => b.id === Number(id) ? { ...b, paid: true, paymentMethod: formaPagamento, status: 'Pago / Confirmado', address: b.address || addr } : b);
+                        closeModal();
+                        showToast('Pagamento confirmado! Dados de contato liberados.', 'success');
+                        render();
+                    });
+                }
+
+                function bookingAction(e, id, path, body, method = 'PATCH') {
+                    if (method === 'DELETE' && !confirm('Excluir este agendamento definitivamente?')) return;
+                    return runAction(e, async () => {
+                        await apiFetch(`/Agendamentos/${id}${path}`, { method, ...(body ? { body: JSON.stringify(body) } : {}) });
+                        await loadBookings(); loadOpportunities(); showToast('Agendamento atualizado!', 'success'); render();
+                    });
+                }
+                function showContact(id) {
+                    const b = state.bookings.find(x => x.id === id);
+                    if (!b) return;
+                    const teacherView = state.currentUser.role === 'parent';
+                    const unlocked = Boolean(b.paid || /conclu/i.test(b.status || ''));
+                    const phone = unlocked ? ((teacherView ? b.teacherPhone : b.parentPhone) || state.profile?.phone || 'Não informado') : 'Liberado após pagamento do responsável';
+                    const address = unlocked ? (b.address || (!teacherView ? formatAddress(state.profile?.address) : '') || (b.modality === 'Online' ? 'Aula Online' : 'Endereço não informado')) : 'Liberado após pagamento do responsável';
+
+                    openModal(esc(teacherView ? b.teacher : b.parent), `
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Status:</strong> ${esc(b.status)}${b.paymentMethod ? ` (${esc(b.paymentMethod)})` : ''}</p>
+                            <p><strong>Aluno:</strong> ${esc(b.student)}</p>
+                            <p><strong>Disciplinas:</strong> ${esc(b.subjects.join(', '))}</p>
+                            <p><strong>Data:</strong> ${dateTime(b.date)}</p>
+                            <p><strong>Telefone:</strong> ${esc(phone)}</p>
+                            <p><strong>Endereço:</strong> ${esc(address)}</p>
+                        </div>`);
+                }
+                function showOpportunity(id) {
+                    const o = state.opportunities.find(x => x.id === String(id));
+                    if (!o) return;
+                    openModal(esc(o.parent), `<p class="text-sm mb-3"><strong>Aluno:</strong> ${esc(o.student)} • ${esc(o.year)}</p><div class="flex flex-wrap gap-2 mb-5">${o.subjects.map(s => `<span class="chip chip-blue">${esc(s)}</span>`).join('')}</div><button onclick="openBooking('propose', '${esc(o.id)}')" class="btn btn-blue">Propor Agendamento</button>`);
+                }
+
+                function saveTeacherProfile(e) {
+                    e.preventDefault();
+                    const subjects = checkedValues('t-subject'); const bio = val('t-bio'); const career = val('t-career');
+                    const combined = career ? bio + CAREER_MARK + career : bio;
+                    if (!subjects.length) return showToast('Selecione ao menos uma disciplina.', 'warning');
+                    if (combined.length > 500) return showToast('Biografia e experiência somam mais de 500 caracteres. Reduza o texto.', 'warning');
+                    return runAction(e, async () => {
+                        await apiFetch('/Perfil/professor', { method: 'PUT', body: JSON.stringify({ nome: val('t-name'), formacao: val('t-formation'), bioCarreira: combined, disciplinasHabilitadas: subjects, valorBaseAula: Number(val('t-base')), acrescimoPorMateria: Number(val('t-extra')) }) });
+                        store.set(extrasKey(), { ...extras(), photo: val('t-photo'), modality: val('t-modality') });
+                        await loadProfile(); showToast('Alterações públicas salvas!', 'success'); render();
+                    });
+                }
+                function saveParentProfile(e) {
+                    e.preventDefault();
+                    const student = val('p-student'); const needs = checkedValues('p-need');
+                    if (student && !needs.length) return showToast('Selecione ao menos uma matéria para o aluno.', 'warning');
+                    return runAction(e, async () => {
+                        await apiFetch('/Perfil/responsavel', { method: 'PUT', body: JSON.stringify({ nome: val('p-name'), telefone: val('p-phone'), nomeAluno: student, anoEscolar: Number(val('p-year')), melhorias: needs }) });
+                        store.set(extrasKey(), { ...extras(), address: { cep: val('addr-cep'), street: val('addr-street'), number: val('addr-number'), complement: val('addr-comp'), neighborhood: val('addr-neighborhood'), city: val('addr-city'), state: val('addr-state').toUpperCase() } });
+                        await loadProfile(); showToast('Perfil salvo!', 'success'); render();
+                    });
+                }
+
+                function allUsers() {
+                    if (state.users) return state.users;
+                    return [
+                        { id: 'u1', name: 'Ana Paula Ferreira', email: 'ana.ferreira@email.com', role: 'Responsavel', plan: 'Anual', active: true },
+                        { id: 'u2', name: 'Marcelo Almeida', email: 'marcelo.almeida@email.com', role: 'Responsavel', plan: 'Mensal', active: true },
+                        { id: 'u3', name: 'Profa. Mariana Oliveira', email: 'mariana.oliveira@bancaonline.com.br', role: 'Professor', plan: 'Anual', active: true },
+                        { id: 'u4', name: 'Prof. Ricardo Santos', email: 'ricardo.santos@bancaonline.com.br', role: 'Professor', plan: 'Mensal', active: true },
+                        { id: 'u5', name: 'Profa. Beatriz Lima', email: 'beatriz.lima@bancaonline.com.br', role: 'Professor', plan: 'Mensal', active: true },
+                        { id: 'u6', name: 'Prof. Carlos Eduardo', email: 'carlos.eduardo@bancaonline.com.br', role: 'Professor', plan: 'Gratuito', active: true }
+                    ];
+                }
+                const roleLabel = r => ({ Professor: 'Professor(a)', Responsavel: 'Responsável', Admin: 'Administrador', teacher: 'Professor(a)', parent: 'Responsável' }[r] || r || '—');
+                function editUserModal(id) {
+                    const x = allUsers().find(u => u.id === String(id)); if (!x) return;
+                    openModal(`Editar Perfil • ${esc(x.name)}`, `<form onsubmit="saveUserEdit(event, '${esc(x.id)}')" class="space-y-4"><label class="block"><span class="lbl">Nome</span><input id="eu-name" class="inp" required value="${esc(x.name)}"></label><label class="block"><span class="lbl">E-mail</span><input id="eu-email" type="email" class="inp" required value="${esc(x.email || '')}"></label><label class="block"><span class="lbl">Plano</span><select id="eu-plan" class="inp"><option ${x.plan === 'Gratuito' ? 'selected' : ''}>Gratuito</option><option ${x.plan === 'Mensal' ? 'selected' : ''}>Mensal</option><option ${x.plan === 'Anual' ? 'selected' : ''}>Anual</option></select></label><div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal()" class="btn btn-line">Cancelar</button><button class="btn btn-navy">Salvar</button></div></form>`);
+                }
+                function saveUserEdit(e, id) { e.preventDefault(); state.users = allUsers().map(u => u.id === String(id) ? { ...u, name: val('eu-name'), email: val('eu-email'), plan: val('eu-plan') } : u); closeModal(); showToast('Perfil do usuário atualizado!', 'success'); render(); }
+                function toggleBlock(id) { const email = String(allUsers().find(u => u.id === String(id))?.email || '').toLowerCase(); if (!email) return showToast('E-mail do usuário não disponível.', 'warning'); state.blocked = isBlocked(email) ? state.blocked.filter(x => x !== email) : [...state.blocked, email]; store.set('banca_blocked', state.blocked); showToast('Alteração válida somente neste navegador.', 'warning'); render(); }
+                function saveConfig(e) { e.preventDefault(); const commission = Number($('cfg-commission')?.value ?? state.config.commission ?? 5); state.config = { ...state.config, commission, monthly: Number(val('cfg-monthly')), annual: Number(val('cfg-annual')) }; store.set('banca_config', state.config); return runAction(e, async () => { await loadMetrics(); showToast('Configurações financeiras salvas!', 'success'); render(); }); }
+                function sendSupport(e) { e.preventDefault(); const text = val('support-input'); if (!text || !state.currentUser) return; const isAdmin = state.currentUser.role === 'admin'; const target = (isAdmin ? state.supportEmail : state.currentUser.email).toLowerCase(); state.supportMessages.push({ id: Date.now(), sender: isAdmin ? 'Administração' : state.currentUser.name, role: isAdmin ? 'Admin' : roleLabel(state.currentUser.role), target, text, date: new Date().toLocaleString('pt-BR'), unread: false }); store.set('banca_support', state.supportMessages); $('support-input').value = ''; render(); }
 
                 function renderAuth() {
-                    const isLogin = state.authMode === 'login';
-                    const allowedSubjects = FORMATION_SUBJECTS[state.registerFormation] || [];
-                    return `
-                        <div class="min-h-screen flex flex-col lg:flex-row bg-white">
-                            <div class="lg:w-1/2 bg-gradient-to-br from-[#0B2239] via-[#0F3165] to-[#1D4ED8] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
-                                <div>${renderBrandLogo()}</div>
-                                <div class="my-12 max-w-lg">
-                                    <span class="block text-[11px] uppercase tracking-[0.22em] font-bold text-[#F59E0B] mb-4">Educação que aproxima</span>
-                                    <h2 class="text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight mb-6">
-                                        Conectando pais e professores do <span class="text-[#F59E0B]">1º ao 6º ano.</span>
-                                    </h2>
-                                    <p class="text-blue-100/90 text-base leading-relaxed">Aulas particulares com foco em evolução real.</p>
-                                </div>
-                                <div class="text-xs text-blue-200/80">© 2026 Banca Online</div>
-                            </div>
-
-                            <div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-10 bg-fundo">
-                                <div class="w-full max-w-md bg-superficie rounded-3xl shadow-card border border-slate-200 p-8 sm:p-10 fade-in">
-                                    <h3 class="text-2xl font-extrabold text-brasao text-center mb-6">${isLogin ? 'Entrar na plataforma' : 'Criar conta'}</h3>
-                                    <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
-                                        ${!isLogin ? `
-                                            <input id="auth-name" type="text" required placeholder="Nome completo" class="w-full px-4 py-3 rounded-xl border text-sm">
-                                            <select onchange="state.registerRole = this.value; render();" class="w-full px-4 py-3 rounded-xl border text-sm">
-                                                <option value="parent" ${state.registerRole === 'parent' ? 'selected' : ''}>Responsável (Pai/Mãe)</option>
-                                                <option value="teacher" ${state.registerRole === 'teacher' ? 'selected' : ''}>Professor(a)</option>
-                                            </select>
-                                            ${state.registerRole === 'teacher' ? `
-                                                <select id="auth-formation" onchange="state.registerFormation = this.value; render();" class="w-full px-4 py-3 rounded-xl border text-sm">
-                                                    ${Object.keys(FORMATION_SUBJECTS).map(f => `<option value="${f}">${f}</option>`).join('')}
-                                                </select>
-                                                <div class="flex flex-wrap gap-1.5">
-                                                    ${allowedSubjects.map(s => `<label class="text-xs px-2.5 py-1 rounded-lg border cursor-pointer"><input type="checkbox" name="reg-subject" value="${s}" checked> ${s}</label>`).join('')}
-                                                </div>
-                                            ` : ''}
-                                        ` : ''}
-                                        <input id="auth-email" type="email" required placeholder="seu@email.com" class="w-full px-4 py-3 rounded-xl border text-sm">
-                                        <input id="auth-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border text-sm">
-                                        ${!isLogin ? `<input id="auth-confirm-password" type="password" required placeholder="Confirmar senha" class="w-full px-4 py-3 rounded-xl border text-sm">` : ''}
-                                        <button type="submit" ${state.isSubmittingAuth ? 'disabled' : ''} class="w-full py-3.5 rounded-xl bg-safira text-white font-bold text-sm hover:bg-brasao transition">
-                                            ${state.isSubmittingAuth ? 'Aguarde...' : (isLogin ? 'Entrar' : 'Cadastrar')}
-                                        </button>
-                                    </form>
-                                    <button type="button" onclick="state.authMode = state.authMode === 'login' ? 'register' : 'login'; render();" class="w-full mt-5 text-xs text-safira font-semibold hover:underline">
-                                        ${isLogin ? 'Ainda não tem conta? Criar conta' : 'Já tenho conta'}
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    `;
+                    const isLogin = state.authMode === 'login'; const isTeacher = state.registerRole === 'teacher'; const allowed = FORMATION_SUBJECTS[state.registerFormation] || []; const f = state.authForm;
+                    return `<div class="min-h-screen flex flex-col lg:flex-row"><div class="lg:w-1/2 p-8 sm:p-14 flex flex-col justify-between text-white" style="background:linear-gradient(135deg,#0B2239,#0F3165,#1D4ED8)"><div class="flex items-center gap-3"><div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background:#D97706">${icon('graduation-cap', 'w-6 h-6 text-white')}</div><div><div class="text-xl font-extrabold leading-none">Banca<span style="color:#F59E0B">Online</span></div><div class="text-[9px] uppercase tracking-[0.2em] opacity-80 mt-1">Aprender transforma</div></div></div><div class="my-12 max-w-lg"><p class="text-[11px] font-bold uppercase tracking-[0.2em] mb-3" style="color:#F59E0B">Educação que aproxima</p><h1 class="text-4xl sm:text-5xl font-extrabold leading-tight text-white mb-5">Conectando pais e professores do <span style="color:#F59E0B">1º ao 6º ano.</span></h1><p class="text-sm opacity-90 leading-relaxed">Aulas particulares online ou presenciais com acompanhamento real do desenvolvimento escolar.</p></div><div class="text-xs opacity-70">© 2026 Banca Online</div></div><div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-10"><div class="card w-full max-w-md p-8 fade-in"><h2 class="text-2xl text-center mb-2">${isLogin ? 'Entrar na plataforma' : 'Criar conta'}</h2><p class="muted text-sm text-center mb-6">${isLogin ? 'Informe seu e-mail e senha' : 'Preencha seus dados para começar'}</p><form onsubmit="handleAuthSubmit(event)" class="space-y-4">${!isLogin ? `<div><label class="lbl">Nome completo</label><input id="auth-name" class="inp" required value="${esc(f.name || '')}" placeholder="Seu nome completo"></div><div><label class="lbl">Perfil</label><select class="inp" onchange="changeRole(this.value)"><option value="parent" ${!isTeacher ? 'selected' : ''}>Responsável (Pai/Mãe)</option><option value="teacher" ${isTeacher ? 'selected' : ''}>Professor(a)</option></select></div>${isTeacher ? `<div><label class="lbl">Formação</label><select class="inp" onchange="changeFormation(this.value)">${Object.keys(FORMATION_SUBJECTS).map(x => `<option value="${esc(x)}" ${state.registerFormation === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div><div><span class="lbl">Disciplinas</span><div class="flex flex-wrap gap-2">${allowed.map(s => `<label class="check"><input type="checkbox" name="reg-subject" value="${esc(s)}" ${state.registerSubjects.includes(s) ? 'checked' : ''}>${esc(s)}</label>`).join('')}</div></div>` : ''}` : ''}<div><label class="lbl">E-mail</label><input id="auth-email" type="email" class="inp" required value="${esc(f.email || '')}" placeholder="seu@email.com"></div><div><label class="lbl">Senha</label><input id="auth-password" type="password" class="inp" required value="${esc(f.password || '')}" placeholder="••••••••"></div>${!isLogin ? `<div><label class="lbl">Confirmar senha</label><input id="auth-confirm" type="password" class="inp" required value="${esc(f.confirm || '')}" placeholder="••••••••"></div>` : ''}<button class="btn btn-blue w-full" ${state.submitting ? 'disabled' : ''}>${state.submitting ? 'Aguarde...' : (isLogin ? 'Entrar' : 'Cadastrar')}</button></form><button type="button" onclick="changeAuthMode()" class="w-full mt-5 text-xs font-semibold blue">${isLogin ? 'Ainda não tem conta? Criar conta' : 'Já tenho conta'}</button></div></div></div>`;
                 }
-
                 function renderSidebar() {
-                    const u = state.currentUser;
-                    const roleTitle = u.role === 'admin' ? 'Painel administrativo' : u.role === 'teacher' ? 'Área do professor' : 'Área do responsável';
-                    const navPrincipal = u.role === 'admin'
-                        ? [
-                            { id: 'admin', label: 'Painel admin', icon: 'shield-check' },
-                            { id: 'home', label: 'Oportunidades', icon: 'search' },
-                            { id: 'bookings', label: 'Agendamentos', icon: 'calendar' },
-                            { id: 'history', label: 'Histórico', icon: 'history' },
-                            { id: 'plans', label: 'Planos e benefícios', icon: 'crown' }
-                        ]
-                        : [
-                            { id: 'home', label: 'Oportunidades', icon: 'search' },
-                            { id: 'bookings', label: 'Agendamentos', icon: 'calendar' },
-                            { id: 'history', label: 'Histórico', icon: 'history' },
-                            { id: 'plans', label: 'Planos e benefícios', icon: 'crown' }
-                        ];
-
-                    return `
-                        <aside class="${state.mobileMenuOpen ? 'flex fixed inset-y-0 left-0 z-40' : 'hidden lg:flex lg:sticky lg:top-0'} w-64 h-screen bg-sidebar text-slate-300 flex-col justify-between shrink-0 border-r border-white/10">
-                            <div class="flex-1 overflow-y-auto sidebar-scroll p-5 space-y-6">
-                                <div class="flex items-center justify-between">
-                                    <div class="cursor-pointer" onclick="state.activeTab='${u.role === 'admin' ? 'admin' : 'home'}'; render();">${renderBrandLogo()}</div>
-                                    <button onclick="state.mobileMenuOpen=false; render();" class="lg:hidden text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button>
-                                </div>
-
-                                <div class="px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/[0.03] flex items-center gap-2.5 text-xs font-medium text-slate-100">
-                                    <i data-lucide="users" class="w-4 h-4 text-laranja"></i>
-                                    <span>${roleTitle}</span>
-                                </div>
-
-                                <div>
-                                    <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-slate-400 px-3 mb-2">PRINCIPAL</div>
-                                    <nav class="space-y-1">
-                                        ${navPrincipal.map(item => `
-                                            <button onclick="state.activeTab='${item.id}'; state.mobileMenuOpen=false; render();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] transition ${state.activeTab === item.id ? 'sidebar-active' : 'hover:bg-white/5 text-slate-300'}">
-                                                <span class="flex items-center gap-3">
-                                                    <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
-                                                    <span>${item.label}</span>
-                                                </span>
-                                                ${state.activeTab === item.id ? '<span class="w-1.5 h-1.5 rounded-full bg-laranja"></span>' : ''}
-                                            </button>
-                                        `).join('')}
-                                    </nav>
-                                </div>
-
-                                <div>
-                                    <div class="text-[10px] uppercase tracking-[0.16em] font-semibold text-slate-400 px-3 mb-2">SUA CONTA</div>
-                                    <nav class="space-y-1">
-                                        <button onclick="state.activeTab='profile'; state.mobileMenuOpen=false; render();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition ${state.activeTab === 'profile' ? 'sidebar-active' : 'hover:bg-white/5 text-slate-300'}">
-                                            <i data-lucide="user-circle" class="w-4 h-4"></i><span>Meu perfil</span>
-                                        </button>
-                                        <button onclick="state.activeTab='support'; state.mobileMenuOpen=false; render();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition ${state.activeTab === 'support' ? 'sidebar-active' : 'hover:bg-white/5 text-slate-300'}">
-                                            <i data-lucide="message-square" class="w-4 h-4"></i><span>Ajuda e suporte</span>
-                                        </button>
-                                        <button onclick="toggleDarkModeFromSwitch()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] hover:bg-white/5 text-slate-300 transition">
-                                            <i data-lucide="${state.darkMode ? 'sun' : 'moon'}" class="w-4 h-4"></i><span>${state.darkMode ? 'Modo claro' : 'Modo noturno'}</span>
-                                        </button>
-                                    </nav>
-                                </div>
-
-                                <div class="p-4 rounded-2xl border border-white/10 bg-white/[0.03] space-y-2">
-                                    <i data-lucide="book-open" class="w-5 h-5 text-laranja"></i>
-                                    <div class="text-sm font-bold text-white leading-snug">Uma pequena ajuda.<br>Uma grande diferença.</div>
-                                    <p class="text-[11px] text-slate-400 leading-relaxed">O próximo passo na educação do seu filho começa aqui.</p>
-                                    <button onclick="state.activeTab='plans'; render();" class="text-xs font-semibold text-laranja hover:underline">Conheça nossos planos →</button>
-                                </div>
-                            </div>
-
-                            <div class="p-4 border-t border-white/10 flex items-center justify-between gap-2 shrink-0">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <div class="w-9 h-9 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center shrink-0">${getInitials(u.name)}</div>
-                                    <div class="min-w-0">
-                                        <div class="text-xs font-semibold text-white truncate">${u.name}</div>
-                                        <button onclick="logoutSession()" class="text-[11px] text-slate-400 hover:text-red-400">Sair da conta</button>
-                                    </div>
-                                </div>
-                                <button onclick="logoutSession()" class="p-1.5 text-slate-400 hover:text-white"><i data-lucide="log-out" class="w-4 h-4"></i></button>
-                            </div>
-                        </aside>
-                    `;
+                    const u = state.currentUser; const roleTitle = u.role === 'admin' ? 'Administração' : u.role === 'teacher' ? 'Área do professor' : 'Área do responsável';
+                    const navItems = u.role === 'admin' ? [['admin', 'bar-chart-2', 'Visão geral'], ['admin_users', 'users', 'Usuários'], ['bookings', 'calendar', 'Agendamentos'], ['support', 'message-square', 'Suporte / Chat'], ['admin_config', 'sliders-horizontal', 'Configurações']] : [['home', 'search', u.role === 'teacher' ? 'Oportunidades' : 'Encontrar professores'], ['bookings', 'calendar', 'Agendamentos'], ['plans', 'crown', 'Planos e benefícios']];
+                    const cls = state.mobileMenuOpen ? 'flex fixed inset-y-0 left-0 z-40' : (state.sidebarHidden ? 'hidden' : 'hidden lg:flex lg:sticky lg:top-0');
+                    return `<aside class="sidebar side-scroll ${cls} w-64 h-screen flex-col justify-between shrink-0 p-5"><div class="space-y-6"><div class="flex items-center justify-between"><div class="flex items-center gap-3 cursor-pointer" onclick="go('${u.role === 'admin' ? 'admin' : 'home'}')"><div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#E67A00">${icon('graduation-cap', 'w-5 h-5 text-white')}</div><div><div class="text-lg font-extrabold text-white leading-none">Banca<span style="color:#E67A00">Online</span></div><div class="text-[9px] uppercase tracking-[0.2em] text-slate-300 mt-1">Aprender transforma</div></div></div><button onclick="state.mobileMenuOpen=false; render();" class="lg:hidden">${icon('x', 'w-5 h-5')}</button></div><div class="px-3 py-2.5 rounded-xl border border-white/15 bg-white/5 flex items-center gap-2 text-xs font-medium text-white">${icon('users', 'w-4 h-4 text-[#E67A00]')}<span>${roleTitle}</span></div><div><div class="nav-title">PRINCIPAL</div><nav class="space-y-1">${navItems.map(([id, ic, label]) => `<button onclick="go('${id}')" class="nav ${state.activeTab === id ? 'active' : ''}">${icon(ic)}<span>${label}</span></button>`).join('')}</nav></div><div><div class="nav-title">SUA CONTA</div><nav class="space-y-1"><button onclick="go('profile')" class="nav ${state.activeTab === 'profile' ? 'active' : ''}">${icon('user-circle')}<span>Meu perfil</span></button><button onclick="toggleDarkMode()" class="nav">${icon(state.darkMode ? 'sun' : 'moon')}<span>${state.darkMode ? 'Modo claro' : 'Modo noturno'}</span></button></nav></div></div><div class="pt-4 mt-6 border-t border-white/10 flex items-center justify-between gap-2"><div class="flex items-center gap-2.5 min-w-0"><div class="w-9 h-9 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center shrink-0">${initials(u.name)}</div><div class="min-w-0"><div class="text-xs font-semibold text-white truncate">${esc(u.name)}</div><button onclick="logoutSession()" class="text-[11px] text-slate-300 hover:text-red-300">Sair da conta</button></div></div><button onclick="logoutSession()" aria-label="Sair">${icon('log-out')}</button></div></aside>`;
                 }
-
                 function renderTopBar() {
-                    const labels = {
-                        admin: 'Painel admin',
-                        home: 'Oportunidades',
-                        bookings: 'Agendamentos',
-                        history: 'Histórico',
-                        plans: 'Planos e benefícios',
-                        profile: 'Meu perfil',
-                        support: 'Ajuda e suporte'
-                    };
-                    return `
-                        <header class="sticky top-0 z-20 bg-superficie border-b border-slate-200">
-                            <div class="h-16 px-5 sm:px-8 flex items-center justify-between">
-                                <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
-                                    <span class="hidden sm:inline">Sua jornada de aprendizado</span>
-                                    <span class="hidden sm:inline text-slate-300">/</span>
-                                    <span class="font-semibold text-brasao">${labels[state.activeTab] || 'Oportunidades'}</span>
-                                </div>
-                                <div class="flex items-center gap-4">
-                                    <span class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-500">
-                                        <i data-lucide="graduation-cap" class="w-4 h-4 text-brasao"></i> 1º ao 6º ano
-                                    </span>
-                                    <button onclick="state.activeTab='profile'; render();" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brasao hover:text-safira">
-                                        <span>Minha conta</span>
-                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                                    </button>
-                                    <button onclick="state.mobileMenuOpen = !state.mobileMenuOpen; render();" class="p-2 rounded-xl border border-slate-200 text-brasao lg:hidden">
-                                        <i data-lucide="menu" class="w-4 h-4"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="bg-[#F1F5F9] border-t border-slate-200/80 py-2 px-4 text-center text-[11px] text-slate-500">
-                                Demonstração - Dados ilustrativos. Alterações valem apenas nesta visita; nenhum pagamento é realizado.
-                            </div>
-                        </header>
-                    `;
+                    const titles = { admin: 'Visão geral', admin_users: 'Usuários', admin_config: 'Configurações', home: state.currentUser.role === 'teacher' ? 'Oportunidades' : 'Professores', bookings: 'Agendamentos', plans: 'Planos e benefícios', profile: 'Meu perfil', support: 'Suporte / Chat' };
+                    return `<header class="sticky top-0 z-20 card rounded-none border-x-0 border-t-0 px-5 sm:px-8 h-16 flex items-center justify-between"><div class="flex items-center gap-3"><button onclick="toggleMenu()" class="btn btn-line px-2.5 py-2" aria-label="Menu">${icon('menu')}</button><div class="text-sm"><span class="muted hidden sm:inline">Sua jornada de aprendizado / </span><strong>${titles[state.activeTab] || 'Início'}</strong></div></div><div class="flex items-center gap-4"><span class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-500">${icon('graduation-cap', 'w-4 h-4')} 1º ao 6º ano</span><button onclick="go('profile')" class="inline-flex items-center gap-1.5 text-xs font-semibold">Minha conta ${icon('arrow-right', 'w-3.5 h-3.5')}</button></div></header>`;
                 }
-
-                function renderTeacherOpportunities() {
-                    const u = state.currentUser;
-                    const teacher = state.teachers.find(t => String(t.id) === String(u.id) || (t.email && u.email && t.email.toLowerCase() === u.email.toLowerCase())) || state.teachers[0];
-                    const subjects = teacher?.subjects?.length ? teacher.subjects : ['Português', 'Matemática', 'Leitura & Interpretação'];
-
-                    return `
-                        <div class="space-y-6 fade-in">
-                            <div class="rounded-3xl bg-gradient-to-r from-[#091E42] via-[#10347A] to-[#1D4ED8] text-white p-7 sm:p-9 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-6">
-                                <div class="space-y-2.5">
-                                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] font-semibold">Área do Professor</span>
-                                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Oportunidades • Pais & Alunos</h1>
-                                    <p class="text-xs sm:text-sm text-blue-100/90">
-                                        Suas matérias habilitadas: <strong class="text-white">${subjects.join(', ')}.</strong>
-                                    </p>
-                                </div>
-                                <button onclick="state.activeTab='profile'; render();" class="px-5 py-3 rounded-xl bg-laranja hover:bg-[#cc6c00] text-white font-semibold text-xs sm:text-sm transition shrink-0 shadow-md">
-                                    Editar Perfil & Carreira
-                                </button>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                ${state.studentOpportunities.map((o, idx) => `
-                                    <div class="bg-superficie rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between space-y-5">
-                                        <div class="space-y-4">
-                                            <div class="flex items-start justify-between gap-3">
-                                                <div class="flex items-center gap-3.5 min-w-0">
-                                                    <div class="w-12 h-12 rounded-2xl ${AVATAR_TONES[idx % AVATAR_TONES.length]} font-bold text-sm flex items-center justify-center shrink-0">
-                                                        ${getInitials(o.parentName)}
-                                                    </div>
-                                                    <div class="min-w-0">
-                                                        <h3 class="font-bold text-brasao text-base truncate">
-                                                            ${o.studentName} <span class="text-safira font-semibold">• ${o.year}</span>
-                                                        </h3>
-                                                        <p class="text-xs text-slate-500 truncate">Responsável: ${o.parentName} • ${o.city}</p>
-                                                    </div>
-                                                </div>
-                                                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold shrink-0">
-                                                    Compatível
-                                                </span>
-                                            </div>
-
-                                            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 text-xs text-slate-600">
-                                                ${o.description}
-                                            </div>
-
-                                            <div class="flex flex-wrap gap-2">
-                                                ${o.subjects.map(s => `<span class="px-3 py-1 rounded-lg bg-blue-50 text-safira text-xs font-semibold">${s} ✓</span>`).join('')}
-                                            </div>
-                                        </div>
-
-                                        <div class="flex items-center justify-end gap-2.5 pt-2">
-                                            <button onclick="openOpportunityModal('${o.id}')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-brasao hover:bg-slate-50 transition">
-                                                Ver Perfil do Responsável
-                                            </button>
-                                            <button onclick="proposeBookingToStudent('${o.id}')" class="px-4 py-2.5 rounded-xl bg-safira hover:bg-brasao text-white text-xs font-semibold transition">
-                                                Propor Agendamento
-                                            </button>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `;
+                function renderHeroBanner() {
+                    return `<div class="card p-7 sm:p-9 text-white flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden" style="background:linear-gradient(90deg,#061D3E,#0B3270,#1D4ED8)"><div class="max-w-lg space-y-3"><div class="text-[11px] font-bold uppercase tracking-[0.2em]" style="color:#F59E0B">Reforço do 1º ao 6º ano</div><h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">Mais confiança hoje.<br>Mais possibilidades amanhã.</h2><p class="text-sm opacity-90 leading-relaxed">Aulas online ou presenciais com professores que transformam dificuldades em novas conquistas.</p><div class="flex flex-wrap gap-5 pt-2 text-xs font-semibold opacity-95"><span>✓ Ensino personalizado</span><span>✓ Educadores qualificados</span></div></div></div>`;
                 }
-
-                function renderAdminDashboard() {
-                    const totalCommission = state.bookings.reduce((acc, b) => acc + Number(b.commissionFee || (b.totalPrice * state.platformConfig.commissionRate)), 0);
-                    const allUsers = [
-                        ...state.teachers.map(t => ({ name: t.name, email: t.email || 'sem-email', role: 'Professor' })),
-                        ...state.parents.map(p => ({ name: p.name, email: p.email || 'sem-email', role: 'Responsável' }))
-                    ];
-                    return `
-                        <div class="space-y-6 fade-in">
-                            <h1 class="text-3xl font-extrabold text-brasao">Painel de Controle</h1>
-                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                                <div class="bg-superficie p-5 rounded-2xl border"><div class="text-xs text-slate-500">Visitas</div><div class="text-2xl font-extrabold text-brasao mt-1">${state.platformConfig.totalVisits}</div></div>
-                                <div class="bg-superficie p-5 rounded-2xl border"><div class="text-xs text-slate-500">Professores</div><div class="text-2xl font-extrabold text-safira mt-1">${state.teachers.length}</div></div>
-                                <div class="bg-superficie p-5 rounded-2xl border"><div class="text-xs text-slate-500">Agendamentos</div><div class="text-2xl font-extrabold text-brasao mt-1">${state.bookings.length}</div></div>
-                                <div class="bg-superficie p-5 rounded-2xl border"><div class="text-xs text-slate-500">Comissão</div><div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatCurrency(totalCommission)}</div></div>
-                            </div>
-                            <div class="grid lg:grid-cols-12 gap-6">
-                                <div class="lg:col-span-7 bg-superficie p-6 rounded-2xl border space-y-3">
-                                    <h2 class="font-bold text-brasao">Gestão de Usuários</h2>
-                                    ${allUsers.map(usr => {
-                                        const blocked = state.blockedEmails.includes(String(usr.email).toLowerCase());
-                                        return `<div class="p-3 rounded-xl border flex justify-between items-center text-sm"><div><strong>${usr.name}</strong> <span class="text-xs text-slate-500">(${usr.role})</span></div><button onclick="toggleBlockUser('${usr.email}')" class="px-3 py-1 rounded-lg text-xs font-bold ${blocked ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-red-600'}">${blocked ? 'Desbloquear' : 'Bloquear'}</button></div>`;
-                                    }).join('')}
-                                </div>
-                                <form onsubmit="saveAdminConfig(event)" class="lg:col-span-5 bg-superficie p-6 rounded-2xl border space-y-3">
-                                    <h2 class="font-bold text-brasao">Taxas e Planos</h2>
-                                    <input id="adm-commission" type="number" step="0.1" value="${(state.platformConfig.commissionRate * 100).toFixed(1)}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                    <input id="adm-monthly" type="number" step="0.01" value="${state.platformConfig.monthlyPlanPrice}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                    <input id="adm-annual" type="number" step="0.01" value="${state.platformConfig.annualPlanPrice}" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                                    <button class="w-full py-3 rounded-xl bg-safira text-white font-bold text-sm">Salvar configurações</button>
-                                </form>
-                            </div>
-                        </div>
-                    `;
+                function renderHome() {
+                    const u = state.currentUser; const q = state.search.trim().toLowerCase();
+                    if (u.role === 'teacher') {
+                        const subjects = state.profile?.subjects || []; const onlyCompatible = state.teacherOnlyCompatible ?? false;
+                        const opps = state.opportunities.filter(o => (!q || `${o.student} ${o.year} ${o.parent} ${o.subjects.join(' ')}`.toLowerCase().includes(q)) && (!onlyCompatible || !subjects.length || o.subjects.some(s => subjects.some(ts => sameText(ts, s)))));
+                        return `<div class="space-y-6 fade-in"><div class="card p-7 text-white flex flex-col md:flex-row md:items-center justify-between gap-5" style="background:linear-gradient(90deg,#091E42,#10347A,#1D4ED8)"><div><span class="chip" style="background:rgba(255,255,255,.12);color:#FCD34D;border:0">Área do Professor</span><h1 class="text-2xl sm:text-3xl text-white mt-2">Oportunidades • Pais & Alunos</h1><p class="text-sm opacity-90 mt-1">Suas matérias habilitadas: <strong>${esc(subjects.join(', ') || 'Não definidas')}</strong></p></div><button onclick="go('profile')" class="btn btn-orange shrink-0">Editar Perfil & Carreira</button></div><div class="flex flex-wrap items-center gap-3"><input class="inp flex-1 min-w-[220px]" placeholder="Buscar aluno, responsável ou matéria..." value="${esc(state.search)}" oninput="state.search=this.value; render();"><label class="check"><input type="checkbox" ${onlyCompatible ? 'checked' : ''} onchange="state.teacherOnlyCompatible=this.checked; render();"><span>Apenas compatíveis</span></label></div><div class="grid md:grid-cols-2 gap-5">${opps.length ? opps.map(o => { const isCompat = !subjects.length || o.subjects.some(s => subjects.some(ts => sameText(ts, s))); return `<div class="card p-5 space-y-4"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-2xl chip-blue flex items-center justify-center font-bold text-sm shrink-0">${initials(o.parent)}</div><div class="min-w-0"><h3 class="text-base truncate">${esc(o.student)} <span class="blue">• ${esc(o.year)}</span></h3><p class="muted text-xs truncate">Responsável: ${esc(o.parent)}</p></div></div><span class="chip ${isCompat ? 'chip-green' : ''}">${isCompat ? 'Compatível' : 'Outras matérias'}</span></div><div class="flex flex-wrap gap-2">${o.subjects.map(s => `<span class="chip chip-blue">${esc(s)} ✓</span>`).join('')}</div><div class="flex justify-end gap-2"><button onclick="showOpportunity('${esc(o.id)}')" class="btn btn-line">Ver Perfil</button><button onclick="openBooking('propose','${esc(o.id)}')" class="btn btn-blue">Propor Agendamento</button></div></div>`; }).join('') : `<div class="card p-8 text-center muted md:col-span-2">Nenhum aluno disponível no momento.</div>`}</div></div>`;
+                    }
+                    const subjFilter = state.subjectFilter || 'Todas'; const sortBy = state.teacherSort || 'recommended';
+                    let list = state.teachers.filter(t => (!q || `${t.name} ${t.formation} ${t.bio} ${t.subjects.join(' ')}`.toLowerCase().includes(q)) && (subjFilter === 'Todas' || t.subjects.some(s => sameText(s, subjFilter))));
+                    if (sortBy === 'price_asc') list = [...list].sort((a, b) => a.basePrice - b.basePrice);
+                    if (sortBy === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+                    return `<div class="space-y-7 fade-in"><div class="flex flex-wrap justify-between items-end gap-4"><div><div class="text-[11px] font-bold uppercase tracking-[0.2em] blue mb-2">Cada criança, um novo potencial</div><h1 class="text-3xl sm:text-4xl leading-tight">Aprender fica melhor com<br>o professor <span class="blue">certo.</span></h1><p class="muted text-sm mt-2">Encontre quem vai ajudar seu filho a ir mais longe, no ritmo dele.</p></div><button onclick="go('profile')" class="btn btn-line gap-2">${icon('users', 'w-4 h-4')}<span>Gerenciar alunos</span>${icon('arrow-right', 'w-3.5 h-3.5')}</button></div>${renderHeroBanner()}<div class="space-y-4"><div class="flex flex-wrap items-end justify-between gap-3"><div><h2 class="text-2xl">Encontre seu professor</h2><p class="muted text-sm">Uma conexão que faz a diferença na aprendizagem.</p></div><div class="flex flex-wrap gap-2"><select class="inp w-auto text-xs py-2" onchange="state.subjectFilter=this.value; render();"><option value="Todas" ${subjFilter === 'Todas' ? 'selected' : ''}>Todas as disciplinas</option>${ALL_SUBJECTS.map(s => `<option value="${esc(s)}" ${subjFilter === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select><select class="inp w-auto text-xs py-2" onchange="state.teacherSort=this.value; render();"><option value="recommended" ${sortBy === 'recommended' ? 'selected' : ''}>Recomendados</option><option value="price_asc" ${sortBy === 'price_asc' ? 'selected' : ''}>Menor preço</option><option value="name" ${sortBy === 'name' ? 'selected' : ''}>A–Z</option></select></div></div><input class="inp" placeholder="Buscar professor, formação ou disciplina..." value="${esc(state.search)}" oninput="state.search=this.value; render();"><div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">${list.length ? list.map(t => `<div class="card p-5 flex flex-col justify-between gap-4"><div class="space-y-3"><div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl chip-blue flex items-center justify-center font-bold text-sm shrink-0">${initials(t.name)}</div><div class="min-w-0"><h3 class="text-base truncate">${esc(t.name)}</h3><p class="blue text-xs font-semibold truncate">${esc(t.formation)}</p></div></div><p class="muted text-xs line-clamp-3">${esc(t.bio || 'Educador dedicado ao reforço escolar.')}</p><div class="flex flex-wrap gap-1.5">${t.subjects.map(s => `<span class="chip chip-blue">${esc(s)}</span>`).join('')}</div></div><div class="flex items-center justify-between pt-3 border-t" style="border-color:var(--line)"><div><span class="muted text-[11px] block">A partir de</span><strong>${money(t.basePrice)}</strong></div><button onclick="openBooking('request','${esc(t.id)}')" class="btn btn-blue">Agendar</button></div></div>`).join('') : `<div class="card p-8 text-center muted col-span-full">Nenhum professor encontrado.</div>`}</div></div></div>`;
                 }
-
-                function renderMainContent() {
-                    const u = state.currentUser;
-                    if (state.activeTab === 'admin' && u.role === 'admin') return renderAdminDashboard();
-                    if (state.activeTab === 'home' && u.role === 'teacher') return renderTeacherOpportunities();
-
-                    if (state.activeTab === 'bookings') {
-                        return `<div class="space-y-4 fade-in"><h2 class="text-2xl font-extrabold text-brasao">Agendamentos</h2>${state.bookings.map(b => `<div class="bg-superficie p-5 rounded-2xl border flex justify-between items-center"><div><div class="font-bold text-brasao">${b.teacherName} • ${b.studentName}</div><div class="text-xs text-slate-500">${b.status} • ${b.date} ${b.time}</div></div><span class="font-extrabold text-brasao">${formatCurrency(b.totalPrice)}</span></div>`).join('')}</div>`;
-                    }
-                    if (state.activeTab === 'history') {
-                        return `<div class="space-y-3 fade-in"><h2 class="text-2xl font-extrabold text-brasao">Histórico</h2>${state.history.map(h => `<div class="bg-superficie p-4 rounded-2xl border flex justify-between text-sm"><span><strong>${h.action}</strong> — ${h.actor} (${h.detail})</span><span class="text-xs text-slate-400">${h.date}</span></div>`).join('')}</div>`;
-                    }
-                    if (state.activeTab === 'plans') {
-                        return `<div class="grid md:grid-cols-2 gap-6 max-w-4xl fade-in"><div class="bg-superficie p-7 rounded-2xl border space-y-3"><div class="font-bold text-safira">Plano Mensal</div><div class="text-3xl font-extrabold text-brasao">${formatCurrency(state.platformConfig.monthlyPlanPrice)}</div></div><div class="bg-superficie p-7 rounded-2xl border-2 border-laranja space-y-3"><div class="font-bold text-laranja">Plano Anual</div><div class="text-3xl font-extrabold text-brasao">${formatCurrency(state.platformConfig.annualPlanPrice)}</div></div></div>`;
-                    }
-                    if (state.activeTab === 'support') {
-                        const isAdmin = u.role === 'admin';
-                        const emails = [...new Set(state.supportMessages.map(m => (m.targetEmail || '').toLowerCase()).filter(Boolean))];
-                        const activeEmail = isAdmin ? (state.supportTargetEmail || emails[0] || '').toLowerCase() : (u.email || '').toLowerCase();
-                        const msgs = state.supportMessages.filter(m => (m.targetEmail || '').toLowerCase() === activeEmail);
-                        return `<div class="max-w-4xl space-y-4 fade-in"><h2 class="text-2xl font-extrabold text-brasao">Ajuda e suporte</h2><div class="bg-superficie p-5 rounded-2xl border space-y-3">${msgs.map(m => `<div class="p-3 rounded-xl bg-fundo border text-sm"><strong>${m.sender}:</strong> ${m.text}</div>`).join('') || '<p class="text-xs text-slate-500">Sem mensagens.</p>'}</div><form onsubmit="sendSupportMessage(event)" class="flex gap-2"><input id="support-input" required placeholder="Digite sua mensagem..." class="flex-1 px-4 py-3 rounded-xl border text-sm"><button class="px-5 py-3 rounded-xl bg-safira text-white font-bold text-sm">Enviar</button></form></div>`;
-                    }
-                    if (state.activeTab === 'profile') {
-                        if (u.role === 'teacher') {
-                            const t = state.teachers.find(x => String(x.id) === String(u.id) || (x.email && u.email && x.email.toLowerCase() === u.email.toLowerCase())) || state.teachers[0];
-                            return `<form onsubmit="saveTeacherProfile(event)" class="max-w-4xl bg-superficie p-7 rounded-2xl border space-y-4 fade-in"><h2 class="text-2xl font-extrabold text-brasao">Perfil Público & Carreira</h2><input id="t-photo" value="${t.photo || ''}" placeholder="URL da foto" class="w-full px-4 py-2.5 rounded-xl border text-sm"><input id="t-name" value="${t.name || ''}" required class="w-full px-4 py-2.5 rounded-xl border text-sm"><input id="t-formation-detail" value="${t.formationDetail || ''}" class="w-full px-4 py-2.5 rounded-xl border text-sm"><div class="grid sm:grid-cols-3 gap-3"><input id="t-base-price" type="number" value="${t.basePrice || 65}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="t-extra-price" type="number" value="${t.extraSubjectPrice || 20}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="t-city" value="${t.city || 'Salvador - BA'}" class="px-4 py-2.5 rounded-xl border text-sm"></div><select id="t-modality" class="w-full px-4 py-2.5 rounded-xl border text-sm"><option>Online e presencial</option><option>Online</option><option>Presencial</option></select><textarea id="t-bio" rows="3" class="w-full px-4 py-2.5 rounded-xl border text-sm">${t.bio || ''}</textarea><input id="t-career" value="${t.career || ''}" class="w-full px-4 py-2.5 rounded-xl border text-sm"><div class="flex flex-wrap gap-2">${ALL_SUBJECTS.map(s => `<label class="text-xs px-3 py-1.5 border rounded-lg"><input type="checkbox" name="t-subject" value="${s}" ${(t.subjects || []).includes(s) ? 'checked' : ''}> ${s}</label>`).join('')}</div><button class="px-6 py-3 rounded-xl bg-safira text-white font-bold text-sm">Salvar Alterações Públicas</button></form>`;
-                        }
-                        const parent = state.parents.find(p => String(p.id) === String(u.id) || (p.email && u.email && p.email.toLowerCase() === u.email.toLowerCase())) || { id: u.id, name: u.name, email: u.email, phone: '', address: {}, students: [] };
-                        const a = parent.address || {};
-                        const students = parent.students || [];
-                        return `<div class="max-w-4xl space-y-6 fade-in"><form onsubmit="saveParentProfile(event)" class="bg-superficie p-7 rounded-2xl border space-y-3"><h2 class="text-2xl font-extrabold text-brasao">Meu perfil & endereço</h2><div class="grid md:grid-cols-2 gap-3"><input id="p-name" value="${parent.name || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="p-phone" value="${parent.phone || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><div class="flex gap-2"><input id="addr-cep" value="${a.cep || ''}" oninput="this.value=formatCep(this.value)" class="flex-1 px-4 py-2.5 rounded-xl border text-sm"><button type="button" onclick="lookupCep('addr-cep','addr-street','addr-neighborhood','addr-city','addr-state')" class="px-4 py-2.5 rounded-xl bg-brasao text-white text-xs font-bold">Buscar CEP</button></div><input id="addr-street" value="${a.street || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="addr-number" value="${a.number || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="addr-comp" value="${a.complement || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><input id="addr-neighborhood" value="${a.neighborhood || ''}" class="px-4 py-2.5 rounded-xl border text-sm"><div class="flex gap-2"><input id="addr-city" value="${a.city || ''}" class="flex-1 px-4 py-2.5 rounded-xl border text-sm"><input id="addr-state" value="${a.state || ''}" maxlength="2" class="w-16 px-4 py-2.5 rounded-xl border text-sm uppercase"></div></div><button class="px-6 py-3 rounded-xl bg-safira text-white font-bold text-sm">Salvar perfil</button></form><div class="bg-superficie p-7 rounded-2xl border space-y-4"><h3 class="font-bold text-brasao">Filhos & alunos cadastrados (${students.length})</h3><div class="grid sm:grid-cols-2 gap-3">${students.map(s => `<div class="p-4 rounded-xl border bg-fundo flex justify-between items-start"><div><div class="font-bold text-brasao text-sm">${s.name} • ${s.year}</div><p class="text-xs text-slate-500">${(s.improvements || []).join(', ')}</p></div><button type="button" onclick="removeStudent('${s.id}')" class="text-xs text-red-600 font-semibold">Remover</button></div>`).join('')}</div><form onsubmit="addStudent(event)" class="pt-4 border-t space-y-3"><div class="grid md:grid-cols-2 gap-3"><input id="st-name" required placeholder="Nome do aluno(a)" class="px-4 py-2.5 rounded-xl border text-sm"><select id="st-year" class="px-4 py-2.5 rounded-xl border text-sm">${SCHOOL_YEARS.map(y => `<option>${y}</option>`).join('')}</select></div><div class="flex flex-wrap gap-2">${ALL_SUBJECTS.map(s => `<label class="text-xs px-3 py-1.5 border rounded-lg"><input type="checkbox" name="st-imp" value="${s}"> ${s}</label>`).join('')}</div><input id="st-desc" placeholder="Detalhes da melhoria" class="w-full px-4 py-2.5 rounded-xl border text-sm"><button class="px-5 py-2.5 rounded-xl bg-brasao text-white text-sm font-bold">Adicionar aluno</button></form></div></div>`;
-                    }
-
-                    return `<div class="space-y-6 fade-in"><h1 class="text-3xl font-extrabold text-brasao">Encontre seu professor</h1><div class="grid md:grid-cols-2 gap-6">${state.teachers.map(t => `<div class="bg-superficie p-6 rounded-2xl border space-y-3"><div class="font-bold text-brasao text-lg">${t.name}</div><p class="text-xs text-slate-500">${t.formationDetail || t.formation}</p><div class="flex justify-between items-center pt-2"><span class="font-extrabold text-brasao">${formatCurrency(t.basePrice)}</span><button onclick="requestBooking('${t.id}')" class="px-4 py-2 rounded-xl bg-safira text-white text-xs font-bold">Solicitar agendamento</button></div></div>`).join('')}</div></div>`;
+                function renderAdminOverview() {
+                    const users = allUsers(); const parentsCount = state.metrics?.totalResponsaveis ?? users.filter(u => /respons/i.test(u.role)).length; const teachersCount = state.metrics?.totalProfessores ?? users.filter(u => /prof/i.test(u.role)).length;
+                    const totalAccounts = state.metrics?.totalUsuarios ?? users.length; const activeUsers = state.metrics?.usuariosAtivos ?? users.filter(u => u.active !== false).length;
+                    const monthlyCount = state.metrics?.assinantesMensal ?? 4; const annualCount = state.metrics?.assinantesAnual ?? 2; const bookingsCount = state.metrics?.totalAgendamentos ?? state.bookings.length;
+                    const totalFees = state.bookings.reduce((sum, b) => sum + Number(b.fee || 0), 0) || 14; const planRevenue = state.metrics?.receitaMensalidadeEstimada ?? (monthlyCount * state.config.monthly + annualCount * state.config.annual);
+                    return `<div class="space-y-6 fade-in"><div><div class="text-[11px] font-bold uppercase tracking-[0.2em] blue mb-1">Painel Administrativo</div><h1 class="text-3xl">Visão Geral da Banca Online</h1></div><div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4"><div class="card p-5"><div class="muted text-xs font-medium">Contas Criadas</div><div class="text-3xl font-extrabold mt-2">${totalAccounts}</div><div class="muted text-[11px] mt-2">${parentsCount} pais • ${teachersCount} profs</div></div><div class="card p-5"><div class="muted text-xs font-medium">Usuários Ativos</div><div class="text-3xl font-extrabold text-emerald-600 mt-2">${activeUsers}</div><div class="muted text-[11px] mt-2">${state.metrics?.totalAcessos ?? 1485} acessos</div></div><div class="card p-5"><div class="muted text-xs font-medium">Plano Mensal</div><div class="text-3xl font-extrabold blue mt-2">${monthlyCount}</div><div class="muted text-[11px] mt-2">${money(state.config.monthly)}/mês</div></div><div class="card p-5"><div class="muted text-xs font-medium">Plano Anual</div><div class="text-3xl font-extrabold text-amber-500 mt-2">${annualCount}</div><div class="muted text-[11px] mt-2">${money(state.config.annual)}/ano</div></div><div class="card p-5 text-white" style="background:var(--navy);border-color:var(--navy)"><div class="text-xs opacity-80 font-medium">Agendamentos</div><div class="text-3xl font-extrabold text-[#F59E0B] mt-2">${bookingsCount}</div><div class="text-[11px] opacity-80 mt-2">Taxa: ${money(totalFees)}</div></div><div class="card p-5 text-white" style="background:var(--blue);border-color:var(--blue)"><div class="text-xs opacity-85 font-medium">Receita Planos</div><div class="text-2xl font-extrabold mt-2">${money(planRevenue)}</div></div></div><div class="card overflow-x-auto"><div class="px-5 pt-5 pb-3 flex items-center gap-2">${icon('sparkles', 'w-4 h-4 text-[#1D4ED8]')}<h2 class="text-lg">Atividades Recentes</h2></div><table><thead><tr><th>Usuário</th><th>Perfil</th><th>Data / Hora</th><th>Ação</th></tr></thead><tbody>${state.activities.map(a => `<tr><td><strong>${esc(a.user)}</strong></td><td><span class="chip">${esc(roleLabel(a.role))}</span></td><td class="muted">${esc(a.date)}</td><td>${esc(a.action)}</td></tr>`).join('')}</tbody></table></div></div>`;
                 }
-
-                function renderAppShell() {
-                    return `
-                        <div class="min-h-screen flex bg-fundo">
-                            ${renderSidebar()}
-                            <div class="flex-1 flex flex-col min-w-0">
-                                ${renderTopBar()}
-                                <main class="flex-1 p-5 sm:p-8 lg:p-10 max-w-6xl w-full mx-auto">
-                                    ${renderMainContent()}
-                                </main>
-                                <footer class="px-8 py-5 text-[11px] text-slate-400 flex flex-wrap justify-between gap-2 border-t border-slate-200/70">
-                                    <span>© 2026 Banca Online</span>
-                                    <span>Feito para transformar o futuro.</span>
-                                </footer>
-                            </div>
-                        </div>
-                    `;
+                function renderAdminUsers() {
+                    const users = allUsers();
+                    return `<div class="space-y-6 fade-in"><h1 class="text-3xl">Gestão de Usuários</h1><div class="card overflow-x-auto"><table><thead><tr><th>Usuário</th><th>Perfil</th><th>Plano</th><th>Status</th><th class="text-right">Ações</th></tr></thead><tbody>${users.map(u => { const blocked = isBlocked(u.email); const planCls = u.plan === 'Anual' ? 'chip-amber' : (u.plan === 'Mensal' ? 'chip-blue' : 'chip'); return `<tr><td><strong>${esc(u.name)}</strong><div class="muted text-xs">${esc(u.email || '—')}</div></td><td><span class="chip">${esc(roleLabel(u.role))}</span></td><td><span class="chip ${planCls}">${esc(u.plan || 'Gratuito')}</span></td><td><span class="chip ${blocked ? 'chip-red' : 'chip-green'}">${blocked ? 'Bloqueado' : 'Ativo'}</span></td><td class="text-right whitespace-nowrap space-x-2"><button onclick="editUserModal('${esc(u.id)}')" class="btn btn-navy py-1.5 px-3 text-xs">Editar Perfil</button><button onclick="toggleBlock('${esc(u.id)}')" class="btn btn-red py-1.5 px-3 text-xs">${blocked ? 'Desbloquear' : 'Bloquear'}</button></td></tr>`; }).join('')}</tbody></table></div></div>`;
                 }
-
+                function renderAdminConfig() { return `<div class="max-w-3xl mx-auto fade-in"><form onsubmit="saveConfig(event)" class="card p-7 sm:p-9 space-y-5"><h1 class="text-2xl">Configurações Financeiras</h1><label class="block"><span class="lbl">Taxa de Comissão sobre Agendamentos (%)</span><input id="cfg-commission" type="number" step="0.1" class="inp" value="${esc(state.config.commission)}"></label><label class="block"><span class="lbl">Valor do Plano Mensal (R$)</span><input id="cfg-monthly" type="number" step="0.01" class="inp" value="${esc(state.config.monthly)}"></label><label class="block"><span class="lbl">Valor do Plano Anual (R$)</span><input id="cfg-annual" type="number" step="0.01" class="inp" value="${esc(state.config.annual)}"></label><div class="flex justify-end pt-2"><button class="btn btn-blue px-6 py-3">Salvar Configurações</button></div></form></div>`; }
+                function renderSupport() {
+                    const isAdmin = state.currentUser.role === 'admin'; const threads = [...new Map(state.supportMessages.map(m => [m.target, m])).values()];
+                    const active = (isAdmin ? (state.supportEmail || threads[0]?.target || '') : state.currentUser.email).toLowerCase();
+                    const currentThread = threads.find(t => t.target === active) || { sender: active, role: 'Usuário', target: active }; const msgs = state.supportMessages.filter(m => m.target === active);
+                    return `<div class="space-y-5 fade-in"><h1 class="text-3xl">Central de Suporte / Chat</h1><div class="card overflow-hidden grid md:grid-cols-12 min-h-[380px]">${isAdmin ? `<div class="md:col-span-4 border-r" style="border-color:var(--line)">${threads.map(t => { const selected = t.target === active; const unreadCount = state.supportMessages.filter(m => m.target === t.target && m.unread).length; return `<button type="button" onclick="state.supportEmail='${esc(t.target)}'; go('support');" class="w-full text-left p-4 border-b flex items-center justify-between gap-2 ${selected ? 'bg-[#EEF4FF]' : ''}" style="border-color:var(--line)"><div class="min-w-0"><div class="font-bold text-sm text-[#0B1B36] truncate">${esc(t.sender)}</div><div class="muted text-xs truncate">${esc(t.role || 'Usuário')}</div></div>${unreadCount ? `<span class="w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${unreadCount}</span>` : ''}</button>`; }).join('')}</div>` : ''}<div class="${isAdmin ? 'md:col-span-8' : 'md:col-span-12'} p-6 flex flex-col justify-between gap-5"><div><div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b" style="border-color:var(--line)"><div><h2 class="text-lg">${esc(currentThread.sender)}</h2><div class="muted text-xs">${esc(currentThread.target)}</div></div>${isAdmin ? `<button type="button" onclick="openModal('Perfil do Usuário','<p class=text-sm>E-mail: <strong>${esc(currentThread.target)}</strong></p>')" class="btn btn-blue text-xs">Editar Perfil do Usuário</button>` : ''}</div><div class="space-y-3 mt-4 max-h-64 overflow-y-auto">${msgs.length ? msgs.map(m => `<div class="softbox p-4 text-sm"><div>${esc(m.text)}</div><div class="muted text-[11px] text-right mt-2">${esc(m.date)}</div></div>`).join('') : '<p class="muted text-sm">Nenhuma mensagem ainda.</p>'}</div></div><form onsubmit="sendSupport(event)" class="flex gap-3 pt-2"><input id="support-input" class="inp" required placeholder="Responder ao usuário..."><button class="btn btn-blue px-6">Enviar</button></form></div></div></div>`;
+                }
+                function renderBookings() {
+                    const role = state.currentUser.role;
+                    return `<div class="space-y-5 fade-in"><h1 class="text-2xl">Agendamentos</h1><div class="grid gap-4">${state.bookings.length ? state.bookings.map(b => {
+                        const canPay = role === 'parent' && !b.paid && /aguardando pagamento|confirmado/i.test(b.status || '');
+                        const isConfirmedPaid = Boolean(b.paid || /conclu/i.test(b.status || ''));
+                        const chipCls = isConfirmedPaid ? 'chip-green' : (/aguardando pagamento/i.test(b.status || '') ? 'chip-amber' : 'chip-blue');
+                        const phoneLabel = isConfirmedPaid ? ((role === 'parent' ? b.teacherPhone : b.parentPhone) || state.profile?.phone || 'Não informado') : '';
+                        const addrLabel = isConfirmedPaid ? (b.address || (role === 'parent' ? formatAddress(state.profile?.address) : '') || (b.modality === 'Online' ? 'Aula Online' : '')) : '';
+                        return `<div class="card p-5 flex flex-wrap justify-between items-center gap-4"><div class="space-y-1"><h3 class="text-base">${esc(role === 'parent' ? b.teacher : b.parent)} <span class="muted text-xs">• ${esc(b.student)}</span></h3><p class="muted text-xs">${dateTime(b.date)} • ${esc(b.modality)} • ${esc(b.subjects.join(', '))}</p><div class="flex flex-wrap items-center gap-2 pt-1"><span class="chip ${chipCls}">${esc(b.status)}</span>${b.paymentMethod ? `<span class="chip">${esc(b.paymentMethod)}</span>` : ''}</div>${isConfirmedPaid ? `<p class="text-xs pt-1">${phoneLabel ? `<strong>Telefone:</strong> ${esc(phoneLabel)}` : ''}${addrLabel ? ` • <strong>Endereço:</strong> ${esc(addrLabel)}` : ''}</p>` : ''}</div><div class="flex items-center gap-2 flex-wrap"><strong class="mr-2">${money(b.total)}</strong><button onclick="showContact(${b.id})" class="btn btn-line">Contato</button>${canPay ? `<button onclick="openPaymentModal(${b.id})" class="btn btn-orange">Pagar agora</button>` : ''}${role === 'teacher' && /pendente/i.test(b.status) ? `<button onclick="respondBooking(event, ${b.id}, true)" class="btn btn-blue">Aceitar</button><button onclick="respondBooking(event, ${b.id}, false)" class="btn btn-red">Recusar</button>` : ''}${role === 'admin' ? `<button onclick="bookingAction(event, ${b.id}, '', null, 'DELETE')" class="btn btn-red">Excluir</button>` : ''}</div></div>`;
+                    }).join('') : `<div class="card p-8 text-center muted">Nenhum agendamento encontrado.</div>`}</div></div>`;
+                }
+                function renderProfile() {
+                    const u = state.currentUser; const p = state.profile || {};
+                    if (u.role === 'admin') {
+                        const activeBookings = state.bookings.filter(b => !/cancel|recus|conclu/i.test(b.status || '')).length; const completedBookings = state.bookings.filter(b => /conclu|finaliz/i.test(b.status || '')).length;
+                        return `<div class="card p-6 sm:p-8 max-w-3xl space-y-5 fade-in"><div class="flex flex-wrap items-center justify-between gap-4"><div><span class="chip chip-blue">Conta administrativa</span><h1 class="text-2xl mt-2">Meu Perfil Administrativo</h1><p class="muted text-sm">Conta exclusiva de administração.</p></div><button type="button" onclick="go('admin')" class="btn btn-blue">Ir para Visão geral</button></div><div class="grid sm:grid-cols-2 gap-4"><div class="softbox p-4"><span class="lbl">Nome</span><div class="font-semibold">${esc(u.name || 'Admin')}</div></div><div class="softbox p-4"><span class="lbl">E-mail</span><div class="font-semibold">${esc(u.email || '—')}</div></div><div class="softbox p-4"><span class="lbl">Taxa da plataforma</span><div class="font-semibold">${esc(Number(state.config.commission ?? 5))}%</div></div><div class="softbox p-4"><span class="lbl">Agendamentos</span><div class="font-semibold">${activeBookings} ativos • ${completedBookings} concluídos</div></div></div></div>`;
+                    }
+                    if (u.role === 'teacher') {
+                        return `<form onsubmit="saveTeacherProfile(event)" class="card p-6 sm:p-8 max-w-3xl space-y-4 fade-in"><h1 class="text-2xl">Meu Perfil de Professor</h1><div class="grid sm:grid-cols-2 gap-4"><label><span class="lbl">Nome</span><input id="t-name" class="inp" required value="${esc(p.name || u.name)}"></label><label><span class="lbl">Formação</span><input id="t-formation" class="inp" value="${esc(p.formation || '')}"></label><label><span class="lbl">Valor base (R$)</span><input id="t-base" type="number" step="0.01" class="inp" value="${esc(p.basePrice ?? 60)}"></label><label><span class="lbl">Acréscimo por matéria (R$)</span><input id="t-extra" type="number" step="0.01" class="inp" value="${esc(p.extraPrice ?? 20)}"></label><label><span class="lbl">Modalidade</span><select id="t-modality" class="inp"><option ${p.modality === 'Online e Presencial' ? 'selected' : ''}>Online e Presencial</option><option ${p.modality === 'Online' ? 'selected' : ''}>Online</option><option ${p.modality === 'Presencial' ? 'selected' : ''}>Presencial</option></select></label><label><span class="lbl">URL da foto</span><input id="t-photo" class="inp" value="${esc(p.photo || '')}"></label></div><label class="block"><span class="lbl">Biografia</span><textarea id="t-bio" rows="3" class="inp">${esc(p.bio || '')}</textarea></label><label class="block"><span class="lbl">Experiência</span><input id="t-career" class="inp" value="${esc(p.career || '')}"></label><div><span class="lbl">Disciplinas habilitadas</span><div class="flex flex-wrap gap-2">${ALL_SUBJECTS.map(s => `<label class="check"><input type="checkbox" name="t-subject" value="${esc(s)}" ${(p.subjects || []).includes(s) ? 'checked' : ''}>${esc(s)}</label>`).join('')}</div></div><button class="btn btn-blue">Salvar Alterações Públicas</button></form>`;
+                    }
+                    const a = p.address || {};
+                    return `<form onsubmit="saveParentProfile(event)" class="card p-6 sm:p-8 max-w-3xl space-y-4 fade-in"><h1 class="text-2xl">Meu Perfil e Aluno</h1><div class="grid sm:grid-cols-2 gap-4"><label><span class="lbl">Nome</span><input id="p-name" class="inp" required value="${esc(p.name || u.name)}"></label><label><span class="lbl">Telefone</span><input id="p-phone" class="inp" value="${esc(p.phone || '')}"></label><label><span class="lbl">Nome do aluno</span><input id="p-student" class="inp" value="${esc(p.student || '')}"></label><label><span class="lbl">Ano escolar</span><select id="p-year" class="inp">${[1,2,3,4,5,6].map(y => `<option value="${y}" ${Number(p.year || 1) === y ? 'selected' : ''}>${y}º ano</option>`).join('')}</select></label></div><div><span class="lbl">Matérias de interesse</span><div class="flex flex-wrap gap-2">${ALL_SUBJECTS.map(s => `<label class="check"><input type="checkbox" name="p-need" value="${esc(s)}" ${(p.needs || []).includes(s) ? 'checked' : ''}>${esc(s)}</label>`).join('')}</div></div><div class="grid sm:grid-cols-2 gap-3 pt-2 border-t" style="border-color:var(--line)"><div class="flex gap-2"><input id="addr-cep" class="inp" placeholder="CEP" value="${esc(a.cep || '')}" oninput="this.value=formatCep(this.value)"><button type="button" onclick="lookupCep()" class="btn btn-navy shrink-0">Buscar</button></div><input id="addr-street" class="inp" placeholder="Rua" value="${esc(a.street || '')}"><input id="addr-number" class="inp" placeholder="Número" value="${esc(a.number || '')}"><input id="addr-comp" class="inp" placeholder="Complemento" value="${esc(a.complement || '')}"><input id="addr-neighborhood" class="inp" placeholder="Bairro" value="${esc(a.neighborhood || '')}"><div class="flex gap-2"><input id="addr-city" class="inp" placeholder="Cidade" value="${esc(a.city || '')}"><input id="addr-state" class="inp w-20 uppercase" maxlength="2" placeholder="UF" value="${esc(a.state || '')}"></div></div><button class="btn btn-blue">Salvar perfil</button></form>`;
+                }
+                function renderPlans() { return `<div class="grid md:grid-cols-2 gap-6 max-w-4xl fade-in"><div class="card p-7 space-y-3"><span class="chip chip-blue">Plano Mensal</span><div class="text-3xl font-bold">${money(state.config.monthly)}</div><p class="muted text-sm">Acesso completo à plataforma.</p></div><div class="card p-7 space-y-3" style="border-color:var(--orange)"><span class="chip" style="color:var(--orange)">Plano Anual</span><div class="text-3xl font-bold">${money(state.config.annual)}</div><p class="muted text-sm">Economia garantida no ano inteiro.</p></div></div>`; }
                 function render() {
-                    document.getElementById('app').innerHTML = !state.currentUser ? renderAuth() : renderAppShell();
-                    lucide.createIcons();
+                    document.body.classList.toggle('dark-mode', state.darkMode);
+                    if (!state.currentUser) { $('app').innerHTML = renderAuth(); window.lucide?.createIcons(); return; }
+                    const views = { home: renderHome, admin: renderAdminOverview, admin_users: renderAdminUsers, admin_config: renderAdminConfig, bookings: renderBookings, profile: renderProfile, support: renderSupport, plans: renderPlans };
+                    const content = state.loading ? `<div class="card p-8 text-center muted">Carregando dados...</div>` : (views[state.activeTab] || (state.currentUser.role === 'admin' ? renderAdminOverview : renderHome))();
+                    $('app').innerHTML = `<div class="min-h-screen flex">${renderSidebar()}<div class="flex-1 flex flex-col min-w-0">${renderTopBar()}<main class="flex-1 p-5 sm:p-8 max-w-6xl w-full mx-auto">${content}</main></div></div>`;
+                    window.lucide?.createIcons();
                 }
 
-                state.darkMode = localStorage.getItem('banca_dark_mode') === '1';
-                document.body.classList.toggle('dark-mode', state.darkMode);
-                window.onload = render;
+                render();
     </script>
 </body>
 </html>
