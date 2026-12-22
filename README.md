@@ -1,31 +1,63 @@
-Documentação Funcional — Banca Online
+Banca Online — API e Plataforma de Reforço Escolar
 
-1. Objetivo do Sistema
+API em ASP.NET e interface web (wwwroot/index.html) para intermediação de aulas de reforço escolar do 1º ao 6º ano do Ensino Fundamental, com integração a banco de dados relacional externo e implantação em nuvem.
 
-Conectar pais/responsáveis e professores particulares de reforço escolar (1º ao 6º ano) em uma única plataforma, com área administrativa para gestão.
+1. Descrição do Projeto
 
-2. Regras de Negócio
+O Banca Online reúne fluxos de autenticação, gestão de perfis, consulta de professores, agendamentos e painéis por perfil (Responsável, Professor e Administrador).
 
-Perfis: Responsável, Professor e Administrador têm telas e permissões próprias.
+2. Tecnologias Utilizadas
 
-Matérias por formação: professores só podem atuar nas disciplinas ligadas à sua formação.
+Back-end: C# / ASP.NET (Web API + arquivos estáticos em wwwroot)
 
-Endereço protegido: o endereço completo para aula presencial só aparece após a confirmação do pagamento.
+Banco de Dados: Relacional em nuvem (ex.: TiDB Cloud / compatível com MySQL)
 
-Cálculo da aula: valor base + acréscimo por matéria extra, com desconto da taxa da plataforma.
+Versionamento: Git e GitHub
 
-Dados: login, perfis, professores e agendamentos usam a API; itens como suporte, planos e modo noturno funcionam no navegador para demonstração.
+Deploy: Plataforma em nuvem (ex.: Render)
 
-3. Funcionalidades Principais
+Testes de API: Swagger / OpenAPI e Postman
 
-Login e cadastro por perfil.
+Front-end: HTML5, Tailwind CSS, JavaScript e Lucide Icons
 
-Busca de professores (para responsáveis) e mural de oportunidades (para professores).
+3. Instruções de Execução
 
-Edição de perfil, endereço (com busca de CEP) e cadastro de alunos.
+Local
 
-Solicitação, aceite, pagamento e histórico de agendamentos.
+Clone o repositório e abra a solução no Visual Studio ou VS Code.
 
-Suporte / Chat no menu para todos os perfis e Modo Noturno.
+Configure a connection string e a chave JWT em variáveis de ambiente ou configuração local (não versionar secrets.json, bin/ ou obj/).
 
-Painel Admin com métricas, usuários, agendamentos, suporte e taxas.
+Restaure os pacotes e execute a aplicação (dotnet restore / dotnet run).
+
+Produção (Nuvem)
+
+Provisione o banco externo e libere o acesso de rede necessário.
+
+Defina variáveis de ambiente no serviço de hospedagem (ex.: ConnectionStrings__DefaultConnection, chave JWT e ambiente de produção).
+
+Faça o deploy pela branch principal do GitHub e valide as rotas no Swagger/Postman e a abertura da interface online.
+
+4. Endpoints da API (Referência)
+
+POST /api/Auth/cadastro — Cadastro de usuário
+
+POST /api/Auth/login — Autenticação e emissão de token
+
+GET /api/Perfil/meu — Consulta do perfil autenticado
+
+PUT /api/Perfil/responsavel — Atualização de responsável e aluno
+
+PUT /api/Perfil/professor — Atualização de perfil, disciplinas e valores do professor
+
+GET /api/Professores — Listagem de professores
+
+GET /api/Agendamentos — Listagem de agendamentos
+
+Segurança: credenciais de administrador e segredos não são publicados no repositório.
+
+5. Referências (ABNT)
+
+MICROSOFT. Documentação do ASP.NET Core. Disponível em: https://learn.microsoft.com/aspnet/core/. Acesso em: 21 dez. 2026.
+
+PINGCAP. TiDB Cloud Documentation. Disponível em: https://docs.pingcap.com/tidbcloud/. Acesso em: 21 dez. 2026.
