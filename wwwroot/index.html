@@ -19,6 +19,8 @@
                             colors: {
                                 safira: '#1D4ED8',
                                 brasao: '#0F244A',
+                                sidebar: '#0C2139',
+                                laranja: '#E67A00',
                                 ouro: '#EAB308',
                                 fundo: '#F8FAFC',
                                 superficie: '#FFFFFF',
@@ -29,7 +31,7 @@
                             },
                             boxShadow: {
                                 soft: '0 4px 20px -2px rgba(15, 36, 74, 0.08)',
-                                card: '0 10px 30px -5px rgba(15, 36, 74, 0.06)'
+                                card: '0 8px 24px -6px rgba(15, 36, 74, 0.06)'
                             }
                         }
                     }
@@ -47,41 +49,44 @@
                 color: #F8FAFC;
             }
 
-                body.dark-mode .bg-superficie {
-                    background-color: #0d1526;
-                    color: #F8FAFC;
-                    border-color: #1e293b;
+                body.dark-mode .bg-superficie,
+                body.dark-mode .bg-white {
+                    background-color: #0d1526 !important;
+                    color: #F8FAFC !important;
+                    border-color: #1e293b !important;
                 }
 
                 body.dark-mode .bg-fundo {
-                    background-color: #070d19;
+                    background-color: #070d19 !important;
                 }
 
-                body.dark-mode .text-brasao {
-                    color: #F8FAFC;
+                body.dark-mode .text-brasao,
+                body.dark-mode .text-slate-900,
+                body.dark-mode .text-slate-800 {
+                    color: #F8FAFC !important;
                 }
 
                 body.dark-mode .text-slate-600,
                 body.dark-mode .text-slate-500 {
-                    color: #94a3b8;
+                    color: #94a3b8 !important;
                 }
 
                 body.dark-mode input,
                 body.dark-mode select,
                 body.dark-mode textarea {
-                    background-color: #0f172a;
-                    color: #f8fafc;
-                    border-color: #334155;
+                    background-color: #0f172a !important;
+                    color: #f8fafc !important;
+                    border-color: #334155 !important;
                 }
 
         .fade-in {
-            animation: fadeIn 0.2s ease-out;
+            animation: fadeIn 0.22s ease-out;
         }
 
         @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(4px);
+                transform: translateY(5px);
             }
 
             to {
@@ -90,16 +95,9 @@
             }
         }
 
-        .tab-active {
-            border-bottom: 3px solid #EAB308;
-            color: #0F244A;
-            font-weight: 600;
-        }
-
-        .admin-dark-header .tab-active,
-        body.dark-mode .tab-active {
-            color: #F8FAFC;
-            border-bottom: 3px solid #EAB308;
+        .sidebar-link-active {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #F59E0B !important;
         }
     </style>
 </head>
@@ -122,11 +120,18 @@
                 const ALL_SUBJECTS = [...new Set(Object.values(FORMATION_SUBJECTS).flat())];
                 const SCHOOL_YEARS = ['1º ano', '2º ano', '3º ano', '4º ano', '5º ano', '6º ano'];
 
+                const AVATAR_TONES = [
+                    'bg-[#DDEBE1] text-[#1E3A2F]',
+                    'bg-[#EFE3D2] text-[#4A3520]',
+                    'bg-[#EAE5F3] text-[#35284D]',
+                    'bg-[#DEEAF3] text-[#1F3A52]'
+                ];
+
                 const state = {
-                    brandName: 'Banca Online',
+                    brandName: 'BancaOnline',
                     apiBaseUrl: 'https://banca-online-5ajg.onrender.com/api',
                     darkMode: false,
-                    menuOpen: false,
+                    mobileMenuOpen: false,
                     isSubmittingAuth: false,
                     currentUser: null,
                     authMode: 'login',
@@ -141,16 +146,93 @@
                         annualPlanPrice: 478.80,
                         totalVisits: 1485
                     },
-                    teachers: [],
+                    parentFilters: {
+                        search: '',
+                        subject: 'Todas',
+                        modality: 'Todas',
+                        sort: 'recommended'
+                    },
+                    teacherFilters: { onlyMySubjects: true },
+                    teachers: [
+                        {
+                            id: 't1',
+                            name: 'Profa. Mariana Oliveira',
+                            email: 'mariana.oliveira@bancaonline.com.br',
+                            formation: 'Pedagogia',
+                            formationDetail: 'Licenciatura em Pedagogia (UFBA) • Esp. em Alfabetização',
+                            bio: 'Mais de 9 anos ajudando crianças do 1º ao 5º ano a desenvolverem o gosto pela leitura, interpretação textual e raciocínio lógico matemático.',
+                            career: 'Coordenadora Pedagógica (2019–2023) • Professora Particular desde 2017',
+                            subjects: ['Português', 'Matemática', 'Leitura & Interpretação'],
+                            extraSubjectPrice: 20,
+                            basePrice: 65,
+                            rating: 4.9,
+                            modality: 'Online e presencial',
+                            city: 'Salvador - BA'
+                        },
+                        {
+                            id: 't2',
+                            name: 'Prof. Ricardo Santos',
+                            email: 'ricardo.santos@bancaonline.com.br',
+                            formation: 'Matemática',
+                            formationDetail: 'Licenciatura em Matemática (UEFS)',
+                            bio: 'Especialista em tornar a Matemática leve e divertida para alunos do 3º ao 6º ano. Foco em tabuada, frações e resolução de problemas.',
+                            career: 'Professor do Ensino Fundamental II • Tutor Online certificado',
+                            subjects: ['Matemática'],
+                            extraSubjectPrice: 25,
+                            basePrice: 70,
+                            rating: 4.8,
+                            modality: 'Online',
+                            city: 'Feira de Santana - BA'
+                        },
+                        {
+                            id: 't3',
+                            name: 'Profa. Beatriz Lima',
+                            email: 'beatriz.lima@bancaonline.com.br',
+                            formation: 'Letras',
+                            formationDetail: 'Licenciatura em Letras (UNEB)',
+                            bio: 'Reforço em leitura, redação e inglês para o Ensino Fundamental I.',
+                            career: 'Docente há 6 anos em turmas de alfabetização e reforço',
+                            subjects: ['Português', 'Inglês', 'Redação', 'Leitura & Interpretação'],
+                            extraSubjectPrice: 18,
+                            basePrice: 60,
+                            rating: 5.0,
+                            modality: 'Online e presencial',
+                            city: 'Salvador - BA'
+                        },
+                        {
+                            id: 't4',
+                            name: 'Prof. Carlos Eduardo',
+                            email: 'carlos.eduardo@bancaonline.com.br',
+                            formation: 'Ciências Humanas',
+                            formationDetail: 'Licenciatura em História e Geografia (UCSAL)',
+                            bio: 'Aulas com mapas mentais e estudo dirigido para provas do 4º ao 6º ano.',
+                            career: '8 anos de experiência em reforço escolar',
+                            subjects: ['História', 'Geografia', 'Redação'],
+                            extraSubjectPrice: 15,
+                            basePrice: 55,
+                            rating: 4.7,
+                            modality: 'Presencial',
+                            city: 'Salvador - BA'
+                        }
+                    ],
                     parents: [],
                     bookings: [],
                     history: [],
                     supportMessages: [],
-                    subscriptions: [],
-                    adminActivities: [],
-                    parentFilters: { subject: 'Todas', modality: 'Todas' },
-                    teacherFilters: { onlyMySubjects: true }
+                    subscriptions: []
                 };
+
+                function getInitials(name = 'BO') {
+                    const clean = String(name).replace(/^(Profa\.|Prof\.|Dr\.|Dra\.)\s+/i, '').trim();
+                    const parts = clean.split(/\s+/).filter(Boolean);
+                    if (!parts.length) return 'BO';
+                    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+                    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+                }
+
+                function formatCurrency(v) {
+                    return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                }
 
                 function showToast(message, type = 'info') {
                     const container = document.getElementById('toast-container');
@@ -167,9 +249,23 @@
                     setTimeout(() => el.remove(), 4000);
                 }
 
-                function formatCurrency(v) {
-                    return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                function openModal(html) {
+                    const root = document.getElementById('modal-root');
+                    document.getElementById('modal-content').innerHTML = html;
+                    root.classList.remove('hidden');
+                    root.classList.add('flex');
+                    lucide.createIcons();
                 }
+
+                function closeModal() {
+                    const root = document.getElementById('modal-root');
+                    root.classList.add('hidden');
+                    root.classList.remove('flex');
+                }
+
+                document.getElementById('modal-root').addEventListener('click', (e) => {
+                    if (e.target.id === 'modal-root') closeModal();
+                });
 
                 async function apiFetch(endpoint, options = {}, { authRequired = true } = {}) {
                     const token = localStorage.getItem('banca_token');
@@ -211,30 +307,20 @@
                     return { token, email, name, role, id };
                 }
 
-                function logoutSession() {
-                    localStorage.removeItem('banca_token');
-                    state.currentUser = null;
-                    state.menuOpen = false;
-                    state.authMode = 'login';
-                    render();
-                }
-
-                function toggleDarkModeFromSwitch(checked) {
-                    state.darkMode = Boolean(checked);
+                function toggleDarkModeFromSwitch() {
+                    state.darkMode = !state.darkMode;
                     document.body.classList.toggle('dark-mode', state.darkMode);
                     localStorage.setItem('banca_dark_mode', state.darkMode ? '1' : '0');
                     render();
                 }
 
-                function closeModal() {
-                    const root = document.getElementById('modal-root');
-                    root.classList.add('hidden');
-                    root.classList.remove('flex');
+                function logoutSession() {
+                    localStorage.removeItem('banca_token');
+                    state.currentUser = null;
+                    state.authMode = 'login';
+                    state.mobileMenuOpen = false;
+                    render();
                 }
-
-                document.getElementById('modal-root').addEventListener('click', (e) => {
-                    if (e.target.id === 'modal-root') closeModal();
-                });
 
                 async function loadMyProfileFromApi() {
                     try {
@@ -247,10 +333,15 @@
                                 name: profile.nome ?? profile.Nome ?? state.currentUser.name,
                                 email: state.currentUser.email,
                                 formation: profile.formacao ?? profile.Formacao ?? 'Pedagogia',
+                                formationDetail: profile.formacao ?? profile.Formacao ?? 'Pedagogia',
                                 bio: profile.bioCarreira ?? profile.BioCarreira ?? '',
+                                career: profile.bioCarreira ?? profile.BioCarreira ?? '',
                                 subjects: profile.disciplinasHabilitadas ?? profile.DisciplinasHabilitadas ?? [],
                                 basePrice: Number(profile.valorBaseAula ?? profile.ValorBaseAula ?? 60),
-                                extraSubjectPrice: Number(profile.acrescimoPorMateria ?? profile.AcrescimoPorMateria ?? 20)
+                                extraSubjectPrice: Number(profile.acrescimoPorMateria ?? profile.AcrescimoPorMateria ?? 20),
+                                rating: 5.0,
+                                modality: 'Online e presencial',
+                                city: 'Salvador - BA'
                             };
                             if (existing) Object.assign(existing, mapped);
                             else state.teachers.unshift(mapped);
@@ -280,7 +371,7 @@
                 async function loadTeachersFromApi() {
                     try {
                         const list = await apiFetch('/Perfil/professores');
-                        if (!Array.isArray(list)) return;
+                        if (!Array.isArray(list) || !list.length) return;
                         state.teachers = list.map(t => {
                             const name = t.name ?? t.nome ?? 'Professor';
                             const formation = t.formation ?? t.formacao ?? 'Pedagogia';
@@ -293,12 +384,14 @@
                                 name,
                                 email: String(t.email ?? t.Email ?? '').trim(),
                                 formation,
+                                formationDetail: t.formationDetail ?? formation,
                                 bio,
+                                career: t.career ?? bio,
                                 subjects,
                                 basePrice: Number(t.basePrice ?? t.valorBaseAula ?? 60),
                                 extraSubjectPrice: Number(t.extraSubjectPrice ?? t.acrescimoPorMateria ?? 20),
-                                rating: Number(t.rating ?? 5.0),
-                                modality: t.modality ?? 'Ambos',
+                                rating: Number(t.rating ?? 4.9),
+                                modality: t.modality ?? 'Online e presencial',
                                 city: t.city ?? 'Salvador - BA'
                             };
                         });
@@ -319,9 +412,7 @@
                     const email = (document.getElementById('auth-email')?.value || '').trim();
                     const password = document.getElementById('auth-password')?.value || '';
 
-                    if (!email || !password) {
-                        return showToast('Informe e-mail e senha.', 'warning');
-                    }
+                    if (!email || !password) return showToast('Informe e-mail e senha.', 'warning');
                     if (state.blockedEmails.includes(email.toLowerCase())) {
                         return showToast('Esta conta foi bloqueada pela administração.', 'warning');
                     }
@@ -361,7 +452,6 @@
                             return;
                         }
 
-                        // CADASTRO: só entra se a API retornar 200/201 + token válido
                         const name = (document.getElementById('auth-name')?.value || '').trim();
                         const confirmPassword = document.getElementById('auth-confirm-password')?.value || '';
                         if (!name) throw new Error('Informe seu nome completo.');
@@ -395,8 +485,6 @@
                         }, { authRequired: false });
 
                         const auth = normalizeAuthPayload(data, email, name);
-
-                        // Se a API criou a conta mas não devolveu token, volta para o Login em vez de entrar sem sessão
                         if (!auth.token) {
                             state.authMode = 'login';
                             showToast('Conta criada! Faça login com seu e-mail e senha.', 'success');
@@ -430,85 +518,150 @@
                     }
                 }
 
+                function openTeacherProfileModal(teacherId) {
+                    const t = state.teachers.find(x => String(x.id) === String(teacherId));
+                    if (!t) return;
+                    openModal(`
+                        <div class="bg-sidebar text-white p-6 rounded-t-2xl flex items-start justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-white/10 text-amber-400 flex items-center justify-center font-extrabold text-xl border border-white/15">
+                                    ${getInitials(t.name)}
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold">${t.name}</h3>
+                                    <p class="text-xs text-blue-200 mt-0.5">${t.formationDetail || t.formation}</p>
+                                    <p class="text-xs text-amber-300 mt-1">★ ${Number(t.rating || 4.9).toFixed(1)} • ${t.city || 'Salvador - BA'}</p>
+                                </div>
+                            </div>
+                            <button onclick="closeModal()" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
+                        <div class="p-6 space-y-4 text-sm">
+                            <div>
+                                <h4 class="font-bold text-brasao mb-1">Apresentação</h4>
+                                <p class="text-slate-600 leading-relaxed">${t.bio || 'Educador dedicado ao reforço escolar do 1º ao 6º ano.'}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brasao mb-1.5">Disciplinas</h4>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${(t.subjects || []).map(s => `<span class="px-3 py-1 rounded-lg bg-blue-50 text-safira text-xs font-semibold">${s}</span>`).join('')}
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                                <div>
+                                    <span class="text-xs text-slate-500 block">A partir de</span>
+                                    <span class="text-2xl font-extrabold text-brasao">${formatCurrency(t.basePrice)}</span>
+                                    <span class="text-xs text-slate-400"> / aula</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Fechar</button>
+                                    <button onclick="closeModal(); showToast('Solicitação enviada para ${t.name}!', 'success');" class="px-5 py-2.5 rounded-xl bg-safira text-white text-xs font-semibold hover:bg-brasao transition">Agendar aula</button>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                }
+
+                function renderBrandLogo(light = true) {
+                    return `
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-laranja text-white flex items-center justify-center shadow-md shrink-0">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="text-xl font-extrabold leading-none tracking-tight ${light ? 'text-white' : 'text-brasao'}">
+                                    Banca<span class="text-laranja">Online</span>
+                                </div>
+                                <span class="block text-[9px] uppercase tracking-[0.2em] ${light ? 'text-slate-300' : 'text-slate-500'} font-semibold mt-1">
+                                    Aprender transforma.
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }
+
                 function renderAuth() {
                     const isLogin = state.authMode === 'login';
                     const allowedSubjects = FORMATION_SUBJECTS[state.registerFormation] || [];
 
                     return `
-                        <div class="min-h-screen flex flex-col lg:flex-row">
-                            <div class="lg:w-1/2 bg-gradient-to-br from-brasao via-[#132f63] to-safira text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-center gap-3 mb-10">
-                                        <div class="w-11 h-11 rounded-xl bg-ouro text-brasao flex items-center justify-center shadow-lg">
-                                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-                                        </div>
-                                        <div>
-                                            <h1 class="text-2xl font-extrabold leading-none">${state.brandName}</h1>
-                                            <span class="text-[11px] uppercase tracking-widest text-ouro font-semibold">Reforço Escolar</span>
-                                        </div>
-                                    </div>
-                                    <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-6">
-                                        Conectando pais e professores particulares do <span class="text-ouro">1º ao 6º ano</span>.
+                        <div class="min-h-screen flex flex-col lg:flex-row bg-white">
+                            <!-- Lado esquerdo azul degradê -->
+                            <div class="lg:w-1/2 bg-gradient-to-br from-[#0B2239] via-[#0F3165] to-[#1D4ED8] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+                                <div class="relative z-10">${renderBrandLogo(true)}</div>
+
+                                <div class="relative z-10 my-12 max-w-lg">
+                                    <span class="block text-[11px] uppercase tracking-[0.22em] font-bold text-[#F59E0B] mb-4">
+                                        Educação que aproxima
+                                    </span>
+                                    <h2 class="text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight mb-6">
+                                        Conectando pais e professores do <span class="text-[#F59E0B]">1º ao 6º ano.</span>
                                     </h2>
-                                    <p class="text-blue-100 text-base max-w-lg leading-relaxed mb-8">
-                                        Agende aulas de reforço escolar <strong>online ou presenciais</strong> com educadores qualificados. Cada professor leciona apenas as disciplinas compatíveis com sua formação acadêmica.
+                                    <p class="text-blue-100/90 text-base leading-relaxed mb-8">
+                                        Conectamos famílias a educadores que fazem a diferença. Do 1º ao 6º ano, online ou presencial.
                                     </p>
+                                    <button type="button" onclick="document.getElementById('auth-email')?.focus();" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-laranja hover:bg-[#cc6c00] text-white font-bold text-sm transition shadow-lg">
+                                        <span>Conhecer os professores</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </button>
                                 </div>
-                                <div class="mt-10 pt-6 border-t border-white/10 text-xs text-blue-200 flex justify-between">
-                                    <span>${state.brandName} • Educação com Excelência</span>
-                                    <span>© 2026 ${state.brandName}</span>
+
+                                <div class="relative z-10 pt-6 border-t border-white/10 text-xs text-blue-200/80">
+                                    © 2026 Banca Online • Educação com propósito
                                 </div>
                             </div>
 
-                            <div class="lg:w-1/2 flex items-center justify-center p-6 sm:p-10 bg-fundo">
-                                <div class="w-full max-w-md bg-superficie rounded-2xl shadow-card border border-slate-200 p-8 fade-in">
-                                    <div class="text-center mb-6">
-                                        <h3 class="text-2xl font-bold text-brasao">${isLogin ? 'Entrar na plataforma' : 'Criar conta'}</h3>
-                                        <p class="text-sm text-slate-500 mt-1">${isLogin ? 'Informe seu e-mail e senha para acessar' : 'Preencha seus dados para cadastrar'}</p>
+                            <!-- Lado direito formulário -->
+                            <div class="lg:w-1/2 flex flex-col items-center justify-center p-6 sm:p-10 bg-fundo">
+                                <div class="w-full max-w-md bg-superficie rounded-3xl shadow-card border border-slate-200/80 p-8 sm:p-10 fade-in">
+                                    <div class="text-center mb-7">
+                                        <h3 class="text-2xl font-extrabold text-brasao">${isLogin ? 'Entrar na plataforma' : 'Criar conta'}</h3>
+                                        <p class="text-sm text-slate-500 mt-1.5">${isLogin ? 'Informe seu e-mail e senha para acessar' : 'Preencha seus dados para começar'}</p>
                                     </div>
+
                                     <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
                                         ${!isLogin ? `
                                             <div>
-                                                <label class="block text-xs font-bold text-brasao uppercase mb-1">Nome completo</label>
-                                                <input id="auth-name" type="text" required placeholder="Seu nome completo" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">Nome completo</label>
+                                                <input id="auth-name" type="text" required placeholder="Seu nome completo" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-safira/30 focus:border-safira">
                                             </div>
                                             <div>
-                                                <label class="block text-xs font-bold text-brasao uppercase mb-1">Perfil</label>
-                                                <select onchange="state.registerRole = this.value; render();" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">Perfil</label>
+                                                <select onchange="state.registerRole = this.value; render();" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-safira/30 focus:border-safira">
                                                     <option value="parent" ${state.registerRole === 'parent' ? 'selected' : ''}>Responsável (Pai/Mãe)</option>
                                                     <option value="teacher" ${state.registerRole === 'teacher' ? 'selected' : ''}>Professor(a)</option>
                                                 </select>
                                             </div>
                                             ${state.registerRole === 'teacher' ? `
                                                 <div>
-                                                    <label class="block text-xs font-bold text-brasao uppercase mb-1">Formação</label>
-                                                    <select id="auth-formation" onchange="state.registerFormation = this.value; render();" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                                                    <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">Formação</label>
+                                                    <select id="auth-formation" onchange="state.registerFormation = this.value; render();" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
                                                         ${Object.keys(FORMATION_SUBJECTS).map(f => `<option value="${f}" ${state.registerFormation === f ? 'selected' : ''}>${f}</option>`).join('')}
                                                     </select>
                                                 </div>
                                                 <div class="flex flex-wrap gap-1.5">
-                                                    ${allowedSubjects.map(s => `<label class="text-xs px-2.5 py-1 rounded-lg border cursor-pointer"><input type="checkbox" name="reg-subject" value="${s}" checked> ${s}</label>`).join('')}
+                                                    ${allowedSubjects.map(s => `<label class="text-xs px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer bg-slate-50"><input type="checkbox" name="reg-subject" value="${s}" checked> ${s}</label>`).join('')}
                                                 </div>
                                             ` : ''}
                                         ` : ''}
                                         <div>
-                                            <label class="block text-xs font-bold text-brasao uppercase mb-1">E-mail</label>
-                                            <input id="auth-email" type="email" required placeholder="seu@email.com" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                                            <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">E-mail</label>
+                                            <input id="auth-email" type="email" required placeholder="seu@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-safira/30 focus:border-safira">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold text-brasao uppercase mb-1">Senha</label>
-                                            <input id="auth-password" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                                            <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">Senha</label>
+                                            <input id="auth-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-safira/30 focus:border-safira">
                                         </div>
                                         ${!isLogin ? `
                                             <div>
-                                                <label class="block text-xs font-bold text-brasao uppercase mb-1">Confirmar senha</label>
-                                                <input id="auth-confirm-password" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                                                <label class="block text-[11px] font-bold text-brasao uppercase tracking-wider mb-1.5">Confirmar senha</label>
+                                                <input id="auth-confirm-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-safira/30 focus:border-safira">
                                             </div>
                                         ` : ''}
-                                        <button type="submit" ${state.isSubmittingAuth ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-safira text-white font-bold text-sm hover:bg-brasao transition disabled:opacity-60">
+                                        <button type="submit" ${state.isSubmittingAuth ? 'disabled' : ''} class="w-full py-3.5 rounded-xl bg-safira hover:bg-brasao text-white font-bold text-sm transition shadow-sm disabled:opacity-60">
                                             ${state.isSubmittingAuth ? 'Aguarde...' : (isLogin ? 'Entrar' : 'Cadastrar')}
                                         </button>
                                     </form>
+
                                     <button type="button" onclick="state.authMode = state.authMode === 'login' ? 'register' : 'login'; render();" class="w-full mt-5 text-xs text-safira font-semibold hover:underline">
                                         ${isLogin ? 'Ainda não tem conta? Criar conta' : 'Já tenho conta'}
                                     </button>
@@ -518,108 +671,408 @@
                     `;
                 }
 
-                function renderHeader() {
+                function renderSidebar() {
                     const u = state.currentUser;
-                    const isDark = state.darkMode;
-                    const tabs = u.role === 'admin'
+                    const roleTitle = u.role === 'admin' ? 'Painel administrativo' : u.role === 'teacher' ? 'Área do professor' : 'Área do responsável';
+                    const navPrincipal = u.role === 'admin'
                         ? [
-                            { id: 'dashboard', label: 'Painel Admin', icon: 'bar-chart-3' },
+                            { id: 'home', label: 'Visão geral', icon: 'bar-chart-3' },
                             { id: 'bookings', label: 'Agendamentos', icon: 'calendar' }
                         ]
                         : [
-                            { id: 'home', label: u.role === 'teacher' ? 'Oportunidades' : 'Encontrar Professores', icon: 'search' },
+                            { id: 'home', label: u.role === 'teacher' ? 'Oportunidades' : 'Encontrar professores', icon: 'search' },
                             { id: 'bookings', label: 'Agendamentos', icon: 'calendar' },
-                            { id: 'profile', label: 'Meu Perfil', icon: 'user-circle' }
+                            { id: 'history', label: 'Histórico', icon: 'history' },
+                            { id: 'plans', label: 'Planos e benefícios', icon: 'crown' }
                         ];
 
+                    const navAccount = [
+                        { id: 'profile', label: 'Meu perfil', icon: 'user-circle' },
+                        { id: 'support', label: 'Ajuda e suporte', icon: 'message-square' }
+                    ];
+
                     return `
-                        <header class="${isDark ? 'bg-[#0b1324] border-slate-800 admin-dark-header' : 'bg-superficie border-slate-200'} border-b sticky top-0 z-30">
-                            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-                                <div class="flex items-center gap-2.5 cursor-pointer" onclick="state.activeTab='${tabs[0].id}'; render();">
-                                    <div class="w-9 h-9 rounded-xl bg-brasao text-ouro flex items-center justify-center">
-                                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-                                    </div>
-                                    <span class="font-extrabold text-brasao text-lg">${state.brandName}</span>
+                        <aside class="${state.mobileMenuOpen ? 'flex fixed inset-y-0 left-0 z-40' : 'hidden lg:flex'} w-64 bg-sidebar text-slate-300 flex-col justify-between shrink-0 min-h-screen border-r border-white/5">
+                            <div class="p-5 space-y-6">
+                                <div class="flex items-center justify-between">
+                                    <div class="cursor-pointer" onclick="state.activeTab='home'; render();">${renderBrandLogo(true)}</div>
+                                    <button onclick="state.mobileMenuOpen=false; render();" class="lg:hidden text-slate-400 hover:text-white">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
                                 </div>
-                                <nav class="hidden md:flex items-center gap-6 h-full">
-                                    ${tabs.map(t => `
-                                        <button onclick="state.activeTab='${t.id}'; render();" class="h-full flex items-center gap-2 text-sm px-1 transition ${state.activeTab === t.id ? 'tab-active' : 'text-slate-500 hover:text-brasao'}">
-                                            <i data-lucide="${t.icon}" class="w-4 h-4"></i>
-                                            <span>${t.label}</span>
+
+                                <div class="px-3.5 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] flex items-center gap-2.5 text-xs font-medium text-slate-200">
+                                    <i data-lucide="users" class="w-4 h-4 text-laranja"></i>
+                                    <span>${roleTitle}</span>
+                                </div>
+
+                                <div>
+                                    <div class="text-[10px] uppercase tracking-widest font-bold text-slate-500 px-3 mb-2">Principal</div>
+                                    <nav class="space-y-1">
+                                        ${navPrincipal.map(item => `
+                                            <button onclick="state.activeTab='${item.id}'; state.mobileMenuOpen=false; render();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition hover:bg-white/5 hover:text-white ${state.activeTab === item.id ? 'sidebar-link-active' : 'text-slate-300'}">
+                                                <span class="flex items-center gap-3 text-left">
+                                                    <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+                                                    <span>${item.label}</span>
+                                                </span>
+                                                ${state.activeTab === item.id ? '<span class="w-1.5 h-1.5 rounded-full bg-laranja"></span>' : ''}
+                                            </button>
+                                        `).join('')}
+                                    </nav>
+                                </div>
+
+                                <div>
+                                    <div class="text-[10px] uppercase tracking-widest font-bold text-slate-500 px-3 mb-2">Sua conta</div>
+                                    <nav class="space-y-1">
+                                        ${navAccount.map(item => `
+                                            <button onclick="state.activeTab='${item.id}'; state.mobileMenuOpen=false; render();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition hover:bg-white/5 hover:text-white ${state.activeTab === item.id ? 'sidebar-link-active' : 'text-slate-300'}">
+                                                <span class="flex items-center gap-3">
+                                                    <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+                                                    <span>${item.label}</span>
+                                                </span>
+                                            </button>
+                                        `).join('')}
+                                        <button onclick="toggleDarkModeFromSwitch()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition">
+                                            <span class="flex items-center gap-3">
+                                                <i data-lucide="${state.darkMode ? 'sun' : 'moon'}" class="w-4 h-4 shrink-0"></i>
+                                                <span>${state.darkMode ? 'Modo claro' : 'Modo noturno'}</span>
+                                            </span>
                                         </button>
-                                    `).join('')}
-                                </nav>
-                                <div class="flex items-center gap-3">
-                                    <span class="hidden sm:inline text-sm font-semibold text-brasao">${u.name}</span>
-                                    <label class="relative inline-flex items-center cursor-pointer" title="Modo Noturno">
-                                        <input type="checkbox" ${state.darkMode ? 'checked' : ''} onchange="toggleDarkModeFromSwitch(this.checked)" class="sr-only peer">
-                                        <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:bg-safira after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
-                                    </label>
-                                    <button onclick="logoutSession();" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100">Sair</button>
+                                    </nav>
                                 </div>
+                            </div>
+
+                            <div class="p-4 space-y-4">
+                                <div class="p-4 rounded-2xl border border-white/10 bg-white/[0.03] space-y-2.5">
+                                    <i data-lucide="book-open" class="w-5 h-5 text-laranja"></i>
+                                    <div class="text-sm font-bold text-white leading-snug">Uma pequena ajuda.<br>Uma grande diferença.</div>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed">O próximo passo na educação do seu filho começa aqui.</p>
+                                    <button onclick="state.activeTab='plans'; render();" class="inline-flex items-center gap-1.5 text-xs font-semibold text-laranja hover:underline">
+                                        <span>Conheça nossos planos</span>
+                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+
+                                <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2 px-1">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <div class="w-9 h-9 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                                            ${getInitials(u.name)}
+                                        </div>
+                                        <div class="min-w-0">
+                                            <div class="text-xs font-bold text-white truncate">${u.name}</div>
+                                            <button onclick="logoutSession()" class="text-[11px] text-slate-400 hover:text-red-300 transition">Sair da conta</button>
+                                        </div>
+                                    </div>
+                                    <button onclick="logoutSession()" title="Sair" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+                                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </aside>
+                    `;
+                }
+
+                function renderTopBar() {
+                    const labels = {
+                        home: state.currentUser.role === 'teacher' ? 'Oportunidades' : 'Encontrar professores',
+                        bookings: 'Agendamentos',
+                        history: 'Histórico',
+                        plans: 'Planos e benefícios',
+                        profile: 'Meu perfil',
+                        support: 'Ajuda e suporte'
+                    };
+
+                    return `
+                        <header class="h-16 bg-superficie border-b border-slate-200 px-5 sm:px-8 flex items-center justify-between sticky top-0 z-20">
+                            <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+                                <span class="hidden sm:inline">Sua jornada de aprendizado</span>
+                                <span class="hidden sm:inline text-slate-300">/</span>
+                                <span class="font-bold text-brasao">${labels[state.activeTab] || 'Início'}</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-500">
+                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-brasao"></i> 1º ao 6º ano
+                                </span>
+                                <button onclick="state.activeTab='profile'; render();" class="inline-flex items-center gap-1.5 text-xs font-bold text-brasao hover:text-safira">
+                                    <span>Minha conta</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="state.mobileMenuOpen = !state.mobileMenuOpen; render();" class="p-2 rounded-xl border border-slate-200 text-brasao lg:hidden">
+                                    <i data-lucide="menu" class="w-4 h-4"></i>
+                                </button>
                             </div>
                         </header>
                     `;
                 }
 
-                function renderBody() {
+                function renderHeroBanner() {
+                    return `
+                        <div class="rounded-3xl bg-gradient-to-r from-[#061D3E] via-[#0B3270] to-[#1D4ED8] text-white p-7 sm:p-10 shadow-soft flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden relative">
+                            <div class="max-w-lg space-y-4 relative z-10">
+                                <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#F59E0B]">
+                                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                    <span>Reforço do 1º ao 6º ano</span>
+                                </div>
+                                <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                                    Mais confiança hoje.<br>Mais possibilidades amanhã.
+                                </h3>
+                                <p class="text-blue-100/90 text-sm leading-relaxed">
+                                    Aulas online ou presenciais com professores que transformam dificuldades em novas conquistas.
+                                </p>
+                                <div class="flex flex-wrap gap-5 pt-2 text-xs font-semibold text-blue-100">
+                                    <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#F59E0B]"></i> Ensino personalizado</span>
+                                    <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#F59E0B]"></i> Educadores qualificados</span>
+                                </div>
+                            </div>
+
+                            <div class="shrink-0 relative z-10 hidden sm:block">
+                                <svg width="210" height="150" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="115" cy="75" r="68" fill="rgba(255,255,255,0.06)"/>
+                                    <rect x="65" y="18" width="84" height="102" rx="10" transform="rotate(-7 65 18)" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+                                    <text x="82" y="54" fill="#0F244A" font-family="Inter, sans-serif" font-size="20" font-weight="800" transform="rotate(-7 82 54)">Aa</text>
+                                    <rect x="82" y="66" width="46" height="4" rx="2" fill="#CBD5E1" transform="rotate(-7 82 66)"/>
+                                    <text x="79" y="96" fill="#0F244A" font-family="Inter, sans-serif" font-size="15" font-weight="700" transform="rotate(-7 79 96)">2 + 2 =</text>
+                                    <text x="128" y="91" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="18" font-weight="800" transform="rotate(-7 128 91)">4</text>
+                                    <rect x="38" y="114" width="110" height="14" rx="5" transform="rotate(-4 38 114)" fill="#E67A00"/>
+                                    <rect x="44" y="126" width="112" height="13" rx="5" transform="rotate(-2 44 126)" fill="#94A3B8"/>
+                                    <path d="M162 28L174 32L146 118L134 114L162 28Z" fill="#F59E0B"/>
+                                    <path d="M134 114L146 118L136 128L134 114Z" fill="#FDE68A"/>
+                                </svg>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                function renderMainContent() {
                     const u = state.currentUser;
+
                     if (state.activeTab === 'bookings') {
                         return `
-                            <div class="max-w-5xl mx-auto p-6 space-y-3">
-                                <h2 class="text-2xl font-bold text-brasao">Agendamentos</h2>
-                                ${state.bookings.length
-                                    ? state.bookings.map(b => `
-                                        <div class="bg-superficie p-4 rounded-xl border flex justify-between items-center">
-                                            <div>
-                                                <div class="font-bold text-brasao">${b.teacherName || b.professorNome || 'Aula'}</div>
-                                                <div class="text-xs text-slate-500">${b.status || b.estado || 'Pendente'}</div>
+                            <div class="space-y-5 fade-in">
+                                <div>
+                                    <h2 class="text-2xl font-extrabold text-brasao">Agendamentos</h2>
+                                    <p class="text-sm text-slate-500">Acompanhe suas aulas solicitadas e confirmadas.</p>
+                                </div>
+                                <div class="grid gap-4">
+                                    ${state.bookings.length
+                                        ? state.bookings.map(b => `
+                                            <div class="bg-superficie p-5 rounded-2xl border border-slate-200 flex flex-wrap justify-between items-center gap-4 shadow-card">
+                                                <div>
+                                                    <div class="font-bold text-brasao text-base">${b.teacherName || b.professorNome || 'Aula agendada'}</div>
+                                                    <div class="text-xs text-slate-500 mt-0.5">${b.status || b.estado || 'Pendente'} ${b.date ? '• ' + b.date : ''}</div>
+                                                </div>
+                                                <span class="font-extrabold text-lg text-safira">${formatCurrency(b.totalPrice ?? b.valorBruto ?? 0)}</span>
                                             </div>
-                                            <span class="font-bold text-safira">${formatCurrency(b.totalPrice ?? b.valorBruto ?? 0)}</span>
-                                        </div>
-                                    `).join('')
-                                    : `<div class="bg-superficie p-6 rounded-xl border text-sm text-slate-500">Nenhum agendamento encontrado.</div>`
-                                }
+                                        `).join('')
+                                        : `<div class="bg-superficie p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Nenhum agendamento encontrado ainda.</div>`
+                                    }
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    if (state.activeTab === 'plans') {
+                        return `
+                            <div class="space-y-6 fade-in">
+                                <div>
+                                    <h2 class="text-2xl font-extrabold text-brasao">Planos e benefícios</h2>
+                                    <p class="text-sm text-slate-500">Escolha o plano ideal para acompanhar a evolução escolar.</p>
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-6 max-w-4xl">
+                                    <div class="bg-superficie p-7 rounded-2xl border border-slate-200 shadow-card space-y-4">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-safira">Plano Mensal</span>
+                                        <div class="text-3xl font-extrabold text-brasao">${formatCurrency(state.platformConfig.monthlyPlanPrice)}<span class="text-sm font-normal text-slate-500"> / mês</span></div>
+                                        <button onclick="showToast('Plano Mensal selecionado!', 'info')" class="w-full py-3 rounded-xl bg-safira text-white font-bold text-sm hover:bg-brasao transition">Assinar Mensal</button>
+                                    </div>
+                                    <div class="bg-superficie p-7 rounded-2xl border-2 border-laranja shadow-card space-y-4">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-laranja">Plano Anual</span>
+                                        <div class="text-3xl font-extrabold text-brasao">${formatCurrency(state.platformConfig.annualPlanPrice)}<span class="text-sm font-normal text-slate-500"> / ano</span></div>
+                                        <button onclick="showToast('Plano Anual selecionado!', 'success')" class="w-full py-3 rounded-xl bg-laranja text-white font-bold text-sm hover:brightness-95 transition">Assinar Anual</button>
+                                    </div>
+                                </div>
                             </div>
                         `;
                     }
 
                     if (state.activeTab === 'profile') {
                         return `
-                            <div class="max-w-3xl mx-auto p-6 bg-superficie rounded-2xl border space-y-2">
-                                <h2 class="text-xl font-bold text-brasao">Meu Perfil</h2>
-                                <p class="text-sm text-slate-600"><strong>Nome:</strong> ${u.name}</p>
-                                <p class="text-sm text-slate-600"><strong>E-mail:</strong> ${u.email || 'Não informado'}</p>
-                                <p class="text-sm text-slate-600"><strong>Perfil:</strong> ${u.role}</p>
+                            <div class="max-w-3xl bg-superficie p-7 rounded-2xl border border-slate-200 shadow-card space-y-4 fade-in">
+                                <h2 class="text-xl font-extrabold text-brasao">Meu perfil</h2>
+                                <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                                    <div class="p-4 rounded-xl bg-fundo border border-slate-100"><span class="text-xs text-slate-500 block">Nome</span><strong>${u.name}</strong></div>
+                                    <div class="p-4 rounded-xl bg-fundo border border-slate-100"><span class="text-xs text-slate-500 block">E-mail</span><strong>${u.email || 'Não informado'}</strong></div>
+                                    <div class="p-4 rounded-xl bg-fundo border border-slate-100"><span class="text-xs text-slate-500 block">Perfil</span><strong class="capitalize">${u.role}</strong></div>
+                                </div>
                             </div>
                         `;
                     }
 
-                    return `
-                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-                            <div class="bg-gradient-to-r from-brasao to-safira text-white rounded-2xl p-6 sm:p-8 shadow-soft">
-                                <h2 class="text-2xl sm:text-3xl font-bold">${u.role === 'teacher' ? 'Área do Professor' : 'Professores Disponíveis'}</h2>
-                                <p class="text-blue-100 text-sm mt-1">Conectado à API do Banca Online.</p>
+                    if (state.activeTab === 'history' || state.activeTab === 'support') {
+                        return `
+                            <div class="max-w-3xl bg-superficie p-7 rounded-2xl border border-slate-200 shadow-card fade-in">
+                                <h2 class="text-xl font-extrabold text-brasao mb-2">${state.activeTab === 'history' ? 'Histórico' : 'Ajuda e suporte'}</h2>
+                                <p class="text-sm text-slate-500">${state.activeTab === 'history' ? 'Nenhuma atividade registrada ainda.' : 'Precisa de ajuda? Entre em contato com a equipe do Banca Online.'}</p>
                             </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                ${state.teachers.length
-                                    ? state.teachers.map(t => `
-                                        <div class="bg-superficie rounded-2xl border p-6 shadow-card space-y-3">
-                                            <div class="flex justify-between items-start">
-                                                <div>
-                                                    <h3 class="font-bold text-brasao text-lg">${t.name}</h3>
-                                                    <p class="text-xs text-safira font-medium">${t.formation}</p>
+                        `;
+                    }
+
+                    const q = (state.parentFilters.search || '').trim().toLowerCase();
+                    let filtered = state.teachers.filter(t => {
+                        const matchText = !q ||
+                            t.name.toLowerCase().includes(q) ||
+                            (t.city || '').toLowerCase().includes(q) ||
+                            (t.subjects || []).some(s => s.toLowerCase().includes(q));
+                        const matchSub = state.parentFilters.subject === 'Todas' || (t.subjects || []).includes(state.parentFilters.subject);
+                        const matchMod = state.parentFilters.modality === 'Todas' ||
+                            (t.modality || '').toLowerCase().includes(state.parentFilters.modality.toLowerCase()) ||
+                            (t.modality || '').toLowerCase().includes('ambos');
+                        return matchText && matchSub && matchMod;
+                    });
+
+                    if (state.parentFilters.sort === 'price_asc') filtered.sort((a, b) => a.basePrice - b.basePrice);
+                    else if (state.parentFilters.sort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+                    return `
+                        <div class="space-y-8 fade-in">
+                            <!-- Título principal -->
+                            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                                <div>
+                                    <span class="block text-[11px] uppercase tracking-[0.2em] font-bold text-safira mb-2">
+                                        Cada criança, um novo potencial
+                                    </span>
+                                    <h1 class="text-3xl sm:text-4xl font-extrabold text-brasao tracking-tight leading-tight">
+                                        Aprender fica melhor com<br>o professor <span class="text-safira">certo.</span>
+                                    </h1>
+                                    <p class="text-sm text-slate-500 mt-2">Encontre quem vai ajudar seu filho a ir mais longe, no ritmo dele.</p>
+                                </div>
+                                <button onclick="state.activeTab='profile'; render();" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-superficie border border-slate-200 text-xs font-bold text-brasao hover:border-safira transition self-start sm:self-auto shadow-sm">
+                                    <i data-lucide="users" class="w-4 h-4 text-slate-500"></i>
+                                    <span>Gerenciar alunos</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+
+                            ${renderHeroBanner()}
+
+                            <!-- Seção de busca e cards -->
+                            <div class="space-y-5">
+                                <div>
+                                    <h2 class="text-2xl font-extrabold text-brasao">Encontre seu professor</h2>
+                                    <p class="text-sm text-slate-500">Uma conexão que faz a diferença na aprendizagem.</p>
+                                </div>
+
+                                <div class="bg-superficie rounded-2xl border border-slate-200 p-3 flex flex-col md:flex-row items-stretch md:items-center gap-3 shadow-sm">
+                                    <div class="flex-1 flex items-center gap-3 px-3">
+                                        <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                                        <input type="text" value="${state.parentFilters.search}" oninput="state.parentFilters.search=this.value; render();" placeholder="Busque por nome, disciplina ou cidade" class="w-full py-2 text-sm bg-transparent focus:outline-none">
+                                    </div>
+                                    <div class="h-px md:h-8 md:w-px bg-slate-200"></div>
+                                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 px-2">
+                                        <div class="flex flex-col min-w-[140px]">
+                                            <span class="text-[10px] text-slate-400 font-semibold">Disciplina</span>
+                                            <select onchange="state.parentFilters.subject=this.value; render();" class="text-xs font-bold text-brasao bg-transparent focus:outline-none">
+                                                <option value="Todas" ${state.parentFilters.subject === 'Todas' ? 'selected' : ''}>Todas as disciplinas</option>
+                                                ${ALL_SUBJECTS.map(s => `<option value="${s}" ${state.parentFilters.subject === s ? 'selected' : ''}>${s}</option>`).join('')}
+                                            </select>
+                                        </div>
+                                        <div class="flex flex-col min-w-[135px]">
+                                            <span class="text-[10px] text-slate-400 font-semibold">Modalidade</span>
+                                            <select onchange="state.parentFilters.modality=this.value; render();" class="text-xs font-bold text-brasao bg-transparent focus:outline-none">
+                                                <option value="Todas" ${state.parentFilters.modality === 'Todas' ? 'selected' : ''}>Todas as modalidades</option>
+                                                <option value="Online" ${state.parentFilters.modality === 'Online' ? 'selected' : ''}>Online</option>
+                                                <option value="Presencial" ${state.parentFilters.modality === 'Presencial' ? 'selected' : ''}>Presencial</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+                                    <span><strong class="text-brasao">${filtered.length} professores</strong> encontrados para você</span>
+                                    <label class="inline-flex items-center gap-1.5">
+                                        <span>Ordenar por:</span>
+                                        <select onchange="state.parentFilters.sort=this.value; render();" class="font-bold text-brasao bg-transparent focus:outline-none">
+                                            <option value="recommended" ${state.parentFilters.sort === 'recommended' ? 'selected' : ''}>Recomendados</option>
+                                            <option value="rating" ${state.parentFilters.sort === 'rating' ? 'selected' : ''}>Melhor avaliação</option>
+                                            <option value="price_asc" ${state.parentFilters.sort === 'price_asc' ? 'selected' : ''}>Menor preço</option>
+                                        </select>
+                                    </label>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                                    ${filtered.map((t, idx) => `
+                                        <div class="bg-superficie rounded-2xl border border-slate-200 p-6 shadow-card flex flex-col justify-between space-y-5 hover:border-safira/40 transition">
+                                            <div class="space-y-4">
+                                                <div class="flex items-start justify-between gap-3">
+                                                    <div class="w-12 h-12 rounded-2xl ${AVATAR_TONES[idx % AVATAR_TONES.length]} font-bold text-sm flex items-center justify-center shrink-0">
+                                                        ${getInitials(t.name)}
+                                                    </div>
+                                                    <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-100 text-amber-700 text-xs font-bold">
+                                                        ★ ${Number(t.rating || 4.9).toFixed(1)}
+                                                    </span>
                                                 </div>
-                                                <span class="font-extrabold text-brasao">${formatCurrency(t.basePrice)}</span>
+                                                <div>
+                                                    <h3 class="font-extrabold text-brasao text-base leading-snug">${t.name}</h3>
+                                                    <p class="text-[11px] font-semibold text-safira mt-1">${t.formationDetail || t.formation}</p>
+                                                    <p class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                                                        <i data-lucide="map-pin" class="w-3 h-3"></i> ${t.city || 'Salvador - BA'}
+                                                    </p>
+                                                </div>
+                                                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${t.bio || 'Professor dedicado ao reforço escolar.'}</p>
+                                                <div class="flex flex-wrap gap-1.5">
+                                                    ${(t.subjects || []).map(s => `<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-safira text-[11px] font-semibold">${s}</span>`).join('')}
+                                                </div>
                                             </div>
-                                            <p class="text-sm text-slate-600">${t.bio || 'Professor cadastrado na plataforma.'}</p>
-                                            <div class="flex flex-wrap gap-1.5">
-                                                ${(t.subjects || []).map(s => `<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-safira text-xs font-semibold">${s}</span>`).join('')}
+
+                                            <div class="space-y-4 pt-3 border-t border-slate-100">
+                                                <div class="flex items-center justify-between text-[11px]">
+                                                    <span class="text-slate-500 inline-flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> ${t.modality || 'Online e presencial'}</span>
+                                                    <span class="text-safira font-semibold">• Disponível</span>
+                                                </div>
+                                                <div class="flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <span class="text-[10px] text-slate-400 block">A partir de</span>
+                                                        <span class="text-lg font-extrabold text-brasao">${formatCurrency(t.basePrice)}</span>
+                                                        <span class="text-[11px] text-slate-400"> / aula</span>
+                                                    </div>
+                                                    <button onclick="openTeacherProfileModal('${t.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 hover:border-safira text-safira text-xs font-bold transition">
+                                                        <span>Ver perfil</span>
+                                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                                    </button>
+                                                </div>
                                             </div>
                                         </div>
-                                    `).join('')
-                                    : `<div class="bg-superficie rounded-2xl border p-6 text-sm text-slate-500">Nenhum professor retornado pela API no momento.</div>`
-                                }
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Faixa inferior -->
+                            <div class="rounded-2xl border border-slate-200 bg-superficie px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+                                <span class="inline-flex items-center gap-2">
+                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-brasao"></i>
+                                    Aprender é uma jornada. Você não precisa caminhar sozinho.
+                                </span>
+                                <button onclick="state.activeTab='support'; render();" class="inline-flex items-center gap-1.5 font-bold text-brasao hover:text-safira">
+                                    <span>Precisa de ajuda?</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                function renderAppShell() {
+                    return `
+                        <div class="min-h-screen flex bg-fundo">
+                            ${renderSidebar()}
+                            <div class="flex-1 flex flex-col min-w-0">
+                                ${renderTopBar()}
+                                <main class="flex-1 p-5 sm:p-8 lg:p-10 max-w-6xl w-full mx-auto">
+                                    ${renderMainContent()}
+                                </main>
+                                <footer class="px-8 py-5 text-[11px] text-slate-400 flex flex-wrap justify-between gap-2 border-t border-slate-200/70">
+                                    <span>© 2026 Banca Online</span>
+                                    <span>Feito para transformar o futuro.</span>
+                                </footer>
                             </div>
                         </div>
                     `;
@@ -627,9 +1080,7 @@
 
                 function render() {
                     const app = document.getElementById('app');
-                    app.innerHTML = !state.currentUser
-                        ? renderAuth()
-                        : `${renderHeader()}<main class="flex-1 pb-12">${renderBody()}</main>`;
+                    app.innerHTML = !state.currentUser ? renderAuth() : renderAppShell();
                     lucide.createIcons();
                 }
 
